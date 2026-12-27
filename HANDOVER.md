@@ -60,7 +60,7 @@
 
 ## How to add voices
 - Text list: run work/harvest.py (needs test build) → tts/texts.json. Piper: tts/gen_piper.py <lisa|nst>. ElevenLabs: batches with <break/> tags, split by silence (tts/el_split*.py). Then python3 tools/manifest.py.
-- ElevenLabs Creator plan bought for one month (Dec 27); about 59k of 124k credits used (Sverige facts took ~14k). Erik can cancel after the month.
+- ElevenLabs Creator plan bought for one month (Dec 27); about 58k of 124k credits used (Sverige facts took ~13k). Erik can cancel after the month.
 
 ## Parked
 - Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
