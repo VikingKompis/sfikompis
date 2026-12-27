@@ -1,0 +1,49 @@
+# SFI Kompis: handover
+
+## What's live
+- https://sfikompis.com (GitHub Pages, repo VikingKompis/sfikompis, branch main).
+- v2 (Dec 2026) has a Duolingo-style redesign:
+  - Nunito font, white cards, chunky buttons, bottom tab bar.
+  - Winding chapter path with unit bands.
+  - Dark mode.
+- Home:
+  - Dagens pass: four steps (Repetera, Nästa lektion, Nyheter, Sverige i fokus), with +20 XP bonus.
+  - Exam countdown, Dagens mening, Sverige i fokus, weekly chart, badges.
+- **Nyheter på lätt svenska:** live episodes from the Sveriges Radio open API.
+  - Klartext id 493, Radio Sweden lätt svenska id 4916.
+  - Own player (−5/−15 s, 0.8/1/1.2×), listening tasks and notes.
+  - Links to SVT lätt svenska, 8 Sidor and Klartext web.
+  - No copied text.
+- **Skrivverkstad:** 15 writing tasks with phrase bank and å/ä/ö keys.
+  - Live checks: length, greeting, closing, paragraphs, linking words, V2 word order, BIFF, capitals, tone.
+  - Model text; Claude grading if AI is available.
+- **Övningsprov Höra:** real recorded voices (ElevenLabs, free tier) in /audio/p{1-3}_hora{0-3}.mp3, with TTS fallback.
+- **Redo för provet?:** readiness for Ord, Grammatik, Läsa, Höra, Skriva, Tala, Samhälle.
+- **Settings:** language (SV/EN), goal, exam date, "Jag läser just nu" chapter, reading speed, backup (file or code), Om appen, and a hidden "Källor och tack" credits page (link inside Om appen).
+
+## How it's built
+- Source lives in src/:
+  - head.html, style.css, app.js, data.json, tail.html
+  - sw.js with the `__VERSION__` placeholder
+  - optional src/data/*.json
+- `python3 tools/build.py` writes index.html and sw.js. The SW version is a hash of the page.
+- `python3 tools/build.py --test DIR` writes test.html with the `window.__sfi` hooks and no SW.
+- Deploy is a git push to main. If Pages stalls, touch sw.js, push again and check /actions.
+- The progress key `sfi-linje-d-v1` must never change.
+- The SW skips cross-origin requests and /audio/.
+
+## Decisions
+- No copyrighted news text: links, SR audio (credited) and own tasks only.
+- ElevenLabs only for mock Höra clips. About 4,600 of the 10,000 free monthly credits used; no paid plan.
+- Old Claude artifact version (linje-d.html) is frozen. sfikompis.com is the one live version.
+
+## Parked
+- Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
+- 8 Sidor and SVT can't be embedded (no open API or CORS). Links only.
+- More recorded audio for lesson dictation, if credits allow.
+
+## Next steps
+1. Use it daily for a week; note anything that feels slow or confusing.
+2. Set the exam date in Settings so the countdown and pace work.
+3. Add Playwright tests to the repo (tests/smoke.py).
+4. Record remaining Höra material (study-guide dialogues) with leftover credits.
