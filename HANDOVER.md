@@ -19,8 +19,13 @@
   - Winding chapter path with unit bands.
   - Dark mode.
 - Home:
-  - Dagens pass: four steps (Repetera, Nästa lektion, Nyheter, Sverige i fokus), with +20 XP bonus.
-  - Exam countdown, Dagens mening, Sverige i fokus, weekly chart, badges.
+  - Dagens pass: four steps (Repetera, Nästa lektion, Nyheter, Dagens fakta), with +20 XP bonus.
+  - Exam countdown, Dagens mening, Dagens fakta card, weekly chart, badges.
+- **Sverige i fokus = learn first, test later** (tab `sv`):
+  - 264 own-worded facts in 13 chapters (`SF` in data). Daily: 3 new facts (pace 2/3/5, `P.sfpace`), read and tap "Jag har läst"; from day 2 up to 2 recap questions on earlier facts, weakest first.
+  - State: `P.sfl` {factIndex: day learned}, `P.sfdd` today's set. Order `SFORD` interleaves themes.
+  - Sverige tab: search, EN toggle, all facts per chapter with listen + "Lärd" button, "Testa temat" per chapter, "Testa det jag har lärt mig" (10 q, needs 4 learned), Provträning 25 q.
+  - Every fact has three recorded voices (ElevenLabs Jonas, Piper Lisa and NST).
 - **Nyheter på lätt svenska:** live episodes from the Sveriges Radio open API.
   - Klartext id 493, Radio Sweden lätt svenska id 4916.
   - Own player (−5/−15 s, 0.8/1/1.2×), listening tasks and notes.
@@ -55,7 +60,7 @@
 
 ## How to add voices
 - Text list: run work/harvest.py (needs test build) → tts/texts.json. Piper: tts/gen_piper.py <lisa|nst>. ElevenLabs: batches with <break/> tags, split by silence (tts/el_split*.py). Then python3 tools/manifest.py.
-- ElevenLabs Creator plan bought for one month (Dec 27); about 45k of 124k credits used. Erik can cancel after the month.
+- ElevenLabs Creator plan bought for one month (Dec 27); about 59k of 124k credits used (Sverige facts took ~14k). Erik can cancel after the month.
 
 ## Parked
 - Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
@@ -66,5 +71,5 @@
 1. Use it daily on the MacBook for a week; note anything that feels slow or confusing.
 2. Consider installing it as a Chrome app on the Mac (the Installera button in the rail).
 3. Set the exam date in Settings so the countdown and pace work.
-4. Add Playwright tests to the repo (tests/smoke.py).
+4. Check after a week whether 3 facts a day is the right pace (change in the Sverige tab).
 5. Optional with leftover credits: a second ElevenLabs voice (female) for the core 1,771 items (~22k credits).

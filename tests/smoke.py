@@ -84,9 +84,9 @@ async def main():
         await p.click('[data-set]');res['set']=await answer_all(p,200);await p.click('#home') if await p.query_selector('#home') else None;await p.wait_for_timeout(200)
         # tests
         await p.click('[data-tab="test"]');await p.click('[data-test="test1"]');res['test1']=await answer_all(p,80);await p.screenshot(path=OUT+'s_test1.png');await p.click('#home');await p.wait_for_timeout(200)
-        await p.click('[data-civ="quick"]');res['civ']=await answer_all(p,40);await p.click('#home');await p.wait_for_timeout(200)
+        await p.click('[data-tab="sv"]');await p.wait_for_timeout(200);await p.click('details.svch summary');await p.wait_for_timeout(150);await p.click('[data-civ="ch0"]');res['civ']=await answer_all(p,200);await p.click('#home');await p.wait_for_timeout(200)
         # full mock: click through
-        await p.click('[data-mock="mini"]');await p.wait_for_timeout(200)
+        await p.click('[data-tab="test"]');await p.wait_for_timeout(200);await p.click('[data-mock="mini"]');await p.wait_for_timeout(200)
         for _ in range(30):
             n=await p.query_selector('#next')
             if not n:break

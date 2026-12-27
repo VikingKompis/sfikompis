@@ -818,6 +818,34 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
 .startcard .sch span{font-size:14px;color:var(--muted);font-weight:700}
 .startcard input[type=date]{height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:inherit;background:var(--surface);color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.spk.playing{animation:none;outline:3px solid var(--accent)}}
+/* Sverige i fokus: learn first */
+.sflearn .sffl{align-items:flex-start;gap:12px}
+.sflearn .sffl p{flex:1;margin:0;font-size:20px;line-height:1.5;font-weight:800}
+.svtop{padding:18px;display:flex;flex-direction:column;gap:14px}
+.svh{display:flex;align-items:center;gap:14px}
+.svh .flag.big{width:56px;height:35px;flex:none}
+.svh h2{font-size:22px;font-weight:900}
+.svh span{font-size:14px;color:var(--muted);font-weight:700}
+.svbtns{display:flex;gap:10px;flex-wrap:wrap}.svbtns .btn{flex:1 1 220px}
+.svch{padding:0}
+.svch summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none}
+.svch summary::-webkit-details-marker{display:none}
+.svch .svn{flex:none;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:900}
+.svch .rt{flex:1;min-width:0;display:flex;flex-direction:column}
+.svch .rt b{font-size:16px;font-weight:900}.svch .rt span{font-size:13px;color:var(--muted);font-weight:700}
+.svmini{flex:none;width:80px;height:8px;border-radius:999px;background:var(--line);overflow:hidden}.svmini i{display:block;height:100%;background:var(--good)}
+.svlist{list-style:none;margin:0;padding:0 16px;display:flex;flex-direction:column}
+.svlist li{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-top:2px solid var(--line)}
+.svlist .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;margin-top:2px}
+.svlist li.lrn .dot{background:var(--good);border-color:var(--good);color:#fff}.svlist .dot svg{width:13px;height:13px;stroke-width:3}
+.svlist .svt{flex:1;min-width:0}.svlist .svt p{margin:0;line-height:1.5}
+.svlist li:not(.lrn) .svt p:first-child{color:var(--muted)}
+.svlearn{flex:none;font-size:13px}
+.svch .dmrow{padding:10px 16px 16px}
+@media (max-width:1023px){.tabs{grid-template-columns:repeat(6,1fr)}.tab{font-size:10px}}
+.tab .flag{width:24px;height:15px}
+@media (min-width:1024px){.tab .flag{width:28px;height:18px}}
+.svtop .rrow{grid-template-columns:110px 1fr auto}.svtop .rrow em{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1236,11 +1264,11 @@ try{const t=sessionStorage.getItem('sfi-tab');if(t)TAB=t}catch(e){}
 const root=$('#app');
 function render(){
   if(SES)return;ORIG.forEach((v,n)=>{if(!n.isConnected)ORIG.delete(n)});
-  root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny"><div class="brand sbrand dsk" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}<div class="sbx dsk"><button class="tab" id="sbNews"><span class="tico">${I.radio}</span>Nyheter</button><button class="tab" id="sbWrite"><span class="tico">${I.pen}</span>Skriva</button></div><button class="tab sbset dsk" id="sbSet"><span class="tico">${I.gear}</span>Inställningar</button></nav><aside class="rail" id="rail" aria-label="Dina framsteg">${railHTML()}</aside>`;
+  root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny"><div class="brand sbrand dsk" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['sv','Sverige',FLAG],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}<div class="sbx dsk"><button class="tab" id="sbNews"><span class="tico">${I.radio}</span>Nyheter</button><button class="tab" id="sbWrite"><span class="tico">${I.pen}</span>Skriva</button></div><button class="tab sbset dsk" id="sbSet"><span class="tico">${I.gear}</span>Inställningar</button></nav><aside class="rail" id="rail" aria-label="Dina framsteg">${railHTML()}</aside>`;
   {const s=$('#settings');if(s)s.onclick=openSettings;const ib=$('#inst');if(ib)ib.onclick=doInstall;bindLang()};
   $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;bindRail();
   const v=$('#view');
-  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,lib:vLib})[TAB](v);
+  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,sv:vSverige,lib:vLib}[TAB]||vHome)(v);
 }
 root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){TAB=t.dataset.tab;try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render();$('#view').scrollTop=0}});
 function topbar(){return ''}
@@ -1317,8 +1345,8 @@ function passSteps(){const ps=passState(),due=dueKeys().length,nx=nextStation();
    {k:'rep',ti:'Repetera',sub:due?`${Math.min(due,15)} kort väntar`:'Lär dig nya ord',ic:I.redo,go:()=>{PASSK='rep';startReview()}},
    {k:'les',ti:'Nästa lektion',sub:nx.ti+' · '+U[nx.ui].n,ic:kindIcon(nx.kind),go:()=>{PASSK='les';startStation(nx)}},
    {k:'lys',ti:'Lyssna på nyheter',sub:'Klartext eller Radio Sweden på lätt svenska',ic:I.ear,go:()=>openNews()},
-   {k:'sif',ti:'Sverige i fokus',sub:'Två frågor om Sverige',ic:FLAG,go:()=>{const c=$('#sfc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}];
-  st.forEach(x=>x.done=!!ps.done[x.k]);if(sfState().a.length>=2)st[3].done=true;return st}
+   {k:'sif',ti:'Dagens fakta',sub:'Lär dig fakta om Sverige',ic:FLAG,go:()=>{const c=$('#sfc');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}}];
+  st.forEach(x=>x.done=!!ps.done[x.k]);if(SF.length&&sfDone())st[3].done=true;return st}
 function passHTML(){const st=passSteps(),n=st.filter(x=>x.done).length,nxt=st.find(x=>!x.done),nx=nextStation();
   return `<section class="card pass" id="pass">${sceneHTML(nx.ui)}<div class="pin"><div class="phead"><div><h2>Dagens pass</h2><span class="pmeta">${n===st.length?'Allt klart i dag':`ca 20 minuter · ${n} av ${st.length} klara`}</span></div>${mooseHTML(n===st.length?'cheer':'happy','mz xs')}</div>
    <ol class="psteps">${st.map((x,i)=>`<li><button class="pstep ${x.done?'done':x===nxt?'next':''}" data-ps="${i}"><span class="pc">${x.done?I.ok:x===nxt?x.ic:`<b style="font-size:14px">${i+1}</b>`}</span><span class="pt"><b>${esc(x.ti)}</b><span>${esc(x.sub)}</span></span></button></li>`).join('')}</ol>
@@ -1424,10 +1452,7 @@ function vTest(v){
   <div class="seg" role="group" aria-label="Version">${MK.map((x,i)=>`<button data-mkv="${i}" aria-pressed="${i===MKV}">Version ${i+1}</button>`).join('')}</div>
   ${listHTML(PR.map(p=>rowHTML({icon:p[3],color:p[4],title:p[1],sub:p[2]+last('mock_'+m.id+'_'+p[0]),attrs:`data-mock="${m.id}:${p[0]}"`})))}
   <details class="card about"><summary><b>Så ser provet ut</b><span class="small muted">Fyra delar, betyg G eller IG</span></summary><ul class="rules">${MKI.parts.map(([n,t])=>`<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}<li>Hela provet tar ungefär 4–5 timmar, ofta uppdelat på flera dagar. Du måste klara varje del för att få G.</li></ul><p class="foot">${esc(MKI.note)}</p></details>
-  ${SF.length?`${headHTML('Medborgarskapsprovet','Sverige i fokus')}
-  ${listHTML([rowHTML({icon:FLAG,color:'var(--accent)',title:'Snabbquiz',sub:'10 frågor om Sverige, med förklaring',attrs:'data-civ="quick"'}),rowHTML({icon:I.test,color:'var(--accent)',title:'Provträning',sub:'25 frågor utan hjälp, resultat på slutet'+last('civ'),attrs:'data-civ="exam"'}),rowHTML({icon:I.book,color:'var(--accent)',title:'Alla frågor',sub:`${SF.length} frågor, kapitel för kapitel`,attrs:'data-civ="all"'})])}
-  <details class="card about"><summary><b>Öva ett kapitel</b><span class="small muted">13 kapitel i Sverige i fokus</span></summary>${listHTML(SFCH.map((c,i)=>rowHTML({label:String(i+1),color:'var(--accent)',title:c,sub:`${SF.filter(x=>x.ch===i).length} frågor`,attrs:`data-civ="ch${i}"`})))}</details>
-  <p class="foot">Bygger på Sverige i fokus, utbildningsmaterial till medborgarskapsprov (UHR och Skolverket, 2026). Frågorna är övningsfrågor, inte provets riktiga frågor.</p>`:''}
+  ${SF.length?`${headHTML('Medborgarskapsprovet','Sverige i fokus')}${listHTML([rowHTML({icon:FLAG,color:'var(--accent)',title:'Sverige i fokus',sub:'Fakta att lära sig och test, under Sverige',attrs:'data-tab="sv"'})])}`:''}
   ${headHTML('Kursprov','Från studieguiden')}
   ${listHTML(T_.map(t=>rowHTML({label:t[3],color:t[4],title:t[1],sub:t[2]+last(t[0]),attrs:`data-test="${t[0]}"`})))}
   <p class="foot">Kursproven bygger på studieguiden. Mål: minst 16 av 20 på del 1 och del 3, och 34 av 40 på del 2.</p></div>`;
@@ -2331,31 +2356,76 @@ function sfTag(x){return `<span class="sftag">${FLAG}<span>Sverige i fokus</span
 function sfEnHTML(t){return `<button class="linkbtn sfenb" type="button">In English</button><p class="sfen" hidden data-notr>${esc(t)}</p>`}
 function sfQ(x){return x?mcq({key:'c'+x.n,sf:x,label:'',prompt:x.q,opts:shuffle(x.o.slice()),ans:x.o[x.a],fb:x.f}):null}
 let sfView=null;
-function sfTodayList(){const d=DAY(),N=SF.length;return [0,1].map(k=>SF[((2*d+k)*37+11)%N])}
-function sfState(){const d=DAY(),s=P.sfd;return s&&!Array.isArray(s)&&s.d===d?s:{d,a:[]}}
-function sfCardHTML(){const L=sfTodayList(),st=sfState(),done=st.a.length;
-  let i=sfView!=null?sfView:Math.min(done,1);if(i>done)i=done;const x=L[i],an=st.a[i];
-  const right=st.a.filter(a=>a&&a[0]).length,last=done>=2;
-  const chip=last?`<span class="chip ${right===2?'okc':''}">${right===2?I.ok:''}${right} av 2 rätt</span>`:`<span class="chip">Fråga ${i+1} av 2</span>`;
-  const foot=an&&i===0&&!st.a[1]?`<span class="small muted">${an[0]?'Rätt!':'Nu vet du det.'}</span><button class="btn" id="sfNext">Nästa fråga</button>`
-    :`<span class="small muted">${last?'Nya frågor i morgon':'Två frågor om Sverige varje dag'}</span><button class="btn ${last?'':'ghost'}" id="sfGo">Öva 10 frågor</button>`;
-  return `<section class="card sfc" id="sfc"><div class="sfhead">${sfTag(x)}${chip}</div>
-   <p class="sfq" data-notr>${esc(x.q)}</p>${sfEnHTML(x.qe)}
-   <div class="sfopts">${x.o.map((o,k)=>`<button class="sfo ${an?(k===x.a?'right':k===an[1]?'wrong':''):''}" data-sfo="${k}" ${an?'disabled':''} data-notr>${esc(o)}</button>`).join('')}</div>
-   ${an?`<div class="sffact"><p data-notr>${esc(x.f)}</p><p class="small muted" data-notr>${esc(x.fe)}</p></div>`:''}
-   <div class="dmrow">${foot}</div></section>`}
-function bindSfCard(){const c=$('#sfc');if(!c)return;const L=sfTodayList(),st=sfState();let i=sfView!=null?sfView:Math.min(st.a.length,1);if(i>st.a.length)i=st.a.length;const x=L[i];
-  const redraw=()=>{const n=$('#sfc');if(n){n.outerHTML=sfCardHTML();bindSfCard()}};
-  $$('[data-sfo]',c).forEach(b=>b.onclick=()=>{if(st.a[i])return;const k=+b.dataset.sfo,ok=k===x.a;st.a[i]=[ok?1:0,k];P.sfd=st;sfView=i;grade('c'+x.n,ok);addXP(ok?5:2);beep(ok);
-    redraw();const nw=checkBadges();if(ok)confetti();if(nw.length)toast('Nytt märke · '+nw[0].ti)});
-  const nx=$('#sfNext',c);if(nx)nx.onclick=()=>{sfView=i+1;redraw()};
-  const g=$('#sfGo',c);if(g)g.onclick=()=>startCivics('quick')}
-function sfFactHTML(){const k=P.sfi=(P.sfi||0)+1;const x=SF[(k*37+3)%SF.length];if(!x)return '';
-  return `<section class="card sfc sfdyk">${sfTag(x)}<h3>Visste du?</h3><p data-notr>${esc(x.f)}</p><p class="small muted" data-notr>${esc(x.fe)}</p></section>`}
+/* Sverige i fokus, learn first: facts in theme-interleaved order, a few new each day, recap only what was learned */
+const SFORD=(()=>{const by=SFCH.map((_,c)=>SF.filter(x=>x.ch===c));const out=[];for(let r=0;out.length<SF.length;r++)by.forEach(l=>{if(l[r])out.push(l[r])});return out})();
+const sfL=()=>P.sfl||(P.sfl={});
+const sfLearnedList=()=>SF.filter(x=>sfL()[x.n]);
+function sfPace(){return P.sfpace||3}
+function sfDay(){const d=DAY();let s=P.sfdd;
+  if(!s||s.d!==d){const L=sfL();const fresh=SFORD.filter(x=>!L[x.n]).slice(0,sfPace()).map(x=>x.n);
+    const old=SF.filter(x=>L[x.n]&&L[x.n]<d);const weak=x=>{const r=P.srs['c'+x.n];return r?r[0]*10+(r[1]||0)%7:-1};
+    const rev=shuffle(old).sort((a,b)=>weak(a)-weak(b)).slice(0,Math.min(2,old.length)).map(x=>x.n);
+    s=P.sfdd={d,ids:fresh,rev,ra:[],read:[]};save()}
+  return s}
+const sfBy=n=>SF.find(x=>x.n===n);
+function sfDone(){const s=sfDay();return s.ra.length>=s.rev.length&&s.ids.every(n=>s.read.includes(n))}
+function sfCardHTML(){const s=sfDay(),tot=SF.length,lc=sfLearnedList().length;
+  const head=(t,chip)=>`<div class="sfhead"><span class="sftag">${FLAG}<span>Dagens fakta</span><i>${esc(t)}</i></span>${chip}</div>`;
+  if(sfView&&sfView.rev!=null){const x=sfBy(s.rev[sfView.rev]),an=s.ra[sfView.rev];
+    return `<section class="card sfc" id="sfc">${head(SFCH[x.ch],`<span class="chip ${an[0]?'okc':''}">${an[0]?I.ok+'Rätt':'Nu vet du'}</span>`)}
+     <p class="sfq" data-notr>${esc(x.q)}</p><div class="sfopts">${x.o.map((o,k)=>`<button class="sfo ${k===x.a?'right':k===an[1]?'wrong':''}" disabled data-notr>${esc(o)}</button>`).join('')}</div>
+     <div class="sffact"><p data-notr>${esc(x.f)}</p></div><div class="dmrow"><span></span><button class="btn" id="sfNext">Fortsätt</button></div></section>`}
+  if(s.ra.length<s.rev.length){const i=s.ra.length,x=sfBy(s.rev[i]);const an=s.ra[i];
+    return `<section class="card sfc" id="sfc">${head('Repetition',`<span class="chip">Repetition ${i+1} av ${s.rev.length}</span>`)}
+     <p class="small muted" style="margin:0">Kommer du ihåg? Den här faktan läste du tidigare.</p>
+     <p class="sfq" data-notr>${esc(x.q)}</p>${sfEnHTML(x.qe)}
+     <div class="sfopts">${x.o.map((o,k)=>`<button class="sfo" data-sfo="${k}" data-notr>${esc(o)}</button>`).join('')}</div></section>`}
+  const un=s.ids.filter(n=>!s.read.includes(n));
+  if(un.length){const x=sfBy(un[0]),k=s.ids.indexOf(un[0]);
+    return `<section class="card sfc sflearn" id="sfc">${head(SFCH[x.ch],`<span class="chip">Fakta ${k+1} av ${s.ids.length}</span>`)}
+     <div class="say sffl"><p data-notr>${esc(x.f)}</p>${spkBtn(x.f)}</div>${sfEnHTML(x.fe)}
+     <div class="dmrow"><span class="small muted">Läs, lyssna och gå vidare. Inga frågor nu.</span><button class="btn" id="sfRead">Jag har läst</button></div></section>`}
+  return `<section class="card sfc" id="sfc">${head('Klart för i dag',`<span class="chip okc">${I.ok}${s.ids.length} nya</span>`)}
+   <p style="margin:0;font-weight:800">Du har lärt dig ${lc} av ${tot} fakta om Sverige.</p><div class="pbar"><i style="width:${lc/tot*100}%"></i></div>
+   <div class="dmrow"><button class="linkbtn" id="sfMore">Lär mig en till</button><button class="btn ghost" id="sfLib">Alla fakta och test</button></div></section>`}
+function bindSfCard(){const c=$('#sfc');if(!c)return;const s=sfDay();
+  const redraw=()=>{const n=$('#sfc');if(n){n.outerHTML=sfCardHTML();bindSfCard()}if(sfDone())markPass('sif')};
+  $$('[data-sfo]',c).forEach(b=>b.onclick=()=>{const i=s.ra.length,x=sfBy(s.rev[i]);const k=+b.dataset.sfo,ok=k===x.a;s.ra.push([ok?1:0,k]);grade('c'+x.n,ok);addXP(ok?5:2);beep(ok);sfView={rev:i};save();redraw()});
+  const nx=$('#sfNext',c);if(nx)nx.onclick=()=>{sfView=null;redraw()};
+  const rd=$('#sfRead',c);if(rd)rd.onclick=()=>{const n=s.ids.find(n=>!s.read.includes(n));s.read.push(n);sfL()[n]=DAY();addXP(3);save();redraw();const nw=checkBadges();if(nw.length)toast('Nytt märke · '+nw[0].ti)};
+  const mo=$('#sfMore',c);if(mo)mo.onclick=()=>{const L=sfL();const x=SFORD.find(x=>!L[x.n]&&!s.ids.includes(x.n));if(!x)return toast('Du har läst alla fakta!');s.ids.push(x.n);save();redraw()};
+  const lb=$('#sfLib',c);if(lb)lb.onclick=()=>{TAB='sv';render()}}
+function sfFactHTML(){const pool=sfLearnedList();if(!pool.length)return '';const x=pool[(P.sfi=(P.sfi||0)+1)*7%pool.length];
+  return `<section class="card sfc sfdyk">${sfTag(x)}<h3>Kommer du ihåg?</h3><div class="say"><p data-notr style="flex:1">${esc(x.f)}</p>${spkBtn(x.f,'sm')}</div><p class="small muted" data-notr>${esc(x.fe)}</p></section>`}
+/* Sverige tab: fact library + tests */
+let svState={q:'',en:false,open:-1};
+function vSverige(v){const tot=SF.length,L=sfL(),lc=sfLearnedList().length,st=svState;
+  const q=norm(st.q);
+  v.innerHTML=`<div class="stack">
+   <section class="card svtop"><div class="svh">${FLAG.replace('class="flag"','class="flag big"')}<div><h2>Sverige i fokus</h2><span>Lär dig lite varje dag. Testa bara det du har läst.</span></div></div>
+    <div class="rrow"><b>Lärda fakta</b><span class="pbar"><i class="${lc/tot>=.75?'g':lc/tot>=.4?'w':'b'}" style="width:${lc/tot*100}%"></i></span><em>${lc} av ${tot}</em></div>
+    <div class="svbtns"><button class="btn" id="svTest" ${lc<4?'disabled':''}>Testa det jag har lärt mig</button><button class="btn ghost" id="svExam">Provträning · 25 frågor</button></div>
+    ${lc<4?'<p class="small muted" style="margin:0">Läs några fakta först, så kan du testa dig.</p>':''}
+    <div class="row" style="gap:10px;align-items:center"><span class="lab">Nya fakta per dag</span><div class="pick">${[2,3,5].map(n=>`<button data-pace="${n}" aria-pressed="${sfPace()===n}">${n}</button>`).join('')}</div></div></section>
+   <div class="search">${I.search}<input id="svq" type="search" placeholder="Sök bland fakta" value="${esc(st.q)}" autocomplete="off"></div>
+   <div class="row" style="justify-content:flex-end"><button class="linkbtn" id="sven">${st.en?'Dölj engelska':'Visa engelska'}</button></div>
+   ${SFCH.map((c,ci)=>{const xs=SF.filter(x=>x.ch===ci).filter(x=>!q||norm(x.f+' '+x.fe).includes(q));if(q&&!xs.length)return '';const all=SF.filter(x=>x.ch===ci),ln=all.filter(x=>L[x.n]).length;
+     return `<details class="card svch" ${q||st.open===ci?'open':''} data-ch="${ci}"><summary><span class="svn">${ci+1}</span><span class="rt"><b>${esc(c)}</b><span>${ln} av ${all.length} lärda</span></span><span class="svmini"><i style="width:${ln/all.length*100}%"></i></span></summary>
+      <ul class="svlist">${xs.map(x=>`<li class="${L[x.n]?'lrn':''}"><span class="dot" title="${L[x.n]?'Lärd':'Inte läst än'}">${L[x.n]?I.ok:''}</span><div class="svt"><p data-notr>${esc(x.f)}</p>${st.en?`<p class="small muted" data-notr>${esc(x.fe)}</p>`:''}</div>${spkBtn(x.f,'sm')}${L[x.n]?'':`<button class="linkbtn svlearn" data-learn="${x.n}">Lärd</button>`}</li>`).join('')}</ul>
+      <div class="dmrow"><span class="small muted">Testet tar frågor från hela temat.</span><button class="btn ghost" data-civ="ch${ci}">Testa temat</button></div></details>`}).join('')}
+   <p class="foot">Bygger på Sverige i fokus, utbildningsmaterial till medborgarskapsprov (UHR och Skolverket, 2026). Faktan är sammanfattningar och frågorna är övningsfrågor, inte provets riktiga frågor.</p></div>`;
+  const t=$('#svTest',v);t.onclick=()=>startCivics('learned');$('#svExam',v).onclick=()=>startCivics('exam');
+  $$('[data-pace]',v).forEach(b=>b.onclick=()=>{P.sfpace=+b.dataset.pace;save();vSverige(v)});
+  $$('[data-civ]',v).forEach(b=>b.onclick=()=>startCivics(b.dataset.civ));
+  $$('[data-learn]',v).forEach(b=>b.onclick=e=>{e.preventDefault();sfL()[+b.dataset.learn]=DAY();addXP(3);save();const ch=+b.closest('[data-ch]').dataset.ch;svState.open=ch;vSverige(v)});
+  $$('details.svch',v).forEach(d=>d.addEventListener('toggle',()=>{if(d.open)svState.open=+d.dataset.ch}));
+  $('#sven',v).onclick=()=>{st.en=!st.en;vSverige(v)};
+  const sq=$('#svq',v);sq.oninput=()=>{st.q=sq.value;clearTimeout(sq._t);sq._t=setTimeout(()=>{vSverige(v);const n=$('#svq');n.focus();n.setSelectionRange(n.value.length,n.value.length)},250)}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.sfenb');if(!b)return;const p=b.nextElementSibling;if(p){p.hidden=!p.hidden;b.textContent=p.hidden?'In English':'Dölj engelska'}});
 function startCivics(k){let qs=[],title='Sverige i fokus',exam=null;
   const weak=x=>{const s=P.srs['c'+x.n];return s?s[0]:-1};
   if(k==='quick')qs=shuffle(SF.slice()).sort((a,b)=>weak(a)-weak(b)).slice(0,10);
+  else if(k==='learned'){qs=shuffle(sfLearnedList()).sort((a,b)=>weak(a)-weak(b)).slice(0,10);title='Testa det du har lärt dig'}
   else if(k==='exam'){qs=shuffle(SF.slice()).slice(0,25);title='Medborgarskapsprov · övning';exam='civ'}
   else if(k==='all'){qs=SF.slice().sort((a,b)=>a.ch-b.ch||a.n-b.n);title='Sverige i fokus · alla frågor'}
   else if(k.startsWith('ch')){const c=+k.slice(2);qs=SF.filter(x=>x.ch===c);title=SFCH[c]}
@@ -2566,6 +2636,36 @@ function badgesHTML(){P.badges=P.badges||{};const n=BADGES.filter(b=>P.badges[b.
    Learning content (words, sentences, texts, exam items, grammar names) always stays Swedish.
    Only the interface around it is translated. */
 const EN={
+ "Dagens fakta":"Today's facts",
+ "Lär dig fakta om Sverige":"Learn facts about Sweden",
+ "Repetition":"Review",
+ "Kommer du ihåg? Den här faktan läste du tidigare.":"Do you remember? You read this fact earlier.",
+ "Rätt":"Right",
+ "Nu vet du":"Now you know",
+ "Läs, lyssna och gå vidare. Inga frågor nu.":"Read, listen and move on. No questions now.",
+ "Jag har läst":"I have read it",
+ "Klart för i dag":"Done for today",
+ "Lär mig en till":"Teach me one more",
+ "Alla fakta och test":"All facts and tests",
+ "Kommer du ihåg?":"Do you remember?",
+ "Sverige":"Sweden",
+ "Sverige i fokus":"Sweden in focus",
+ "Lär dig lite varje dag. Testa bara det du har läst.":"Learn a little every day. Only test what you have read.",
+ "Lärda fakta":"Facts learned",
+ "Testa det jag har lärt mig":"Test what I have learned",
+ "Provträning · 25 frågor":"Practice test · 25 questions from everything",
+ "Läs några fakta först, så kan du testa dig.":"Read a few facts first, then you can test yourself.",
+ "Nya fakta per dag":"New facts per day",
+ "Sök bland fakta":"Search the facts",
+ "Visa engelska":"Show English",
+ "Dölj engelska":"Hide English",
+ "Lärd":"Learned",
+ "Inte läst än":"Not read yet",
+ "Testet tar frågor från hela temat.":"The test uses questions from the whole theme.",
+ "Testa temat":"Test the theme",
+ "Testa det du har lärt dig":"Test what you have learned",
+ "Fakta att lära sig och test, under Sverige":"Facts to learn and tests, under Sweden",
+ "Du har läst alla fakta!":"You have read all the facts!",
  "Nytt ord. Lyssna och läs. Inget att svara på.":"New word. Listen and read. Nothing to answer.",
  "Tryck på högtalaren för att höra ordet igen. Gå vidare med Jag har koll.":"Tap the speaker to hear the word again. Move on with Got it.",
  "Läs regeln och exemplen. Sedan övar du.":"Read the rule and the examples. Then you practise.",
@@ -2882,6 +2982,7 @@ const ENRX=[
  [/^(\d+) bindeord$/,'$1 linking words'],[/^(\d+) ord\/min$/,'$1 words/min'],[/^Bindeord du använde: (.+)$/,m=>'Linking words you used: '+m[1]],[/^(\d+) kvar$/,'$1 left'],
  [/^Fråga (\d+) av (\d+)$/,'Question $1 of $2'],[/^(\d+) av (\d+) rätt$/,'$1 of $2 correct'],[/^(\d+) frågor, kapitel för kapitel$/,'$1 questions, chapter by chapter'],
  [/^ca 20 minuter · (\d+) av (\d+) klara$/,'about 20 minutes · $1 of $2 done'],[/^(\d+) kort väntar$/,'$1 cards due'],[/^(\d+) lektioner kvar · ungefär (\d+) om dagen$/,'$1 lessons left · about $2 a day'],[/^(\d+) av (\d+) lektioner · (\d+) ord$/,'$1 of $2 lessons · $3 words'],[/^Längd: (\d+) ord$/,'Length: $1 words'],[/^Stycken: (\d+)$/,'Paragraphs: $1'],[/^Bindeord: (\d+)$/,'Linking words: $1'],[/^(\d+) texter$/,'$1 texts'],[/^(\d+) inspelningar$/,'$1 recordings'],[/^(\d+) nyhetsavsnitt$/,'$1 news episodes'],[/^Del (\d) · kapitel (.+)$/,'Part $1 · chapters $2'],
+ [/^Fakta (\d+) av (\d+)$/,'Fact $1 of $2'],[/^Repetition (\d+) av (\d+)$/,'Review $1 of $2'],[/^(\d+) nya$/,'$1 new'],[/^Du har lärt dig (\d+) av (\d+) fakta om Sverige\.$/,'You have learned $1 of $2 facts about Sweden.'],[/^(\d+) av (\d+) lärda$/,'$1 of $2 learned'],
  [/^Låt Claude rätta om (\d+) skrivna svar$/,'Let Claude re-mark $1 written answers'],
 ];
 function trS(t){if(Object.prototype.hasOwnProperty.call(EN,t))return EN[t];
@@ -2913,7 +3014,7 @@ function bindLang(){}
 
 /* ---------- boot ---------- */
 render();
-window.__build=buildStation;window.__disp=disp;window.__svOnly=svOnly;window.__D={W,S,X,R,L,GR,MK,LINES,WTASKS};
+window.__build=buildStation;window.__disp=disp;window.__svOnly=svOnly;window.__D={W,S,X,R,L,GR,MK,LINES,WTASKS,SF};
 })();
 </script>
 </body>
