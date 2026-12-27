@@ -146,9 +146,9 @@ b,strong{font-weight:800}
 .btn[disabled]{background:var(--line);color:var(--faint);box-shadow:0 var(--edge) 0 var(--line2);pointer-events:none;opacity:1}
 .btn svg{width:20px;height:20px;stroke-width:2.2}
 .linkbtn{color:var(--accent);font-weight:800;font-size:14px;align-self:flex-start;padding:6px 0;letter-spacing:.02em}
-.back{display:inline-grid;place-items:center;width:40px;height:40px;margin-left:-8px;color:var(--faint);flex:none;border-radius:12px}
-.back span{display:none}
-.back svg{width:28px;height:28px;stroke-width:2.6}
+.shead .back,.back:not(.face){display:inline-grid;place-items:center;width:40px;height:40px;margin-left:-8px;color:var(--faint);flex:none;border-radius:12px}
+.back:not(.face) span{display:none}
+.back:not(.face) svg{width:28px;height:28px;stroke-width:2.6}
 .back:active{background:var(--sunk)}
 
 /* ---------- home ---------- */
@@ -170,9 +170,9 @@ b,strong{font-weight:800}
 .pstep .pc svg{width:16px;height:16px;stroke-width:3}
 .pstep.done .pc{background:var(--sun);border-color:var(--sun);color:#174A84}
 .pstep.done .pt b{opacity:.75}
-.pstep.next{background:#fff;color:var(--ink);border-color:#fff}
+.pstep.next{background:#fff;color:#14212B;border-color:#fff}
 .pstep.next .pc{border-color:var(--accent);color:var(--accent)}
-.pstep.next .pt span{color:var(--muted)}
+.pstep.next .pt span{color:#5E6E7A}
 .pstep .pt{flex:1;min-width:0;display:flex;flex-direction:column}
 .pstep .pt b{font-size:16px;font-weight:900;line-height:1.2}
 .pstep .pt span{font-size:13px;font-weight:700;color:var(--hero-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -381,7 +381,7 @@ b,strong{font-weight:800}
 .fcin{position:relative;flex:1;transition:transform .45s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .fc.flip .fcin{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px;display:flex;flex-direction:column;gap:12px;justify-content:center;align-items:center;text-align:center;overflow:auto;box-shadow:0 5px 0 var(--line)}
-.face.back{transform:rotateY(180deg)}
+.face.back{transform:rotateY(180deg);width:auto;height:auto;margin:0;display:flex;color:inherit;border-radius:var(--r)}
 .face .tag{position:absolute;top:14px;left:16px}
 .rate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .rate button{min-height:58px;border-radius:14px;font-weight:900;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:2px solid var(--line);background:var(--surface);box-shadow:0 4px 0 var(--line);margin-bottom:4px}
@@ -665,6 +665,96 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
 .pnode.here{margin-top:30px}
 .sheet .lang{display:inline-flex}
 .sheet .lang button{height:32px;min-width:44px;font-size:14px}
+/* ===== MacBook / desktop layout ===== */
+.app .dsk,.rail{display:none}
+.mob{display:contents}
+.wgrid{display:flex;flex-direction:column;gap:18px}
+.wcol{display:contents}
+.o1{order:1}.o2{order:2}.o3{order:3}.o4{order:4}.o5{order:5}.o6{order:6}.o7{order:7}
+.keylist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.keylist li{display:flex;align-items:center;gap:14px}
+.keylist kbd{flex:none;min-width:150px;font:inherit;font-weight:900;font-size:14px;padding:6px 10px;border:2px solid var(--line);border-bottom-width:4px;border-radius:10px;text-align:center;background:var(--surface)}
+.nempty{display:flex;flex-direction:column;align-items:center;gap:10px;padding:60px 0;color:var(--muted)}
+@media (min-width:1024px){
+  :root{--navh:0px}
+  .app{max-width:none;display:grid;grid-template-columns:240px minmax(0,1fr) 360px;grid-template-rows:100%;grid-template-areas:"nav main rail"}
+  .apphead{display:none}
+  .tabs{grid-area:nav;position:static;transform:none;width:auto;max-width:none;display:flex;flex-direction:column;gap:6px;border-top:0;border-right:2px solid var(--line);padding:26px 16px 20px;overflow-y:auto}
+  .tab{flex-direction:row;justify-content:flex-start;gap:16px;min-height:52px;padding:0 14px;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);cursor:pointer;flex:none}
+  .tab:hover{background:var(--surface2,rgba(0,0,0,.04))}
+  .tab svg{width:30px;height:30px}
+  .tab .tico{display:grid;place-items:center}
+  .sbrand{display:flex;align-items:center;gap:8px;padding:0 12px 24px;font-size:26px}
+  .sbx{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:14px;border-top:2px solid var(--line)}
+  .sbset{display:flex;margin-top:auto}
+  .view{grid-area:main;min-height:0;padding:36px 48px 56px}
+  .view>*{max-width:760px;margin-left:auto;margin-right:auto}
+  .rail{grid-area:rail;display:flex;flex-direction:column;gap:18px;padding:26px 28px 32px 8px;overflow-y:auto;min-height:0}
+  .rail .sect{margin:4px 0 -8px}
+  .rstats{display:flex;align-items:center;gap:22px;min-height:44px;padding:0 4px}
+  .rstats .stat{display:inline-flex;align-items:center;gap:6px;font-size:19px;font-weight:900}
+  .rstats .stat svg{width:26px;height:26px}
+  .rstats .fire{color:var(--sun-dk,#E08A00)}.rstats .fire.off{color:var(--faint)}
+  .rstats .xp{color:var(--accent)}
+  .rstats .instbtn{margin-left:auto}
+  .rgoal{padding:16px 18px}
+  .rgoal .trow{display:flex;justify-content:space-between;align-items:center}
+  .rgoal .mz{width:54px;margin:-8px -6px -10px 0}
+  .setexam{text-align:left;width:100%;cursor:pointer}
+  .setexam .cd svg{width:28px;height:28px}
+  .rfoot{display:flex;gap:18px;justify-content:center}
+  .mob{display:none}
+  .app .dsk.sbrand{display:flex}.app .dsk.sbx{display:flex}.app .dsk.sbset{display:flex}
+  .psteps{display:grid;grid-template-columns:1fr 1fr}
+  .view .grid2{grid-template-columns:repeat(3,1fr)}
+  .wl{display:grid;grid-template-columns:1fr 1fr;column-gap:0}
+  .wl li:nth-child(odd){border-right:2px solid var(--line)}
+  .wl li:nth-last-child(2):nth-child(odd){border-bottom:0}
+  .lrow,.opt,.btn,.mode,.pstep,.node,.uband,.ncard,.tab,.xo{cursor:pointer}
+  .lrow:hover,.mode:hover,.ncard:hover{border-color:var(--line2,#cfd8df)}
+  .opt:hover:not([disabled]):not(.sel){background:var(--surface2,rgba(0,0,0,.03))}
+  .btn:hover{filter:brightness(1.05)}
+  .toast{bottom:32px}
+  .sheet{align-items:center}
+  .sheet .panel{border-radius:24px;max-width:560px;max-height:88%;padding:28px 30px}
+  /* sessions use the full screen */
+  .session{max-width:none}
+  .session{--pad:max(48px,calc((100% - 900px)/2))}
+  .shead{padding:22px var(--pad) 14px}
+  .shead .kbh{display:inline;font-size:13px;font-weight:800;color:var(--faint);white-space:nowrap}
+  .stage{padding:30px var(--pad) 48px;gap:22px}
+  .sfoot{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:14px 20px;padding:22px var(--pad) 26px}
+  .sfoot>*{flex:1 1 100%;order:3}
+  .sfoot>.fb{flex:1 1 0;order:1;min-width:0}
+  .sfoot>#skip{flex:0 0 auto;order:1;margin-right:auto}
+  .sfoot>.btn{flex:0 0 auto;width:auto;min-width:240px;order:2}
+  .sfoot .navrow{justify-content:flex-end}.sfoot .navrow .btn{flex:0 0 auto;min-width:200px}
+  .session .opts:not(.two){grid-template-columns:1fr 1fr}
+  .opt{font-size:18px;min-height:68px}
+  .reader p{font-size:19px}
+  .fc{min-height:420px;max-width:620px;width:100%;margin:0 auto}
+  .rate{max-width:none}
+  /* mock exam: text left, questions right */
+  .session:has(.stage>.xqs:not(:empty)){--pad:max(40px,calc((100% - 1280px)/2))}
+  .stage:has(>.xqs:not(:empty)){display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-flow:row dense;column-gap:36px;row-gap:18px;align-content:start}
+  .stage:has(>.xqs:not(:empty))>.qlabel{grid-column:1/-1}
+  .stage:has(>.xqs:not(:empty))>.xtext{grid-column:1;grid-row:2/span 6;position:sticky;top:0;align-self:start;max-height:calc(100vh - 230px);overflow-y:auto}
+  .stage:has(>.xqs:not(:empty))>.hint,.stage:has(>.xqs:not(:empty))>.xqs{grid-column:2}
+  /* news: list left, episode right */
+  .session:has(.npane){--pad:max(40px,calc((100% - 1240px)/2))}
+  .npane{display:grid;grid-template-columns:420px minmax(0,1fr);gap:32px;align-items:start}
+  .ncol{display:flex;flex-direction:column;gap:14px;position:sticky;top:0}
+  .ndet{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .ndet #nback{display:none}
+  .ncard.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,var(--line))}
+  /* writing workshop: three columns */
+  .session:has(.wgrid){--pad:max(36px,calc((100% - 1360px)/2))}
+  .wgrid{display:grid;grid-template-columns:320px minmax(0,1fr) 330px;gap:26px;align-items:start}
+  .wcol{display:flex;flex-direction:column;gap:16px}
+  .wcl,.wcr{position:sticky;top:0}
+  .wbox textarea{min-height:calc(100vh - 360px);font-size:18px;line-height:1.7}
+}
+@media (min-width:1500px){.app{grid-template-columns:270px minmax(0,1fr) 400px}}
 </style>
 </head>
 <body>
@@ -1063,13 +1153,43 @@ try{const t=sessionStorage.getItem('sfi-tab');if(t)TAB=t}catch(e){}
 const root=$('#app');
 function render(){
   if(SES)return;
-  root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny">${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}</nav>`;
+  root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny"><div class="brand sbrand dsk" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}<div class="sbx dsk"><button class="tab" id="sbNews"><span class="tico">${I.radio}</span>Nyheter</button><button class="tab" id="sbWrite"><span class="tico">${I.pen}</span>Skriva</button></div><button class="tab sbset dsk" id="sbSet"><span class="tico">${I.gear}</span>Inställningar</button></nav><aside class="rail" id="rail" aria-label="Dina framsteg">${railHTML()}</aside>`;
   {const s=$('#settings');if(s)s.onclick=openSettings;const ib=$('#inst');if(ib)ib.onclick=doInstall;bindLang()};
+  $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;bindRail();
   const v=$('#view');
   ({home:vHome,lines:vLines,practice:vPractice,test:vTest,lib:vLib})[TAB](v);
 }
 root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){TAB=t.dataset.tab;try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render();$('#view').scrollTop=0}});
 function topbar(){return ''}
+const DESK=()=>{try{return matchMedia('(min-width:1024px)').matches}catch(e){return false}};
+function railHTML(){const d=DAY(),today=P.days[d]||0,sk=streakNow(),pct=Math.min(1,today/P.goal);
+  return `<div class="rstats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp}</span>${canInstall()?`<button class="instbtn" id="rinst">${I.download}<span class="ls">Installera</span></button>`:''}</div>
+  <section class="card today rgoal"><div class="trow"><div><span class="lab">Dagens mål</span><b>${today} av ${P.goal} XP</b></div>${mooseHTML(today>=P.goal?'cheer':'happy','mz xs')}</div><div class="pbar"><i style="width:${pct*100}%"></i></div>${weekHTML()}<div class="tmeta">${learnedCount()} ord sitter · ${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</div></section>
+  ${examHTML()||`<button class="card countdown setexam" id="rexam"><div class="cd">${I.cal}</div><div class="rt"><b>Datum för nationella provet</b><span>Lägg in datumet så räknar appen ut takten</span></div></button>`}
+  ${readyHTML()}
+  <p class="foot rfoot"><button class="linkbtn" id="rkeys">Kortkommandon</button><button class="linkbtn" id="rabout">Om appen</button></p>`}
+function bindRail(){const r=$('#rail');if(!r)return;const g=(id,f)=>{const el=$('#'+id,r);if(el)el.onclick=f};
+  g('rexam',openSettings);g('rabout',openAbout);g('rkeys',openKeys);g('rinst',doInstall)}
+function openKeys(){sheet(`<div class="row"><h2>Kortkommandon</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div>
+  <ul class="keylist">${[['1 – 4 eller A – D','Välj ett svar'],['Enter','Kolla svaret, fortsätt'],['Mellanslag','Lyssna igen, vänd kortet, spela eller pausa'],['1 – 4 på kort','Igen, Svårt, Bra, Lätt'],['Esc','Stäng lektionen eller rutan'],['/','Sök i Ordboken']].map(([k,t])=>`<li><kbd>${k}</kbd><span>${t}</span></li>`).join('')}</ul>
+  <button class="btn block" data-close>Okej</button>`,(p,close)=>$$('[data-close]',p).forEach(b=>b.onclick=close))}
+/* keyboard control (MacBook) */
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
+  const sh=$('.sheet');
+  if(e.key==='Escape'){if(sh){sh.remove();e.preventDefault();return}if(SES){const q=$('#quit');if(q){q.click();e.preventDefault()}}return}
+  if(sh||typing)return;
+  const vis=el=>el&&!el.disabled&&el.getClientRects().length>0;
+  const hit=el=>{if(vis(el)){e.preventDefault();el.click();return true}return false};
+  if(e.key==='Enter'){for(const q of ['#cont','#chk','#next','#flip','#popgo','#passGo'])if(hit($(q)))return;return}
+  if(!SES){if(e.key==='/'){const q=$('#q');if(q){e.preventDefault();q.focus()}}return}
+  if(e.key===' '){for(const q of ['#flip','#pp','#play','.stage .spk:not(.slow)','.stage [data-say]','#foot .spk'])if(hit($(q)))return;return}
+  const k=e.key.toLowerCase();let n='123456789'.indexOf(k);if(n<0)n='abcd'.indexOf(k);if(n<0)return;
+  const rate=$$('#foot .rate [data-r]');if(rate.length){hit(rate[n]);return}
+  const opts=$$('.stage .opt:not([disabled])');if(opts.length){hit(opts[n]);return}
+  if(/\d/.test(k)){const tiles=$$('#bank .tile:not(.used)');if(tiles.length)hit(tiles[n])}
+});
 function topbarHTML(){const sk=streakNow();return `<header class="top"><div class="brand" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>
   <div class="stats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp>9999?Math.round(P.xp/1000)+'k':P.xp}</span></div>
   <div class="topr">${installBtn()}<button class="iconbtn" id="settings" aria-label="Inställningar">${I.gear}</button></div></header>`}
@@ -1131,7 +1251,7 @@ function vHome(v){
   v.innerHTML=`<div class="stack">
   <div class="greet">${mooseHTML(today>=P.goal?'cheer':'happy')}<div class="bubble"><h2>${greet()}!</h2><span>${sk>1?`${sk} dagar i rad. Fortsätt så!`:today>=P.goal?'Dagens mål är nått. Snyggt!':'Redo för lite svenska?'}</span></div></div>
   ${passHTML()}
-  ${examHTML()}
+  <div class="mob">${examHTML()}</div>
   <section class="card dm"><div class="dmhead"><span class="lab">Dagens mening</span>${dmDone?`<span class="chip okc">${I.ok}Klar i dag</span>`:''}</div>
     <div class="say dmsay"><p class="dmsv">${esc(s.sv)}</p>${spkBtn(s.sv)}</div>
     <p class="dmen" id="dmen" hidden>${esc(s.en)}</p>
@@ -1141,12 +1261,12 @@ function vHome(v){
   ${listHTML([
     rowHTML({icon:I.redo,color:'var(--l4)',title:'Dagens repetition',sub:due?`${due} kort väntar`:'Inget väntar, du får nya ord',attrs:'id="goReview"'}),
     rowHTML({icon:I.x,color:'var(--bad)',title:'Mina fel',sub:mist?`${mist} saker att öva igen`:'Inga fel just nu',attrs:'id="goMist"'})])}
-  ${headHTML('Din vecka')}
+  <div class="mob">${headHTML('Din vecka')}
   <section class="card today"><div class="trow"><div><span class="lab">I dag</span><b>${today} av ${P.goal} XP</b></div>
     <div class="tstat"><span title="Dagar i rad" class="${today>=P.goal?'lit':''}">${I.fire}${sk}</span><span title="Total XP">${I.bolt}${P.xp}</span></div></div>
     <div class="pbar"><i style="width:${pct*100}%"></i></div>
     ${weekHTML()}
-    <div class="tmeta">${learnedCount()} ord sitter · ${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</div></section>
+    <div class="tmeta">${learnedCount()} ord sitter · ${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</div></section></div>
   ${badgesHTML()}
   <p class="foot homefoot"><span class="sync ${syncOn?'on':''}"><i></i>${syncOn?'Synkas mellan dina enheter':'Sparas på den här enheten'}</span><button class="linkbtn" id="about">Om appen</button></p>
   </div>`;
@@ -1210,7 +1330,7 @@ function vTest(v){
   const T_=[['test1','Slutprov del 1','Kapitel 1–3 · 20 uppgifter','20','var(--l0)'],['test2','Slutprov del 2','Kapitel 4–7 · 40 uppgifter','40','var(--l4)'],['test3','Slutprov del 3','Kapitel 8–9 · 20 uppgifter','20','var(--l9)'],['mix','Snabbprov','20 blandade uppgifter','20','var(--l2)'],['words','Ordprov','25 ord att skriva','25','var(--l1)']];
   const m=MK[MKV]||MK[0];
   const PR=[['lasa','Läsa A och B','Annonser, tabeller, e-post, artiklar, insändare · ca 90 min',I.book,'var(--l0)'],['hora','Höra','4 inspelningar, lyssna högst två gånger · ca 35 min',I.ear,'var(--l4)'],['skriva','Skriva','1 informell och 1 formell text · 90 min',I.pen,'var(--l9)'],['tala','Tala','Enskild uppgift och samtal i par · ca 15 min',I.spk,'var(--l2)']];
-  v.innerHTML=`<div class="stack">${readyHTML()}${headHTML('Nationella provet','Samma format som kurs D')}
+  v.innerHTML=`<div class="stack"><div class="mob">${readyHTML()}</div>${headHTML('Nationella provet','Samma format som kurs D')}
   ${listHTML(MK.map((x,i)=>rowHTML({label:String(i+1),color:['var(--sign)','var(--l4)','var(--l9)'][i%3],title:x.name,sub:`${x.theme} · alla fyra delar${last('mock_'+x.id+'_all')}`,attrs:`data-mock="${x.id}:all"`})).concat([rowHTML({icon:I.bolt,color:'var(--l2)',title:'Miniprov',sub:'15 minuter · läsa, lucktext och höra, blandat'+last('mini'),attrs:'data-mock="mini"'})]))}
   ${headHTML('Öva en del','Välj version')}
   <div class="seg" role="group" aria-label="Version">${MK.map((x,i)=>`<button data-mkv="${i}" aria-pressed="${i===MKV}">Version ${i+1}</button>`).join('')}</div>
@@ -1267,7 +1387,7 @@ function openSettings(){let armed=false;
   <div class="onb"><label class="lab" for="sexam">Datum för nationella provet</label><input type="date" id="sexam" value="${esc(P.exam||'')}"><p class="small muted" style="margin:-6px 0 0">Visar en nedräkning och hur många lektioner du behöver göra per dag.</p></div>
   <div><label class="lab" for="sstart" style="margin-bottom:8px">Jag läser just nu</label><select class="xsel" id="sstart">${U.map((u,i)=>`<option value="${i}" ${(P.start||0)===i?'selected':''}>${esc(u.lab)} · ${esc(u.n)}</option>`).join('')}</select><p class="small muted" style="margin:6px 0 0">Nästa lektion tas från det här kapitlet.</p></div>
   <div><div class="lab" style="margin-bottom:8px">Uppläsningstakt</div><div class="pick" id="pr">${[[.7,'Långsam'],[.9,'Normal'],[1.05,'Snabb']].map(([r,n])=>`<button data-r="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join('')}</div>
-   <p class="small muted" style="margin:8px 0 0">${TTS?(VOICE?`Röst: ${esc(VOICE.name)}`:'Ingen svensk röst hittades. Lägg till svenska under telefonens inställningar för uppläsning.'):'Uppläsning stöds inte här.'}</p>
+   <p class="small muted" style="margin:8px 0 0">${TTS?(VOICE?`Röst: ${esc(VOICE.name)}`:'Ingen svensk röst hittades. Lägg till en svensk röst i datorns eller telefonens inställningar för uppläsning.'):'Uppläsning stöds inte här.'}</p>
    <button class="btn ghost" style="margin-top:8px" data-say="Hej! Välkommen till SFI Kompis.">${I.spk} Testa rösten</button></div>
   <div class="row"><div class="lab">Ljudeffekter</div><div class="pick"><button id="snd" aria-pressed="${P.sound}">${P.sound?'På':'Av'}</button></div></div>
   <div><div class="lab" style="margin-bottom:6px">Claude-rättning</div><p class="small muted" style="margin:0">${AI?'På. Claude kan bedöma skrivna svar, texter och inspelningar.':aiState==='denied'?'Avstängd. Du har inte gett sidan lov att använda Claude.':'Inte tillgänglig på den här sidan. Svaren jämförs med facit.'}</p></div>
@@ -1331,7 +1451,7 @@ function runSession(cfg){
   if(!cfg.pass&&PASSK)cfg.pass=PASSK;PASSK=null;
   SES={...cfg,i:0,total:cfg.qs.length,graded:0,right:0,xp:0,combo:0,start:Date.now(),requeued:new Set(),log:[]};
   pageOpened();
-  root.innerHTML=`<div class="session" style="--lc:${cfg.lc}"><div class="shead"><button class="back" id="quit" aria-label="Stäng">${I.x}</button><div class="prog"><i id="pbar" style="width:0"></i></div><span class="combo" id="combo"></span></div><div class="stage" id="stage"></div><div class="sfoot" id="foot"></div></div>`;
+  root.innerHTML=`<div class="session" style="--lc:${cfg.lc}"><div class="shead"><button class="back" id="quit" aria-label="Stäng">${I.x}</button><div class="prog"><i id="pbar" style="width:0"></i></div><span class="kbh dsk">1–4 välj · Enter kolla · Mellanslag lyssna · Esc stäng</span><span class="combo" id="combo"></span></div><div class="stage" id="stage"></div><div class="sfoot" id="foot"></div></div>`;
   $('#quit').onclick=()=>endSession();
   showQ();
 }
@@ -2142,14 +2262,17 @@ async function fetchNews(pid){if(NEWSC[pid])return NEWSC[pid];
   const j=await r.json();const eps=(j.episodes||[]).map(e=>{const f=e.listenpodfile||e.downloadpodfile||{};return {id:e.id,ti:e.title,desc:e.description||'',url:e.url,img:e.imageurl,date:+(((e.publishdateutc||'').match(/\d+/))||[0])[0],audio:f.url,dur:f.duration||0,prog:pid}}).filter(e=>e.audio).filter((e,i,a)=>a.findIndex(o=>o.audio===e.audio||(o.desc===e.desc&&new Date(o.date).toDateString()===new Date(e.date).toDateString()))===i);
   NEWSC[pid]=eps;return eps}
 function stopNewsAudio(){try{if(NA){NA.pause();NA.removeAttribute('src');NA.load()}}catch(e){}NA=null}
-function openNews(){SES={news:true};pageOpened();
+let NCUR=null;
+function openNews(){SES={news:true};pageOpened();NCUR=null;
   root.innerHTML=`<div class="session"><div class="shead"><button class="back" id="quit" aria-label="Stäng">${I.x}</button><div style="flex:1;font-weight:900;font-size:18px">Nyheter på lätt svenska</div></div><div class="stage" id="stage"></div><div class="sfoot" id="foot" hidden></div></div>`;
-  $('#quit').onclick=()=>{stopNewsAudio();endSession()};newsList()}
+  $('#quit').onclick=()=>{stopNewsAudio();endSession()};
+  if(DESK())$('#stage').innerHTML=`<div class="npane"><div class="ncol" id="ncol"></div><div class="ndet" id="ndet"><div class="nempty">${mooseHTML('think','mz sm')}<p>Välj ett avsnitt till vänster.</p></div></div></div>`;
+  newsList()}
 const EXT=[
  {u:'https://www.svtplay.se/nyheter-pa-latt-svenska',ti:'SVT Nyheter på lätt svenska',sub:'Tv-nyheter varje vardag. Titta på ett inslag med textning.',ic:'tv',c:'var(--l1)'},
  {u:'https://8sidor.se',ti:'8 Sidor',sub:'Lättlästa nyheter. Läs en artikel och återberätta den.',ic:'read',c:'var(--l5)'},
  {u:'https://www.sverigesradio.se/klartext',ti:'Klartext på webben',sub:'Korta nyheter med text och ljud, läs och lyssna samtidigt.',ic:'radio',c:'var(--l7)'}];
-function newsList(){const st=$('#stage');if(!st)return;stopNewsAudio();const ft=$('#foot');if(ft)ft.hidden=true;
+function newsList(keep){const st=$('#ncol')||$('#stage');if(!st)return;if(!keep)stopNewsAudio();const ft=$('#foot');if(ft)ft.hidden=true;
   st.innerHTML=`<div class="seg" role="group">${NEWS_PROG.map(p=>`<button data-np="${p.id}" aria-pressed="${NPROG===p.id}">${p.n}</button>`).join('')}</div>
    <div id="nl" class="stack"><div class="aiwait"><span class="spin"></span>Hämtar de senaste avsnitten…</div></div>
    ${headHTML('Mer på lätt svenska')}
@@ -2160,10 +2283,12 @@ function newsList(){const st=$('#stage');if(!st)return;stopNewsAudio();const ft=
   $('#extDone').onclick=()=>{const d=DAY();P.ext=P.ext||{};if(P.ext[d]){toast('Redan registrerat i dag');return}P.ext[d]=1;addXP(10);markPass('lys');beep(true);toast('Bra! +10 XP')};
   const pid=NPROG,prog=NEWS_PROG.find(p=>p.id===pid);
   fetchNews(pid).then(eps=>{const nl=$('#nl');if(!nl||NPROG!==pid)return;
-    nl.innerHTML=eps.length?eps.map((e,i)=>{const rec=(P.news||{})[e.id];return `<button class="card ncard" data-ep="${i}" style="text-align:left;width:100%"><span class="nhead"><img src="${esc(e.img)}" alt="" loading="lazy"><span class="rt"><b>${esc(fmtDate(e.date))}</b><span>${esc(prog.n)} · ${Math.max(1,Math.round(e.dur/60))} min${rec&&rec.done?' · lyssnad':''}</span></span>${rec&&rec.done?`<span class="chip okc">${I.ok}</span>`:''}</span>${e.desc&&e.desc!==e.ti?`<span class="nbody"><span class="ndesc" style="display:block">${esc(e.desc)}</span></span>`:''}</button>`}).join(''):'<p class="hint">Inga avsnitt hittades just nu.</p>';
-    $$('[data-ep]',nl).forEach(b=>b.onclick=()=>newsEp(eps[+b.dataset.ep],prog))})
+    nl.innerHTML=eps.length?eps.map((e,i)=>{const rec=(P.news||{})[e.id];return `<button class="card ncard ${NCUR===e.id?'on':''}" data-ep="${i}" data-id="${e.id}" style="text-align:left;width:100%"><span class="nhead"><img src="${esc(e.img)}" alt="" loading="lazy"><span class="rt"><b>${esc(fmtDate(e.date))}</b><span>${esc(prog.n)} · ${Math.max(1,Math.round(e.dur/60))} min${rec&&rec.done?' · lyssnad':''}</span></span>${rec&&rec.done?`<span class="chip okc">${I.ok}</span>`:''}</span>${e.desc&&e.desc!==e.ti?`<span class="nbody"><span class="ndesc" style="display:block">${esc(e.desc)}</span></span>`:''}</button>`}).join(''):'<p class="hint">Inga avsnitt hittades just nu.</p>';
+    $$('[data-ep]',nl).forEach(b=>b.onclick=()=>newsEp(eps[+b.dataset.ep],prog));
+    if($('#ndet')&&eps.length&&!eps.some(e=>e.id===NCUR))newsEp(eps[0],prog)})
   .catch(()=>{const nl=$('#nl');if(nl)nl.innerHTML=`<div class="card" style="padding:16px"><b>Det gick inte att hämta nyheterna.</b><p class="hint" style="margin:6px 0 0">Kontrollera att du har internet och försök igen. Du kan också öppna länkarna nedan.</p></div>`})}
-function newsEp(e,prog){const st=$('#stage'),ft=$('#foot');P.news=P.news||{};const rec=P.news[e.id]||{};stopNewsAudio();
+function newsEp(e,prog){const inPane=!!$('#ndet');const st=$('#ndet')||$('#stage');let ft=inPane?null:$('#foot');P.news=P.news||{};const rec=P.news[e.id]||{};stopNewsAudio();NCUR=e.id;
+  if(inPane)$$('#ncol [data-id]').forEach(b=>b.classList.toggle('on',+b.dataset.id===e.id));
   st.innerHTML=`<button class="linkbtn" id="nback">‹ Alla avsnitt</button>
    <div class="card ncard"><div class="nhead"><img src="${esc(e.img)}" alt=""><span class="rt"><b>${esc(fmtDate(e.date))}</b><span>${esc(prog.full)}</span></span></div>
     <div class="nbody">${e.desc&&e.desc!==e.ti?`<p class="ndesc">${esc(e.desc)}</p>`:''}
@@ -2173,8 +2298,9 @@ function newsEp(e,prog){const st=$('#stage'),ft=$('#foot');P.news=P.news||{};con
    <section class="gcard task"><h3>Din uppgift</h3><ol><li>Lyssna en gång utan att stanna. Vilka nyheter handlar det om?</li><li>Lyssna igen och stanna efter varje nyhet. Skriv en mening om den.</li><li>Säg efter: spola tillbaka 5 sekunder och säg meningen högt.</li><li>Skriv ner tre nya ord och slå upp dem i Ordboken.</li></ol>
     <div class="typebox"><textarea id="nt" placeholder="Skriv här vad du hörde, med dina egna ord">${esc(rec.t||'')}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div>
     <p class="hint" id="nwc"></p>${AI?`<button class="btn ghost block" id="nai">${I.pen} Låt Claude rätta min svenska</button>`:''}<div id="naires"></div></section>
-   <p class="src">Källa: Sveriges Radio, ${esc(prog.full)}.</p>`;
-  $('#nback').onclick=newsList;
+   ${inPane?'<div class="ndf" id="ndf"></div>':''}<p class="src">Källa: Sveriges Radio, ${esc(prog.full)}.</p>`;
+  if(inPane){ft=$('#ndf');st.scrollTop=0;$('#stage').scrollTop=0}
+  $('#nback').onclick=()=>newsList();
   const a=NA=new Audio();a.preload='metadata';a.src=e.audio;let dragging=false;
   const pp=$('#pp'),pr=$('#pr'),pt=$('#pt');
   const upd=()=>{if(!$('#pt'))return;const d=a.duration||e.dur||1;if(!dragging)pr.value=Math.round(a.currentTime/d*1000);pt.textContent=`${fmtT(Math.floor(a.currentTime))} / ${fmtT(Math.round(d))}`};
@@ -2189,9 +2315,9 @@ function newsEp(e,prog){const st=$('#stage'),ft=$('#foot');P.news=P.news||{};con
   $$('[data-k]',st).forEach(b=>{b.onmousedown=ev=>ev.preventDefault();b.onclick=()=>{const p=nt.selectionStart??nt.value.length;nt.value=nt.value.slice(0,p)+b.dataset.k+nt.value.slice(p);nt.setSelectionRange(p+1,p+1);nt.focus();wc()}});
   const nai=$('#nai');if(nai)nai.onclick=async()=>{if((nt.value.match(/\S+/g)||[]).length<5)return toast('Skriv minst en mening först');nai.outerHTML=WAIT('Claude läser din text…');
     try{const j=await AI.json(pFix(nt.value),{modelTier:'quick'});const box=$('#naires');if(box){box.innerHTML=aiBox(j,false);const w=$('.task .aiwait');w&&w.remove()}}catch(err){const w=$('.task .aiwait');if(w)w.outerHTML=`<p class="hint">${esc(aiFail(err))}</p>`}};
-  ft.hidden=false;ft.className='sfoot';const done=!!(P.news[e.id]||{}).done;
+  if(!inPane){ft.hidden=false;ft.className='sfoot'}const done=!!(P.news[e.id]||{}).done;
   ft.innerHTML=`<button class="btn block ${done?'ghost':''}" id="ndone">${done?'Klar · lyssna gärna igen':'Klar med avsnittet +15 XP'}</button>`;
-  $('#ndone').onclick=()=>{const r=P.news[e.id]=Object.assign(P.news[e.id]||{},{t:nt.value});if(!r.done){r.done=DAY();addXP(15);markPass('lys');beep(true);confetti();toast('+15 XP')}save();stopNewsAudio();newsList()}}
+  $('#ndone').onclick=()=>{const r=P.news[e.id]=Object.assign(P.news[e.id]||{},{t:nt.value});if(!r.done){r.done=DAY();addXP(15);markPass('lys');beep(true);confetti();toast('+15 XP')}save();if(inPane){newsList(true);const b=$('#ndone');if(b){b.className='btn block ghost';b.textContent='Klar · lyssna gärna igen'}}else{stopNewsAudio();newsList()}}}
 function pFix(text){return `You are a kind Swedish teacher for ${LEARNER}. The learner listened to a short news broadcast in easy Swedish and wrote what they heard. You do not have the broadcast, so judge only the Swedish language.
 Learner's text: ${text}
 Reply with only this JSON object:
@@ -2233,14 +2359,14 @@ function writerList(){const st=$('#stage'),ft=$('#foot');ft.hidden=true;P.wr=P.w
    ${['Informell text','Formell text'].map(k=>`${headHTML(k==='Formell text'?'Formella texter':'Informella texter',k==='Formell text'?'Till myndighet, hyresvärd eller arbetsgivare':'Till en vän')}${listHTML(WTASKS.map((t,i)=>[t,i]).filter(([t])=>t.kind===k).map(([t,i])=>{const r=P.wr[t.key]||{};return rowHTML({icon:r.done?I.ok:I.pen,color:r.done?'var(--good)':k==='Formell text'?'var(--l7)':'var(--l9)',title:t.task.split(/[.!?]/)[0].slice(0,70),sub:`${t.src} · ${t.min}–${t.max} ord${r.t&&!r.done?' · utkast sparat':''}`,attrs:`data-wt="${i}"`})}))}`).join('')}`;
   $$('[data-wt]',st).forEach(b=>b.onclick=()=>writerTask(WTASKS[+b.dataset.wt]))}
 function writerTask(t){const st=$('#stage'),ft=$('#foot');P.wr=P.wr||{};const rec=P.wr[t.key]=P.wr[t.key]||{};
-  st.innerHTML=`<button class="linkbtn" id="wback">‹ Alla uppgifter</button>
-   <div class="card xtext"><span class="eyebrow">${esc(t.kind)} · ${t.min}–${t.max} ord</span><p style="font-size:17px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p></div>
-   <details class="card about"><summary><b>Mall för en ${t.kind==='Formell text'?'formell':'informell'} text</b><span class="small muted">Så bygger du texten</span></summary><ol class="steps" style="margin-top:12px;font-size:15px">${STRUCT[t.kind].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
-   <div class="typebox wbox"><textarea id="wt" placeholder="Skriv din text här. Tryck Enter mellan styckena.">${esc(rec.t||'')}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div>
-   <section class="gcard"><h3>Fraser att använda</h3>${PHRASES[t.kind].map(([h,ps])=>`<div><div class="small muted" style="font-weight:800;margin-bottom:4px">${esc(h)}</div><div class="phrase">${ps.map(p=>`<button data-ph="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`).join('')}</section>
-   <section class="gcard"><h3>Kontroll</h3><ul class="checks" id="wc"></ul><p class="small muted" style="margin:0">Kontrollen är ett stöd och hittar inte alla fel. Läs alltid igenom texten själv.</p></section>
-   <div id="wai"></div>
-   <details class="card about"><summary><b>Visa exempeltext</b><span class="small muted">Läs efter att du har skrivit själv</span></summary><div class="say" style="align-items:flex-start;gap:10px;margin-top:12px"><p style="margin:0;flex:1;line-height:1.6">${esc(t.model)}</p>${spkBtn(t.model,'sm')}</div></details>`;
+  st.innerHTML=`<button class="linkbtn" id="wback">‹ Alla uppgifter</button><div class="wgrid"><div class="wcol wcl">
+   <div class="card xtext o1"><span class="eyebrow">${esc(t.kind)} · ${t.min}–${t.max} ord</span><p style="font-size:17px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p></div>
+   <details class="card about o2" ${DESK()?'open':''}><summary><b>Mall för en ${t.kind==='Formell text'?'formell':'informell'} text</b><span class="small muted">Så bygger du texten</span></summary><ol class="steps" style="margin-top:12px;font-size:15px">${STRUCT[t.kind].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+   <section class="gcard o4"><h3>Fraser att använda</h3>${PHRASES[t.kind].map(([h,ps])=>`<div><div class="small muted" style="font-weight:800;margin-bottom:4px">${esc(h)}</div><div class="phrase">${ps.map(p=>`<button data-ph="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`).join('')}</section></div>
+   <div class="wcol wcm"><div class="typebox wbox o3"><textarea id="wt" placeholder="Skriv din text här. Tryck Enter mellan styckena.">${esc(rec.t||'')}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div></div>
+   <div class="wcol wcr"><section class="gcard o5"><h3>Kontroll</h3><ul class="checks" id="wc"></ul><p class="small muted" style="margin:0">Kontrollen är ett stöd och hittar inte alla fel. Läs alltid igenom texten själv.</p></section>
+   <div id="wai" class="o6"></div>
+   <details class="card about o7"><summary><b>Visa exempeltext</b><span class="small muted">Läs efter att du har skrivit själv</span></summary><div class="say" style="align-items:flex-start;gap:10px;margin-top:12px"><p style="margin:0;flex:1;line-height:1.6">${esc(t.model)}</p>${spkBtn(t.model,'sm')}</div></details></div></div>`;
   $('#wback').onclick=writerList;
   const ta=$('#wt');const draw=()=>{const cs=wrChecks(ta.value,t);$('#wc').innerHTML=cs.map(c=>`<li class="${c.ok?'ok':c.warn?'warn':''}"><i>${c.ok?I.ok:c.warn?'!':''}</i><span>${esc(c.ti)}<small>${esc(c.sub)}</small></span></li>`).join('');rec.t=ta.value;saveSoon();foot()};
   ta.oninput=draw;
@@ -2332,6 +2458,24 @@ function badgesHTML(){P.badges=P.badges||{};const n=BADGES.filter(b=>P.badges[b.
    Learning content (words, sentences, texts, exam items, grammar names) always stays Swedish.
    Only the interface around it is translated. */
 const EN={
+ "Ingen svensk röst hittades. Lägg till en svensk röst i datorns eller telefonens inställningar för uppläsning.":"No Swedish voice was found. Add a Swedish voice in your computer or phone speech settings.",
+ "Nyheter":"News",
+ "Skriva":"Writing",
+ "Inställningar":"Settings",
+ "Kortkommandon":"Keyboard shortcuts",
+ "Dagens mål":"Daily goal",
+ "Datum för nationella provet":"Date of the national test",
+ "Lägg in datumet så räknar appen ut takten":"Add the date and the app works out your pace",
+ "Installera":"Install",
+ "1–4 välj · Enter kolla · Mellanslag lyssna · Esc stäng":"1–4 choose · Enter check · Space listen · Esc close",
+ "Välj ett svar":"Choose an answer",
+ "Kolla svaret, fortsätt":"Check the answer, continue",
+ "Lyssna igen, vänd kortet, spela eller pausa":"Listen again, flip the card, play or pause",
+ "Igen, Svårt, Bra, Lätt":"Again, Hard, Good, Easy",
+ "Stäng lektionen eller rutan":"Close the lesson or the box",
+ "Sök i Ordboken":"Search the Dictionary",
+ "Välj ett avsnitt till vänster.":"Choose an episode on the left.",
+ "Okej":"OK",
  "Dagens pass":"Today's session",
  "Allt klart i dag":"All done today",
  "Repetera":"Review",
@@ -2568,7 +2712,7 @@ const EN={
  'Dagligt mål':'Daily goal','Uppläsningstakt':'Reading speed','Långsam':'Slow','Normal':'Normal','Snabb':'Fast','Testa rösten':'Test the voice','Claude-rättning':'Claude marking','Ljudeffekter':'Sound effects','På':'On','Av':'Off',
  'Framsteg':'Progress','Dina framsteg sparas i den här webbläsaren.':'Your progress is saved in this browser.','Nollställ allt':'Reset everything','Allt är nollställt':'Everything has been reset','Språk':'Language',
  'Inte tillgänglig här. Svaren jämförs med guidens facit.':'Not available here. Answers are compared with the guide\'s answer key.','Uppläsning stöds inte här.':'Read-aloud is not supported here.',
- 'Ingen svensk röst hittades. Lägg till svenska under telefonens inställningar för uppläsning (Hjälpmedel › Uppläst innehåll › Röster).':'No Swedish voice was found. Add Swedish in your phone\'s speech settings (Accessibility › Spoken Content › Voices).',
+ 'Ingen svensk röst hittades. Lägg till en svensk röst i datorns eller telefonens inställningar för uppläsning.(Hjälpmedel › Uppläst innehåll › Röster).':'No Swedish voice was found. Add Swedish in your phone\'s speech settings (Accessibility › Spoken Content › Voices).',
  'Dina framsteg sparas i ditt konto och följer med mellan telefon och dator.':'Your progress is saved in your account and follows you between phone and computer.',
  // toasts and messages
  'Inga fel att öva. Snyggt!':'No mistakes to practise. Nice!','Inget väntar. Här är nya ord.':'Nothing due. Here are new words.','Inget att öva här':'Nothing to practise here','Inga kort här än':'No cards here yet',

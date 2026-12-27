@@ -2,6 +2,14 @@
 
 ## What's live
 - https://sfikompis.com (GitHub Pages, repo VikingKompis/sfikompis, branch main).
+- MacBook layout (Dec 27), the main way Erik uses it. From 1024px wide:
+  - left sidebar (tabs plus Nyheter, Skriva, Inställningar), main column, right rail (stats, daily goal and week, exam countdown, readiness)
+  - lessons full screen with feedback bar and 2-column answers
+  - Nyheter is two panes: list and episode
+  - Skrivverkstad is three columns: task and phrases, editor, live checks
+  - Läsa in the practice tests puts the text on the left and the questions on the right
+- Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
+- The phone layout still works below 1024px.
 - v2 (Dec 2026) has a Duolingo-style redesign:
   - Nunito font, white cards, chunky buttons, bottom tab bar.
   - Winding chapter path with unit bands.
@@ -37,13 +45,18 @@
 - ElevenLabs only for mock Höra clips. About 4,600 of the 10,000 free monthly credits used; no paid plan.
 - Old Claude artifact version (linje-d.html) is frozen. sfikompis.com is the one live version.
 
+## Decisions (Dec 27)
+- Desktop first, phone as fallback; one codebase with a CSS breakpoint at 1024px.
+- Fixed a flashcard bug: the `.back` close-button style collapsed the back of each card.
+
 ## Parked
 - Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
 - 8 Sidor and SVT can't be embedded (no open API or CORS). Links only.
 - More recorded audio for lesson dictation, if credits allow.
 
 ## Next steps
-1. Use it daily for a week; note anything that feels slow or confusing.
-2. Set the exam date in Settings so the countdown and pace work.
-3. Add Playwright tests to the repo (tests/smoke.py).
-4. Record remaining Höra material (study-guide dialogues) with leftover credits.
+1. Use it daily on the MacBook for a week; note anything that feels slow or confusing.
+2. Consider installing it as a Chrome app on the Mac (the Installera button in the rail).
+3. Set the exam date in Settings so the countdown and pace work.
+4. Add Playwright tests to the repo (tests/smoke.py).
+5. Record remaining Höra material (study-guide dialogues) with leftover credits.
