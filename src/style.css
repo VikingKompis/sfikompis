@@ -730,3 +730,40 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
   .wbox textarea{min-height:calc(100vh - 360px);font-size:18px;line-height:1.7}
 }
 @media (min-width:1500px){.app{grid-template-columns:270px minmax(0,1fr) 400px}}
+/* language + speed controls, voice tag */
+.qctl{display:inline-flex;align-items:center;gap:6px;flex:none}
+.qctl .lang{display:inline-flex}
+.qctl .lang button{height:30px;min-width:38px;font-size:12px;padding:0 8px}
+.shead .qctl{margin-left:auto}
+.spd button[aria-pressed="false"]{display:none}
+.spd button{min-width:52px!important}
+.vtag{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;z-index:70;opacity:0;pointer-events:none}
+.vtag.on{animation:vtag 1.6s ease-out}
+@keyframes vtag{0%{opacity:0}10%{opacity:.92}70%{opacity:.92}100%{opacity:0}}
+@media (min-width:1024px){
+  .spd button[aria-pressed="false"]{display:inline-flex}
+  .spd button{min-width:56px!important}
+  .qctl{gap:10px}
+  .qctl .lang button{height:34px;font-size:13px}
+  .rstats .qctl{margin-left:auto}
+  .rstats .instbtn{margin-left:0}
+  .vtag{top:24px}
+}
+.sheet .spd button{display:inline-flex}
+.qctl .lang button{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.vtag{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}
+@media (min-width:1024px){.vtag{left:28px;bottom:28px;transform:none;font-size:13px;padding:7px 14px}}
+@media (min-width:1024px) and (max-width:1320px){.shead .kbh{display:none}}
+@media (min-width:1024px){
+  .rstats{flex-wrap:wrap;gap:10px 18px}
+  .rstats .qctl{gap:8px}
+  .rstats .qctl .lang button{min-width:40px;padding:0 8px}
+  .rstats .spd button{min-width:50px!important}
+}
+.rail>*{flex-shrink:0}
+@media (max-width:1023px){
+  .qctl .lang button[aria-pressed="false"]{display:none}
+  .qctl .lang{padding:2px}
+  .qctl .lang button{min-width:40px!important;height:28px}
+}
+@media (max-width:420px){.top .brand b{display:none}}

@@ -755,6 +755,43 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
   .wbox textarea{min-height:calc(100vh - 360px);font-size:18px;line-height:1.7}
 }
 @media (min-width:1500px){.app{grid-template-columns:270px minmax(0,1fr) 400px}}
+/* language + speed controls, voice tag */
+.qctl{display:inline-flex;align-items:center;gap:6px;flex:none}
+.qctl .lang{display:inline-flex}
+.qctl .lang button{height:30px;min-width:38px;font-size:12px;padding:0 8px}
+.shead .qctl{margin-left:auto}
+.spd button[aria-pressed="false"]{display:none}
+.spd button{min-width:52px!important}
+.vtag{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:900;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;z-index:70;opacity:0;pointer-events:none}
+.vtag.on{animation:vtag 1.6s ease-out}
+@keyframes vtag{0%{opacity:0}10%{opacity:.92}70%{opacity:.92}100%{opacity:0}}
+@media (min-width:1024px){
+  .spd button[aria-pressed="false"]{display:inline-flex}
+  .spd button{min-width:56px!important}
+  .qctl{gap:10px}
+  .qctl .lang button{height:34px;font-size:13px}
+  .rstats .qctl{margin-left:auto}
+  .rstats .instbtn{margin-left:0}
+  .vtag{top:24px}
+}
+.sheet .spd button{display:inline-flex}
+.qctl .lang button{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.vtag{top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}
+@media (min-width:1024px){.vtag{left:28px;bottom:28px;transform:none;font-size:13px;padding:7px 14px}}
+@media (min-width:1024px) and (max-width:1320px){.shead .kbh{display:none}}
+@media (min-width:1024px){
+  .rstats{flex-wrap:wrap;gap:10px 18px}
+  .rstats .qctl{gap:8px}
+  .rstats .qctl .lang button{min-width:40px;padding:0 8px}
+  .rstats .spd button{min-width:50px!important}
+}
+.rail>*{flex-shrink:0}
+@media (max-width:1023px){
+  .qctl .lang button[aria-pressed="false"]{display:none}
+  .qctl .lang{padding:2px}
+  .qctl .lang button{min-width:40px!important;height:28px}
+}
+@media (max-width:420px){.top .brand b{display:none}}
 </style>
 </head>
 <body>
@@ -933,8 +970,26 @@ function svOnly(t){t=String(t??'').replace(/___/g,'…').replace(/\s*→\s*/g,',
   const isEn=s=>{if(/[åäöÅÄÖ]/.test(s))return false;const en=(s.match(ENW)||[]).length+(/(^|\s)I (am|have|had|was|walk|rest|live|lived|want|think|like|go|went|do|did|can|could|will|would|need|try|work|learn|learned|understand|prefer|suggest|hope|feel|found|moved|met|got|know|see|saw)\b/.test(s)?2:0)+((s.match(/\b(therefore|because|when|walk|we|he|she|his|her|will|would|your|its|our|but|so|also|then|there|here|very|much|many|more|less|some|any|all)\b/gi)||[]).length);return en>=2||(en>=1&&!SVW.test(s))};
   const groups=t.split(/;\s*/).map(g=>g.replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(s=>s.trim()&&!isEn(s)).join(' ')).filter(Boolean);
   return groups.join(', ').trim()}
-function speak(t,slow){if(!TTS)return toast('Uppläsning stöds inte i den här webbläsaren');const txt=svOnly(t);if(!txt)return;try{speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);u.lang='sv-SE';if(VOICE)u.voice=VOICE;u.rate=(slow?.6:1)*P.rate;speechSynthesis.speak(u)}catch(e){}}
+/* recorded voices: every word and sentence exists as audio in several voices; they take turns */
+const VNAME={lisa:'Lisa',nst:'NST',el:'ElevenLabs'};
+let MAN=null,VI=0,CLIP=null;
+function fnv(s){let h=0x811c9dc5;for(const b of new TextEncoder().encode(s)){h^=b;h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+function audBase(){return /(^|\.)sfikompis\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://sfikompis.com'}
+function loadMan(){fetch(audBase()+'/audio/v/manifest.json').then(r=>r.ok?r.json():null).then(j=>{if(j)MAN=j}).catch(()=>{})}
+loadMan();
+function spd(){return P.spd||1}
+function stopSpeak(){try{speechSynthesis.cancel()}catch(e){}if(CLIP){try{CLIP.pause()}catch(e){}CLIP=null}}
+function voicesFor(txt){const m=MAN&&MAN.k[fnv(txt)];if(!m)return [];let vs=MAN.v.filter((v,i)=>m&(1<<i));if(P.voice&&P.voice!=='mix'&&vs.includes(P.voice))vs=[P.voice];return vs}
+function vtag(v){let t=$('#vtag');if(!t){t=document.createElement('div');t.id='vtag';t.className='vtag';document.body.appendChild(t)}t.textContent=VNAME[v]||v;t.classList.remove('on');void t.offsetWidth;t.classList.add('on')}
+function speak(t,slow){const txt=svOnly(t);if(!txt)return;stopSpeak();
+  const vs=voicesFor(txt);
+  if(vs.length){const v=vs[VI++%vs.length];const a=CLIP=new Audio(audBase()+'/audio/v/'+v+'/'+fnv(txt)+'.mp3');
+    try{a.preservesPitch=true}catch(e){}const r=(slow?.75:1)*spd();a.defaultPlaybackRate=r;a.playbackRate=r;
+    let fell=false;const fb=()=>{if(fell||CLIP!==a)return;fell=true;ttsSpeak(txt,slow)};a.onerror=fb;
+    a.play().then(()=>vtag(v)).catch(e=>{if(e&&e.name!=='AbortError')fb()});return}
+  ttsSpeak(txt,slow)}
+function ttsSpeak(txt,slow){if(!TTS)return toast('Uppläsning stöds inte i den här webbläsaren');try{speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(txt);u.lang='sv-SE';if(VOICE)u.voice=VOICE;u.rate=(slow?.7:1)*spd()*.95;speechSynthesis.speak(u)}catch(e){}}
 function spkBtn(t,cls=''){if(!svOnly(t))return '';return `<button class="spk ${cls}" data-say="${esc(t)}" aria-label="Lyssna">${I.spk}</button>`}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say,b.classList.contains('slow'))}},true);
 
@@ -1152,7 +1207,7 @@ let TAB='home', SES=null, libState={seg:'ord',q:'',t:'all',u:-1,open:-1};
 try{const t=sessionStorage.getItem('sfi-tab');if(t)TAB=t}catch(e){}
 const root=$('#app');
 function render(){
-  if(SES)return;
+  if(SES)return;ORIG.forEach((v,n)=>{if(!n.isConnected)ORIG.delete(n)});
   root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny"><div class="brand sbrand dsk" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}<div class="sbx dsk"><button class="tab" id="sbNews"><span class="tico">${I.radio}</span>Nyheter</button><button class="tab" id="sbWrite"><span class="tico">${I.pen}</span>Skriva</button></div><button class="tab sbset dsk" id="sbSet"><span class="tico">${I.gear}</span>Inställningar</button></nav><aside class="rail" id="rail" aria-label="Dina framsteg">${railHTML()}</aside>`;
   {const s=$('#settings');if(s)s.onclick=openSettings;const ib=$('#inst');if(ib)ib.onclick=doInstall;bindLang()};
   $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;bindRail();
@@ -1163,7 +1218,7 @@ root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){T
 function topbar(){return ''}
 const DESK=()=>{try{return matchMedia('(min-width:1024px)').matches}catch(e){return false}};
 function railHTML(){const d=DAY(),today=P.days[d]||0,sk=streakNow(),pct=Math.min(1,today/P.goal);
-  return `<div class="rstats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp}</span>${canInstall()?`<button class="instbtn" id="rinst">${I.download}<span class="ls">Installera</span></button>`:''}</div>
+  return `<div class="rstats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp}</span>${ctlHTML()}${canInstall()?`<button class="instbtn" id="rinst">${I.download}<span class="ls">Installera</span></button>`:''}</div>
   <section class="card today rgoal"><div class="trow"><div><span class="lab">Dagens mål</span><b>${today} av ${P.goal} XP</b></div>${mooseHTML(today>=P.goal?'cheer':'happy','mz xs')}</div><div class="pbar"><i style="width:${pct*100}%"></i></div>${weekHTML()}<div class="tmeta">${learnedCount()} ord sitter · ${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</div></section>
   ${examHTML()||`<button class="card countdown setexam" id="rexam"><div class="cd">${I.cal}</div><div class="rt"><b>Datum för nationella provet</b><span>Lägg in datumet så räknar appen ut takten</span></div></button>`}
   ${readyHTML()}
@@ -1192,7 +1247,7 @@ document.addEventListener('keydown',e=>{
 });
 function topbarHTML(){const sk=streakNow();return `<header class="top"><div class="brand" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>
   <div class="stats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp>9999?Math.round(P.xp/1000)+'k':P.xp}</span></div>
-  <div class="topr">${installBtn()}<button class="iconbtn" id="settings" aria-label="Inställningar">${I.gear}</button></div></header>`}
+  <div class="topr">${ctlHTML()}${installBtn()}<button class="iconbtn" id="settings" aria-label="Inställningar">${I.gear}</button></div></header>`}
 const CHEV='<svg class="rchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
 /* one list-row component for every menu in the app */
 function rowHTML({icon,label,color,title,sub,attrs='',right=''}){
@@ -1386,8 +1441,9 @@ function openSettings(){let armed=false;
   <div><div class="lab" style="margin-bottom:8px">Dagligt mål</div><div class="pick" id="pg">${[20,50,100,150].map(g=>`<button data-g="${g}" aria-pressed="${P.goal===g}">${g} XP</button>`).join('')}</div></div>
   <div class="onb"><label class="lab" for="sexam">Datum för nationella provet</label><input type="date" id="sexam" value="${esc(P.exam||'')}"><p class="small muted" style="margin:-6px 0 0">Visar en nedräkning och hur många lektioner du behöver göra per dag.</p></div>
   <div><label class="lab" for="sstart" style="margin-bottom:8px">Jag läser just nu</label><select class="xsel" id="sstart">${U.map((u,i)=>`<option value="${i}" ${(P.start||0)===i?'selected':''}>${esc(u.lab)} · ${esc(u.n)}</option>`).join('')}</select><p class="small muted" style="margin:6px 0 0">Nästa lektion tas från det här kapitlet.</p></div>
-  <div><div class="lab" style="margin-bottom:8px">Uppläsningstakt</div><div class="pick" id="pr">${[[.7,'Långsam'],[.9,'Normal'],[1.05,'Snabb']].map(([r,n])=>`<button data-r="${r}" aria-pressed="${P.rate===r}">${n}</button>`).join('')}</div>
-   <p class="small muted" style="margin:8px 0 0">${TTS?(VOICE?`Röst: ${esc(VOICE.name)}`:'Ingen svensk röst hittades. Lägg till en svensk röst i datorns eller telefonens inställningar för uppläsning.'):'Uppläsning stöds inte här.'}</p>
+  <div><div class="lab" style="margin-bottom:8px">Uppläsningstakt</div>${spdHTML()}<p class="small muted" style="margin:6px 0 0">Finns också uppe på varje sida.</p></div>
+  <div><div class="lab" style="margin-bottom:8px">Röster</div><div class="pick" id="pv">${[['mix','Växla mellan alla'],...(MAN?MAN.v:['lisa','nst']).map(v=>[v,VNAME[v]||v])].map(([k,n])=>`<button data-vo="${k}" aria-pressed="${(P.voice||'mix')===k}">${n}</button>`).join('')}</div>
+   <p class="small muted" style="margin:8px 0 0">${MAN?'Alla ord och meningar är inspelade. Rösterna turas om, så att du vänjer dig vid olika röster.':'Inspelade röster laddas…'}</p>
    <button class="btn ghost" style="margin-top:8px" data-say="Hej! Välkommen till SFI Kompis.">${I.spk} Testa rösten</button></div>
   <div class="row"><div class="lab">Ljudeffekter</div><div class="pick"><button id="snd" aria-pressed="${P.sound}">${P.sound?'På':'Av'}</button></div></div>
   <div><div class="lab" style="margin-bottom:6px">Claude-rättning</div><p class="small muted" style="margin:0">${AI?'På. Claude kan bedöma skrivna svar, texter och inspelningar.':aiState==='denied'?'Avstängd. Du har inte gett sidan lov att använda Claude.':'Inte tillgänglig på den här sidan. Svaren jämförs med facit.'}</p></div>
@@ -1398,7 +1454,7 @@ function openSettings(){let armed=false;
     $('[data-close]',p).onclick=close;
     bindLang();
     $$('[data-g]',p).forEach(b=>b.onclick=()=>{P.goal=+b.dataset.g;save();$$('[data-g]',p).forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-    $$('[data-r]',p).forEach(b=>b.onclick=()=>{P.rate=+b.dataset.r;save();$$('[data-r]',p).forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $$('[data-vo]',p).forEach(b=>b.onclick=()=>{P.voice=b.dataset.vo;save();$$('[data-vo]',p).forEach(x=>x.setAttribute('aria-pressed',x===b));speak('Hej! Välkommen till SFI Kompis.')});
     $('#sexam',p).onchange=e=>{P.exam=e.target.value||null;save();render()};
     $('#sstart',p).onchange=e=>{P.start=+e.target.value;P.last=null;openUnit=null;save();render();toast('Nästa lektion: '+nextStation().ti)};
     $('#snd',p).onclick=e=>{P.sound=!P.sound;save();e.target.textContent=P.sound?'På':'Av';e.target.setAttribute('aria-pressed',P.sound)};
@@ -1635,11 +1691,11 @@ function finishSession(){
   beep(true);if(acc>=80||chapter||nw.length||goal)confetti();
   $('#home').onclick=()=>endSession();if(nx)$('#nx').onclick=()=>{SES=null;startStation(nx)};
 }
-function endSession(){try{speechSynthesis.cancel()}catch(e){}
+function endSession(){stopSpeak();
   try{if(history.state&&history.state.sfi){history.back();return}}catch(e){}
   SES=null;render()}
 function pageOpened(){try{if(history.state&&history.state.sfi)history.replaceState({sfi:1},'');else history.pushState({sfi:1},'')}catch(e){}}
-window.addEventListener('popstate',()=>{if(SES){clearInterval(MT);stopRec();stopMockAudio();stopNewsAudio();try{speechSynthesis.cancel()}catch(e){};SES=null;render()}});
+window.addEventListener('popstate',()=>{if(SES){clearInterval(MT);stopRec();stopMockAudio();stopNewsAudio();stopSpeak();;SES=null;render()}});
 function examResults(again){
   const s=SES;const items=s.examItems||(s.examItems=s.log.filter(l=>l.q.type!=='intro'));const n=items.length;
   let pts=0;items.forEach(l=>pts+=l.ok?1:l.half?.5:0);pts=Math.round(pts*10)/10;
@@ -1708,7 +1764,7 @@ function tickMock(){if(!SES||!SES.mock){clearInterval(MT);return}const c=$('#clo
   const el=Math.round((Date.now()-ps)/1000),lim=PART[pg.part][2]*60;
   if(pg.part==='skriva'){const left=lim-el;c.textContent=(left<0?'+':'')+fmtT(Math.abs(left));c.classList.toggle('late',left<0);if(left===0)toast('Tiden för Skriva är slut. Avsluta din text.')}
   else{c.textContent=fmtT(el);c.classList.toggle('late',el>lim)}}
-function mockPage(){stopRec();stopMockAudio();const s=SES,pg=s.pages[s.i],st=$('#stage'),ft=$('#foot');try{speechSynthesis.cancel()}catch(e){}
+function mockPage(){stopRec();stopMockAudio();const s=SES,pg=s.pages[s.i],st=$('#stage'),ft=$('#foot');stopSpeak();
   if(!pg)return mockResults();
   $('#pbar').style.width=(s.i/s.pages.length*100)+'%';st.scrollTop=0;ft.className='sfoot';
   const nav=(next='Nästa',ok=true)=>{ft.innerHTML=`<div class="navrow">${s.i>0&&s.pages[s.i-1].part===pg.part&&s.pages[s.i-1].kind!=='intro'?'<button class="btn ghost" id="prev">Föregående</button>':''}<button class="btn" id="next" ${ok?'':'disabled'}>${next}</button></div>`;
@@ -1788,7 +1844,7 @@ function playLines(lines){if(!TTS)return toast('Uppläsning stöds inte i den h�
   try{speechSynthesis.cancel();const vs=speechSynthesis.getVoices().filter(v=>/^sv/i.test(v.lang));
     const voiceFor=sp=>{if(vs.length<2)return VOICE;const i=sp==='B'?1:0;return vs[i]||VOICE};
     lines.forEach(l=>{const u=new SpeechSynthesisUtterance(l.t);u.lang='sv-SE';const v=voiceFor(l.s);if(v)u.voice=v;
-      u.pitch=vs.length<2&&l.s==='B'?1.35:l.s==='N'?.95:1;u.rate=.92*P.rate;speechSynthesis.speak(u)})}catch(e){}}
+      u.pitch=vs.length<2&&l.s==='B'?1.35:l.s==='N'?.95:1;u.rate=.92*spd();speechSynthesis.speak(u)})}catch(e){}}
 function mockScore(s){const out={};
   for(const pg of s.pages){if(!out[pg.part])out[pg.part]={pts:0,n:0,pages:[]};const o=out[pg.part];if(pg.kind!=='intro')o.pages.push(pg);
     pg.items.forEach((it,k)=>{o.n++;if(pg.sel[k]!=null&&it.o[pg.sel[k]]===it.a)o.pts++})}
@@ -1806,7 +1862,7 @@ Judge like the national test: does the text answer every part of the task, is it
 grade: "G" (would likely pass kurs D), "nära" (close, needs one or two things fixed) or "IG" (not yet).
 Reply with only this JSON object:
 {"grade":"G|nära|IG","strengths_sv":"one or two short sentences in simple Swedish","improve_sv":"the two most important improvements, in simple Swedish","feedback_en":"two short sentences in English","corrected":"the learner's text rewritten in correct, natural Swedish, keeping their ideas"}`}
-function mockResults(again){const s=SES;clearInterval(MT);try{speechSynthesis.cancel()}catch(e){}
+function mockResults(again){const s=SES;clearInterval(MT);stopSpeak();
   const sc=mockScore(s);const parts=s.cfg.parts;
   // Läsa A and B are reported together, like the real test
   const rows=[];const lasa=['lasaA','lasaB'].filter(p=>sc[p]);
@@ -2307,7 +2363,7 @@ function newsEp(e,prog){const inPane=!!$('#ndet');const st=$('#ndet')||$('#stage
   a.ontimeupdate=upd;a.onplay=()=>{pp.innerHTML=I.pause;pp.setAttribute('aria-label','Pausa')};a.onpause=()=>{pp.innerHTML=I.play;pp.setAttribute('aria-label','Spela')};
   a.onended=()=>{rec.heard=1;P.news[e.id]=Object.assign(P.news[e.id]||{},{heard:1});save()};
   a.onerror=()=>{if($('#pt'))toast('Ljudet gick inte att spela. Försök igen eller öppna hos Sveriges Radio.')};
-  pp.onclick=()=>{try{speechSynthesis.cancel()}catch(_){};if(a.paused)a.play().catch(()=>toast('Tryck en gång till för att spela'));else a.pause()};
+  pp.onclick=()=>{stopSpeak();if(a.paused)a.play().catch(()=>toast('Tryck en gång till för att spela'));else a.pause()};
   pr.oninput=()=>{dragging=true};pr.onchange=()=>{const d=a.duration||e.dur;if(d)a.currentTime=pr.value/1000*d;dragging=false};
   $('#b5').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-5)};$('#b15').onclick=()=>{a.currentTime=Math.max(0,a.currentTime-15)};
   $$('[data-rate]',st).forEach(b=>b.onclick=()=>{a.playbackRate=+b.dataset.rate;$$('[data-rate]',st).forEach(x=>x.setAttribute('aria-pressed',x===b))});
@@ -2428,7 +2484,7 @@ function openCredits(){sheet(`<div class="row"><h2>Källor och tack</h2><button 
 const AUDBASE=/(^|\.)sfikompis\.com$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)?'':'https://sfikompis.com';
 let MA=null;
 function stopMockAudio(){try{if(MA){MA.pause();MA=null}}catch(e){}}
-function playClip(t){try{speechSynthesis.cancel()}catch(e){}stopMockAudio();
+function playClip(t){stopSpeak();stopMockAudio();
   if(!t.audio)return playLines(t.lines);
   const a=MA=new Audio(AUDBASE+t.audio);a.playbackRate=1;let fell=false;const fb=()=>{if(fell)return;fell=true;if(MA===a){MA=null;playLines(t.lines)}};
   a.onerror=fb;a.play().catch(fb)}
@@ -2749,20 +2805,30 @@ function trS(t){if(Object.prototype.hasOwnProperty.call(EN,t))return EN[t];
   return null}
 const NOTR='.bigword,.opt,.tile,.mt,.cloze,.qtitle,.reader,.exl b,.dmsv,.wl .wt,.forms,.xo,.xqq,.xsel,.sfib,.brand,.gtable,.livebox p,#trx,.ans,.dmen,.ex,.rules,.pit,.face,.mc .b,.xtext,.aifb p b,.lang,script,style,textarea,[data-notr]';
 const TRA=['placeholder','aria-label','title'];
-function trText(n){const el=n.parentElement;if(!el||el.closest(NOTR))return;const raw=n.nodeValue;const t=raw.trim();if(!t||t.length>400)return;const r=trS(t);if(r!=null&&r!==t)n.nodeValue=raw.replace(t,r)}
+function trText(n){const el=n.parentElement;if(!el||el.closest(NOTR))return;const raw=n.nodeValue;const t=raw.trim();if(!t||t.length>400)return;const r=trS(t);if(r!=null&&r!==t){if(!ORIG.has(n))ORIG.set(n,raw);n.nodeValue=raw.replace(t,r)}}
 function trTree(root){if(P.lang!=='en'||!root)return;
   if(root.nodeType===3)return trText(root);if(root.nodeType!==1)return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const ns=[];while(n=w.nextNode())ns.push(n);ns.forEach(trText);
   const els=[root,...root.querySelectorAll('[placeholder],[aria-label],[title]')];
-  els.forEach(e=>{if(!e.getAttribute||e.closest(NOTR))return;TRA.forEach(a=>{const v=e.getAttribute(a);if(v){const r=trS(v.trim());if(r!=null&&r!==v)e.setAttribute(a,r)}})})}
+  els.forEach(e=>{if(!e.getAttribute||e.closest(NOTR))return;TRA.forEach(a=>{const v=e.getAttribute(a);if(v){const r=trS(v.trim());if(r!=null&&r!==v){ORIGA.push([e,a,v]);e.setAttribute(a,r)}}})})}
 const LMO=new MutationObserver(ms=>{if(P.lang!=='en')return;for(const m of ms){if(m.type==='characterData')trText(m.target);else m.addedNodes.forEach(trTree)}});
 LMO.observe(document.body,{childList:true,subtree:true,characterData:true});
+function spdHTML(){return `<div class="lang spd" role="group" aria-label="Uppläsningstakt"><button data-spd="1" aria-pressed="${spd()===1}">100%</button><button data-spd="0.85" aria-pressed="${spd()!==1}">85%</button></div>`}
+function ctlHTML(){return `<div class="qctl">${langHTML()}${spdHTML()}</div>`}
+const ORIG=new Map(),ORIGA=[];
+function setLang(l){if(P.lang===l)return;P.lang=l;save();$$('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));
+  if(l==='en'){if(SES)trTree(document.body);else render()}
+  else{ORIG.forEach((raw,n)=>{if(n.isConnected)n.nodeValue=raw});ORIG.clear();ORIGA.forEach(([e,a,v])=>{if(e.isConnected)e.setAttribute(a,v)});ORIGA.length=0;if(!SES)render()}}
+function setSpd(v){P.spd=v;save();$$('[data-spd]').forEach(x=>x.setAttribute('aria-pressed',(+x.dataset.spd===1)===(v===1)));toast(v===1?'Uppläsning 100 %':'Uppläsning 85 %, lite långsammare')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang],[data-spd]');if(!b)return;e.preventDefault();
+  if(b.dataset.lang){const l=b.dataset.lang;setLang(l===P.lang&&b.closest('.qctl')?(l==='en'?'sv':'en'):l)}else{const v=+b.dataset.spd;setSpd(v===spd()?(v===1?.85:1):v)}},true);
+new MutationObserver(()=>{$$('.shead').forEach(h=>{if(!h.querySelector('.qctl'))h.insertAdjacentHTML('beforeend',ctlHTML())})}).observe(document.getElementById('app'),{childList:true,subtree:true});
 function langHTML(){return `<div class="lang" role="group" aria-label="Språk"><button data-lang="sv" aria-pressed="${P.lang!=='en'}">SV</button><button data-lang="en" aria-pressed="${P.lang==='en'}">EN</button></div>`}
-function bindLang(){$$('[data-lang]').forEach(b=>b.onclick=()=>{const l=b.dataset.lang;if(P.lang===l)return;P.lang=l;save();$$('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.lang===l));render();if(l==='en')trTree(document.body)})}
+function bindLang(){}
 
 /* ---------- boot ---------- */
 render();
-window.__build=buildStation;window.__disp=disp;window.__svOnly=svOnly;
+window.__build=buildStation;window.__disp=disp;window.__svOnly=svOnly;window.__D={W,S,X,R,L,GR,MK,LINES,WTASKS};
 })();
 </script>
 </body>
