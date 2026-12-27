@@ -821,3 +821,8 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
 .tab .flag{width:24px;height:15px}
 @media (min-width:1024px){.tab .flag{width:28px;height:18px}}
 .svtop .rrow{grid-template-columns:110px 1fr auto}.svtop .rrow em{white-space:nowrap}
+.sfagain{margin-top:10px;border-top:2px solid var(--line);padding-top:8px}
+.sfagain summary{cursor:pointer;font-weight:800;color:var(--accent);font-size:14px;list-style:none}
+.sfagain summary::-webkit-details-marker{display:none}
+.sfagain .say{margin-top:8px;align-items:flex-start;gap:10px}
+.sfagain .say p{margin:0}

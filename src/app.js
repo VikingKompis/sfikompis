@@ -1503,30 +1503,20 @@ function sfTag(x){return `<span class="sftag">${FLAG}<span>Sverige i fokus</span
 function sfEnHTML(t){return `<button class="linkbtn sfenb" type="button">In English</button><p class="sfen" hidden data-notr>${esc(t)}</p>`}
 function sfQ(x){return x?mcq({key:'c'+x.n,sf:x,label:'',prompt:x.q,opts:shuffle(x.o.slice()),ans:x.o[x.a],fb:x.f}):null}
 let sfView=null;
-/* Sverige i fokus, learn first: facts in theme-interleaved order, a few new each day, recap only what was learned */
+/* Sverige i fokus, learn first: facts in theme-interleaved order, a few new each day, no questions in the daily flow; all testing lives in the Sverige tab */
 const SFORD=(()=>{const by=SFCH.map((_,c)=>SF.filter(x=>x.ch===c));const out=[];for(let r=0;out.length<SF.length;r++)by.forEach(l=>{if(l[r])out.push(l[r])});return out})();
 const sfL=()=>P.sfl||(P.sfl={});
 const sfLearnedList=()=>SF.filter(x=>sfL()[x.n]);
 function sfPace(){return P.sfpace||3}
 function sfDay(){const d=DAY();let s=P.sfdd;
   if(!s||s.d!==d){const L=sfL();const fresh=SFORD.filter(x=>!L[x.n]).slice(0,sfPace()).map(x=>x.n);
-    const old=SF.filter(x=>L[x.n]&&L[x.n]<d);const weak=x=>{const r=P.srs['c'+x.n];return r?r[0]*10+(r[1]||0)%7:-1};
-    const rev=shuffle(old).sort((a,b)=>weak(a)-weak(b)).slice(0,Math.min(2,old.length)).map(x=>x.n);
-    s=P.sfdd={d,ids:fresh,rev,ra:[],read:[]};save()}
+    s=P.sfdd={d,ids:fresh,rev:[],ra:[],read:[]};save()}
+  if(s.rev&&s.rev.length){s.rev=[];s.ra=[];save()}
   return s}
 const sfBy=n=>SF.find(x=>x.n===n);
-function sfDone(){const s=sfDay();return s.ra.length>=s.rev.length&&s.ids.every(n=>s.read.includes(n))}
+function sfDone(){const s=sfDay();return s.ids.every(n=>s.read.includes(n))}
 function sfCardHTML(){const s=sfDay(),tot=SF.length,lc=sfLearnedList().length;
   const head=(t,chip)=>`<div class="sfhead"><span class="sftag">${FLAG}<span>Dagens fakta</span><i>${esc(t)}</i></span>${chip}</div>`;
-  if(sfView&&sfView.rev!=null){const x=sfBy(s.rev[sfView.rev]),an=s.ra[sfView.rev];
-    return `<section class="card sfc" id="sfc">${head(SFCH[x.ch],`<span class="chip ${an[0]?'okc':''}">${an[0]?I.ok+'Rätt':'Nu vet du'}</span>`)}
-     <p class="sfq" data-notr>${esc(x.q)}</p><div class="sfopts">${x.o.map((o,k)=>`<button class="sfo ${k===x.a?'right':k===an[1]?'wrong':''}" disabled data-notr>${esc(o)}</button>`).join('')}</div>
-     <div class="sffact"><p data-notr>${esc(x.f)}</p></div><div class="dmrow"><span></span><button class="btn" id="sfNext">Fortsätt</button></div></section>`}
-  if(s.ra.length<s.rev.length){const i=s.ra.length,x=sfBy(s.rev[i]);const an=s.ra[i];
-    return `<section class="card sfc" id="sfc">${head('Repetition',`<span class="chip">Repetition ${i+1} av ${s.rev.length}</span>`)}
-     <p class="small muted" style="margin:0">Kommer du ihåg? Den här faktan läste du tidigare.</p>
-     <p class="sfq" data-notr>${esc(x.q)}</p>${sfEnHTML(x.qe)}
-     <div class="sfopts">${x.o.map((o,k)=>`<button class="sfo" data-sfo="${k}" data-notr>${esc(o)}</button>`).join('')}</div></section>`}
   const un=s.ids.filter(n=>!s.read.includes(n));
   if(un.length){const x=sfBy(un[0]),k=s.ids.indexOf(un[0]);
     return `<section class="card sfc sflearn" id="sfc">${head(SFCH[x.ch],`<span class="chip">Fakta ${k+1} av ${s.ids.length}</span>`)}
@@ -1534,16 +1524,15 @@ function sfCardHTML(){const s=sfDay(),tot=SF.length,lc=sfLearnedList().length;
      <div class="dmrow"><span class="small muted">Läs, lyssna och gå vidare. Inga frågor nu.</span><button class="btn" id="sfRead">Jag har läst</button></div></section>`}
   return `<section class="card sfc" id="sfc">${head('Klart för i dag',`<span class="chip okc">${I.ok}${s.ids.length} nya</span>`)}
    <p style="margin:0;font-weight:800">Du har lärt dig ${lc} av ${tot} fakta om Sverige.</p><div class="pbar"><i style="width:${lc/tot*100}%"></i></div>
-   <div class="dmrow"><button class="linkbtn" id="sfMore">Lär mig en till</button><button class="btn ghost" id="sfLib">Alla fakta och test</button></div></section>`}
+   ${s.ids.length?`<details class="sfagain"><summary>Läs dagens fakta igen</summary>${s.ids.map(n=>{const x=sfBy(n);return `<div class="say"><p data-notr style="flex:1">${esc(x.f)}</p>${spkBtn(x.f,'sm')}</div>`}).join('')}</details>`:''}
+   <div class="dmrow"><button class="linkbtn" id="sfMore">Lär mig en till</button><button class="btn ghost" id="sfLib">Testa dig under Sverige</button></div></section>`}
 function bindSfCard(){const c=$('#sfc');if(!c)return;const s=sfDay();
   const redraw=()=>{const n=$('#sfc');if(n){n.outerHTML=sfCardHTML();bindSfCard()}if(sfDone())markPass('sif')};
-  $$('[data-sfo]',c).forEach(b=>b.onclick=()=>{const i=s.ra.length,x=sfBy(s.rev[i]);const k=+b.dataset.sfo,ok=k===x.a;s.ra.push([ok?1:0,k]);grade('c'+x.n,ok);addXP(ok?5:2);beep(ok);sfView={rev:i};save();redraw()});
-  const nx=$('#sfNext',c);if(nx)nx.onclick=()=>{sfView=null;redraw()};
   const rd=$('#sfRead',c);if(rd)rd.onclick=()=>{const n=s.ids.find(n=>!s.read.includes(n));s.read.push(n);sfL()[n]=DAY();addXP(3);save();redraw();const nw=checkBadges();if(nw.length)toast('Nytt märke · '+nw[0].ti)};
   const mo=$('#sfMore',c);if(mo)mo.onclick=()=>{const L=sfL();const x=SFORD.find(x=>!L[x.n]&&!s.ids.includes(x.n));if(!x)return toast('Du har läst alla fakta!');s.ids.push(x.n);save();redraw()};
   const lb=$('#sfLib',c);if(lb)lb.onclick=()=>{TAB='sv';render()}}
 function sfFactHTML(){const pool=sfLearnedList();if(!pool.length)return '';const x=pool[(P.sfi=(P.sfi||0)+1)*7%pool.length];
-  return `<section class="card sfc sfdyk">${sfTag(x)}<h3>Kommer du ihåg?</h3><div class="say"><p data-notr style="flex:1">${esc(x.f)}</p>${spkBtn(x.f,'sm')}</div><p class="small muted" data-notr>${esc(x.fe)}</p></section>`}
+  return `<section class="card sfc sfdyk">${sfTag(x)}<h3>Bra att veta</h3><div class="say"><p data-notr style="flex:1">${esc(x.f)}</p>${spkBtn(x.f,'sm')}</div><p class="small muted" data-notr>${esc(x.fe)}</p></section>`}
 /* Sverige tab: fact library + tests */
 let svState={q:'',en:false,open:-1};
 function vSverige(v){const tot=SF.length,L=sfL(),lc=sfLearnedList().length,st=svState;
@@ -1786,7 +1775,6 @@ const EN={
  "Dagens fakta":"Today's facts",
  "Lär dig fakta om Sverige":"Learn facts about Sweden",
  "Repetition":"Review",
- "Kommer du ihåg? Den här faktan läste du tidigare.":"Do you remember? You read this fact earlier.",
  "Rätt":"Right",
  "Nu vet du":"Now you know",
  "Läs, lyssna och gå vidare. Inga frågor nu.":"Read, listen and move on. No questions now.",
@@ -1794,7 +1782,7 @@ const EN={
  "Klart för i dag":"Done for today",
  "Lär mig en till":"Teach me one more",
  "Alla fakta och test":"All facts and tests",
- "Kommer du ihåg?":"Do you remember?",
+ "Bra att veta":"Good to know", "Läs dagens fakta igen":"Read today's facts again", "Testa dig under Sverige":"Test yourself under Sverige",
  "Sverige":"Sweden",
  "Sverige i fokus":"Sweden in focus",
  "Lär dig lite varje dag. Testa bara det du har läst.":"Learn a little every day. Only test what you have read.",

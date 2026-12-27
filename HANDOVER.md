@@ -22,7 +22,7 @@
   - Dagens pass: four steps (Repetera, Nästa lektion, Nyheter, Dagens fakta), with +20 XP bonus.
   - Exam countdown, Dagens mening, Dagens fakta card, weekly chart, badges.
 - **Sverige i fokus = learn first, test later** (tab `sv`):
-  - 264 own-worded facts in 13 chapters (`SF` in data). Daily: 3 new facts (pace 2/3/5, `P.sfpace`), read and tap "Jag har läst"; from day 2 up to 2 recap questions on earlier facts, weakest first.
+  - 264 own-worded facts in 13 chapters (`SF` in data). Daily: 3 new facts (pace 2/3/5, `P.sfpace`), read and tap "Jag har läst". NO questions in the daily flow (Erik, Dec 27): all testing lives in the Sverige tab. Done card offers "Läs dagens fakta igen".
   - State: `P.sfl` {factIndex: day learned}, `P.sfdd` today's set. Order `SFORD` interleaves themes.
   - Sverige tab: search, EN toggle, all facts per chapter with listen + "Lärd" button, "Testa temat" per chapter, "Testa det jag har lärt mig" (10 q, needs 4 learned), Provträning 25 q.
   - Every fact has three recorded voices (ElevenLabs Jonas, Piper Lisa and NST).
