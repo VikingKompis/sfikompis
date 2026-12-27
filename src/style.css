@@ -767,3 +767,29 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
   .qctl .lang button{min-width:40px!important;height:28px}
 }
 @media (max-width:420px){.top .brand b{display:none}}
+/* what-to-do bar */
+.taskbar{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--accent-soft);border:2px solid color-mix(in srgb,var(--accent) 35%,transparent);color:var(--ink)}
+.taskbar .ti{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--accent);color:#fff}
+.taskbar .ti svg{width:22px;height:22px;stroke-width:2.2}
+.taskbar>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.taskbar b{font-size:17px;font-weight:900;line-height:1.3}
+.taskbar span{font-size:14px;font-weight:700;color:var(--muted)}
+.taskbar em{font-style:normal;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface);color:var(--muted);border:2px solid var(--line)}
+.taskbar.k-listen{background:color-mix(in srgb,var(--l4) 14%,var(--surface));border-color:color-mix(in srgb,var(--l4) 45%,transparent)}.taskbar.k-listen .ti{background:var(--l4)}
+.taskbar.k-speak{background:color-mix(in srgb,var(--l7) 14%,var(--surface));border-color:color-mix(in srgb,var(--l7) 45%,transparent)}.taskbar.k-speak .ti{background:var(--l7)}
+.taskbar.k-write{background:color-mix(in srgb,var(--l5) 14%,var(--surface));border-color:color-mix(in srgb,var(--l5) 45%,transparent)}.taskbar.k-write .ti{background:var(--l5)}
+.taskbar.k-learn{background:var(--surface);border-style:dashed}.taskbar.k-learn .ti{background:var(--sun);color:var(--sun-ink)}
+.stage.learnq .intro{border-style:solid}
+/* listening: speaker pulses while playing, answers wait softly */
+.spk.playing{animation:spkpulse 1s ease-in-out infinite}
+@keyframes spkpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 50%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--accent) 0%,transparent)}}
+.opts.wait{opacity:.45;transition:opacity .4s}
+.opts{transition:opacity .4s}
+/* start card */
+.startcard{padding:18px;display:flex;flex-direction:column;gap:10px;border-color:var(--accent)}
+.startcard .sch{display:flex;align-items:center;gap:12px}
+.startcard .sch .mz{width:64px}
+.startcard h2{font-size:20px;font-weight:900}
+.startcard .sch span{font-size:14px;color:var(--muted);font-weight:700}
+.startcard input[type=date]{height:48px;border-radius:12px;border:2px solid var(--line);padding:0 12px;font:inherit;background:var(--surface);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.spk.playing{animation:none;outline:3px solid var(--accent)}}

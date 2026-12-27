@@ -9,6 +9,8 @@
   - Skrivverkstad is three columns: task and phrases, editor, live checks
   - Läsa in the practice tests puts the text on the left and the questions on the right
 - Voices (Dec 27): every spoken text is a recorded mp3 in audio/v/{lisa,nst,el}/<fnv1a-32 of svOnly(text)>.mp3, listed in audio/v/manifest.json. Voices rotate on each play (Settings › Röster can lock one). ElevenLabs (voice Jonas, multilingual v2) covers all 1,771 words/sentences plus 594 longer texts; the ~1,900 single tile words have Lisa + NST only. Missing text falls back to browser TTS.
+- Every exercise shows a what-to-do bar (icon + one line; a longer tip the first time each type appears, tracked in P.seenT). Learn cards (new word, grammar, reading) are marked 'Läs' = nothing to answer. Listening questions: speaker pulses while playing, answers fade in after the audio (still clickable).
+- Home shows a one-time 'Starta din resa' card (chapter + exam date) until saved (P.go).
 - Speed 100% / 85% and SV/EN toggles sit in every session header, the right rail and the mobile top bar.
 - Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
 - The phone layout still works below 1024px.
