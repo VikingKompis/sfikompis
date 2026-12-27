@@ -8,6 +8,8 @@
   - Nyheter is two panes: list and episode
   - Skrivverkstad is three columns: task and phrases, editor, live checks
   - Läsa in the practice tests puts the text on the left and the questions on the right
+- Voices (Dec 27): every spoken text is a recorded mp3 in audio/v/{lisa,nst,el}/<fnv1a-32 of svOnly(text)>.mp3, listed in audio/v/manifest.json. Voices rotate on each play (Settings › Röster can lock one). ElevenLabs (voice Jonas, multilingual v2) covers all 1,771 words/sentences plus 594 longer texts; the ~1,900 single tile words have Lisa + NST only. Missing text falls back to browser TTS.
+- Speed 100% / 85% and SV/EN toggles sit in every session header, the right rail and the mobile top bar.
 - Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
 - The phone layout still works below 1024px.
 - v2 (Dec 2026) has a Duolingo-style redesign:
@@ -49,6 +51,10 @@
 - Desktop first, phone as fallback; one codebase with a CSS breakpoint at 1024px.
 - Fixed a flashcard bug: the `.back` close-button style collapsed the back of each card.
 
+## How to add voices
+- Text list: run work/harvest.py (needs test build) → tts/texts.json. Piper: tts/gen_piper.py <lisa|nst>. ElevenLabs: batches with <break/> tags, split by silence (tts/el_split*.py). Then python3 tools/manifest.py.
+- ElevenLabs Creator plan bought for one month (Dec 27); about 45k of 124k credits used. Erik can cancel after the month.
+
 ## Parked
 - Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
 - 8 Sidor and SVT can't be embedded (no open API or CORS). Links only.
@@ -59,4 +65,4 @@
 2. Consider installing it as a Chrome app on the Mac (the Installera button in the rail).
 3. Set the exam date in Settings so the countdown and pace work.
 4. Add Playwright tests to the repo (tests/smoke.py).
-5. Record remaining Höra material (study-guide dialogues) with leftover credits.
+5. Optional with leftover credits: a second ElevenLabs voice (female) for the core 1,771 items (~22k credits).
