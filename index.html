@@ -1012,10 +1012,10 @@ function grade(k,ok,weight=1){const d=DAY();let s=P.srs[k]||[0,d,0,0];
   s[2]++; if(ok){s[0]=Math.min(5,s[0]+weight);s[1]=d+INT[s[0]]}else{s[0]=1;s[1]=d;s[3]++}
   P.srs[k]=s}
 function seenKeys(){return Object.keys(P.srs)}
-function dueKeys(){const d=DAY();return Object.entries(P.srs).filter(([k,s])=>s[1]<=d&&validKey(k)).sort((a,b)=>a[1][1]-b[1][1]||a[1][0]-b[1][0]).map(e=>e[0])}
+function dueKeys(){const d=DAY();return Object.entries(P.srs).filter(([k,s])=>k[0]!=='c'&&s[1]<=d&&validKey(k)).sort((a,b)=>a[1][1]-b[1][1]||a[1][0]-b[1][0]).map(e=>e[0])}
 function validKey(k){const t=k[0];if(t==='p')return mkValid(k);if(t==='g'){const [gi,j]=k.slice(1).split('_').map(Number);return !!(GR[gi]&&GR[gi].pr[j])}const i=+k.slice(1);if(t==='c')return !!SF[i-1];return t==='w'?!!W[i]:t==='s'?!!S[i]:t==='x'?!!X[i]&&X[i].k!=='open':false}
 function learnedCount(){return Object.entries(P.srs).filter(([k,s])=>k[0]==='w'&&s[0]>=3).length}
-function mistakeKeys(){return Object.entries(P.srs).filter(([k,s])=>s[3]>0&&s[0]<=2&&validKey(k)).map(e=>e[0])}
+function mistakeKeys(){return Object.entries(P.srs).filter(([k,s])=>k[0]!=='c'&&s[3]>0&&s[0]<=2&&validKey(k)).map(e=>e[0])}
 
 /* ---------- speech ---------- */
 let VOICE=null, TTS='speechSynthesis' in window;
