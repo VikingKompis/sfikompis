@@ -2,16 +2,22 @@
 
 ## What's live
 - https://sfikompis.com (GitHub Pages, repo VikingKompis/sfikompis, branch main).
-- MacBook layout (Dec 27), the main way Erik uses it. From 1024px wide:
-  - left sidebar (tabs plus Nyheter, Skriva, Inställningar), main column, right rail (stats, daily goal and week, exam countdown, readiness)
+- v3 look (Dec 27, borrowed from Erik's ChatGPT "Svenska" mock): calm white/grey, one blue accent, yellow for the main call to action, system font (SF on the Mac). No right rail.
+- MacBook layout, the main way Erik uses it. From 1024px wide:
+  - navy sidebar grouped Plugga (Idag, Kapitel, Ordbok) / Öva (Öva, Skriva, Prov) / Utforska (Nyheter, Sverige, Framsteg); name + Inställningar at the bottom
+  - top bar: greeting + date (or page title), Sök (/ or ⌘K opens Ordbok search), streak, study minutes ring, SV/EN, 100%/85%
+  - Home: 'Dagens lektion' hero (chapter theme, Erik's harbour image hero.jpg cropped from his mock), 4 tiles (Repetera, Mina fel, Nyheter, Provträning), 'Din plan idag' (the 4 pass steps with minutes) + Dagens mening, Dagens fakta on the right
+  - Framsteg tab (prog): minutes today/week, streak, words, study-time week chart, exam countdown, readiness, badges
+  - Study time: P.secs {day: seconds}, +15 s every 15 s while active (input in last 90 s or audio playing). Goal P.gmin (10/20/30/45 min, default 20) set in Settings. XP still exists for badges.
+  - P.name (start card or Settings) drives "Hej igen, Erik!" and the avatar initials.
   - lessons full screen with feedback bar and 2-column answers
   - Nyheter is two panes: list and episode
   - Skrivverkstad is three columns: task and phrases, editor, live checks
   - Läsa in the practice tests puts the text on the left and the questions on the right
 - Voices (Dec 27): every spoken text is a recorded mp3 in audio/v/{lisa,nst,el}/<fnv1a-32 of svOnly(text)>.mp3, listed in audio/v/manifest.json. Voices rotate on each play (Settings › Röster can lock one). ElevenLabs (voice Jonas, multilingual v2) covers all 1,771 words/sentences plus 594 longer texts; the ~1,900 single tile words have Lisa + NST only. Missing text falls back to browser TTS.
 - Every exercise shows a what-to-do bar (icon + one line; a longer tip the first time each type appears, tracked in P.seenT). Learn cards (new word, grammar, reading) are marked 'Läs' = nothing to answer. Listening questions: speaker pulses while playing, answers fade in after the audio (still clickable).
-- Home shows a one-time 'Starta din resa' card (chapter + exam date) until saved (P.go).
-- Speed 100% / 85% and SV/EN toggles sit in every session header, the right rail and the mobile top bar.
+- Home shows a one-time 'Starta din resa' card (name, chapter, exam date) until saved (P.go). Phone: Framsteg link in the Home footer.
+- Speed 100% / 85% and SV/EN toggles sit in every session header, the desktop top bar and the mobile top bar.
 - Wrong answer → "Försök igen" (or R) resets the same question right away (MC reshuffled); the miss still goes to the review queue. Not in exams.
 - Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, R tries again, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
 - The phone layout still works below 1024px.
@@ -57,6 +63,7 @@
 
 ## Decisions (Dec 27)
 - Desktop first, phone as fallback; one codebase with a CSS breakpoint at 1024px.
+- Swedish by default everywhere, EN toggle translates the interface (EN dict + ENRX). Class names in NOTR (e.g. .tile) are never translated, so Home tiles use .qtile.
 - Fixed a flashcard bug: the `.back` close-button style collapsed the back of each card.
 
 ## How to add voices
@@ -64,13 +71,12 @@
 - ElevenLabs Creator plan bought for one month (Dec 27); about 58k of 124k credits used (Sverige facts took ~13k). Erik can cancel after the month.
 
 ## Parked
-- Regression tests live outside the repo; rebuild a tests/ folder with Playwright.
 - 8 Sidor and SVT can't be embedded (no open API or CORS). Links only.
 - More recorded audio for lesson dictation, if credits allow.
 
 ## Next steps
 1. Use it daily on the MacBook for a week; note anything that feels slow or confusing.
-2. Consider installing it as a Chrome app on the Mac (the Installera button in the rail).
+2. Consider installing it as a Chrome app on the Mac (Installera button in the top bar, Chrome only).
 3. Set the exam date in Settings so the countdown and pace work.
 4. Check after a week whether 3 facts a day is the right pace (change in the Sverige tab).
 5. Optional with leftover credits: a second ElevenLabs voice (female) for the core 1,771 items (~22k credits).

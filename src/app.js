@@ -13,6 +13,10 @@ const INT=[0,1,3,7,14,30];
 /* ---------- icons ---------- */
 const SV=(d,extra='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
 const I={ // one outline icon family: 24px grid, 1.75 stroke, round joins
+clock:SV('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+chart:SV('<path d="M5 19V11"/><path d="M10 19V6"/><path d="M15 19v-5"/><path d="M20 19V9"/>'),
+play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4a.8.8 0 0 0 1.2.7l11.3-7.2a.8.8 0 0 0 0-1.4L8.2 4.1A.8.8 0 0 0 7 4.8Z"/></svg>',
+openbook:SV('<path d="M3.5 5.5h5a3.5 3.5 0 0 1 3.5 3.5v10a2.5 2.5 0 0 0-2.5-2.5h-6z"/><path d="M20.5 5.5h-5A3.5 3.5 0 0 0 12 9v10a2.5 2.5 0 0 1 2.5-2.5h6z"/>'),
  home:SV('<path d="M3.5 10.2 12 3.5l8.5 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-4.2v-6h-5.6v6H5A1.5 1.5 0 0 1 3.5 19z"/>'),
  lines:SV('<circle cx="6" cy="5.5" r="2"/><circle cx="6" cy="18.5" r="2"/><path d="M6 7.5v9"/><path d="M11 5.5h9M11 12h9M11 18.5h9"/>'),
  practice:SV('<rect x="4" y="6.5" width="12" height="14" rx="2"/><path d="M8 3.5h10a2 2 0 0 1 2 2v12"/>'),
@@ -411,14 +415,45 @@ try{const t=sessionStorage.getItem('sfi-tab');if(t)TAB=t}catch(e){}
 const root=$('#app');
 function render(){
   if(SES)return;ORIG.forEach((v,n)=>{if(!n.isConnected)ORIG.delete(n)});
-  root.innerHTML=`<div class="apphead">${topbarHTML()}</div><main class="view" id="view"></main><nav class="tabs" aria-label="Huvudmeny"><div class="brand sbrand dsk" aria-label="SFI Kompis">${LOGO()}<b>Kompis</b></div>${[['home','Hem',I.home],['lines','Kapitel',I.lines],['practice','Öva',I.practice],['test','Prov',I.test],['sv','Sverige',FLAG],['lib','Ordbok',I.book]].map(([k,n,ic])=>`<button class="tab" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span>${n}</button>`).join('')}<div class="sbx dsk"><button class="tab" id="sbNews"><span class="tico">${I.radio}</span>Nyheter</button><button class="tab" id="sbWrite"><span class="tico">${I.pen}</span>Skriva</button></div><button class="tab sbset dsk" id="sbSet"><span class="tico">${I.gear}</span>Inställningar</button></nav><aside class="rail" id="rail" aria-label="Dina framsteg">${railHTML()}</aside>`;
+  root.innerHTML=`<div class="apphead">${topbarHTML()}</div>${dtopHTML()}<main class="view" id="view"></main>${navHTML()}`;
   {const s=$('#settings');if(s)s.onclick=openSettings;const ib=$('#inst');if(ib)ib.onclick=doInstall;bindLang()};
-  $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;bindRail();
+  $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;{const f=$('#dfind');if(f)f.onclick=openFind;const di=$('.dtop #inst');if(di)di.onclick=doInstall}
   const v=$('#view');
-  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,sv:vSverige,lib:vLib}[TAB]||vHome)(v);
+  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,sv:vSverige,lib:vLib,prog:vProg}[TAB]||vHome)(v);
 }
 root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){TAB=t.dataset.tab;try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render();$('#view').scrollTop=0}});
 function topbar(){return ''}
+/* ---------- v3 shell: grouped navy sidebar + desktop top bar ---------- */
+const MOBT=['home','lines','practice','test','sv','lib'];
+const pName=()=>(P.name||'').trim();
+const initials=()=>{const n=pName();return n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'Du'};
+function navHTML(){
+  const G=[['Plugga',[['home','Idag',I.home],['lines','Kapitel',I.lines],['lib','Ordbok',I.book]]],
+           ['Öva',[['practice','Öva',I.practice],['#write','Skriva',I.pen],['test','Prov',I.test]]],
+           ['Utforska',[['#news','Nyheter',I.radio],['sv','Sverige',FLAG],['prog','Framsteg',I.chart]]]];
+  const btn=([k,n,ic])=>k[0]==='#'?`<button class="tab dsk" id="${k==='#news'?'sbNews':'sbWrite'}"><span class="tico">${ic}</span><span>${n}</span></button>`
+    :`<button class="tab ${MOBT.includes(k)?'':'dsk'}" data-tab="${k}" ${TAB===k?'aria-current="page"':''}><span class="tico">${ic}</span><span>${n}</span></button>`;
+  const mob=['home','lines','practice','test','sv','lib'];
+  return `<nav class="tabs" aria-label="Huvudmeny"><div class="sbrand dsk" aria-label="SFI Kompis">${LOGO()}<span class="sbt"><b>Kompis</b><small>SFI · KURS D</small></span></div>
+   ${G.map(([g,items])=>`<div class="ngrp dsk">${g}</div>${items.map(btn).join('')}`).join('')}
+   <button class="sbme dsk" id="sbSet"><span class="av">${esc(initials())}</span><span class="sbn"><b>${esc(pName()||'Ditt namn')}</b><small>Inställningar</small></span>${I.gear}</button></nav>`}
+const SVD=['Söndag','Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag'],SVM=['januari','februari','mars','april','maj','juni','juli','augusti','september','oktober','november','december'];
+function todayStr(){const t=new Date();return `${SVD[t.getDay()]} ${t.getDate()} ${SVM[t.getMonth()]}`}
+const GMIN=()=>P.gmin||20;
+const minsToday=()=>Math.floor(((P.secs||{})[DAY()]||0)/60);
+function ringSVG(pct){const r=8,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,pct))}" transform="rotate(-90 11 11)"/></svg>`}
+function minPillHTML(){const m=minsToday();return `<span class="pill" id="minpill" title="Studietid i dag">${ringSVG(m/GMIN())}<b>${m} / ${GMIN()} min</b></span>`}
+const TTL={lines:['Kapitel','Följ kursboken, lektion för lektion'],practice:['Öva','Ord, meningar, verb och hörförståelse'],test:['Prov','Förbered dig för nationella provet'],sv:['Sverige i fokus','Lite fakta varje dag, testa dig när du vill'],lib:['Ordbok','Alla ord och meningar i kursen'],prog:['Framsteg','Din vecka, dina märken och hur redo du är']};
+function dtopHTML(){const sk=streakNow();const t=TTL[TAB];
+  return `<header class="dtop dsk"><div class="dtt">${t?`<h1>${t[0]}</h1><span>${t[1]}</span>`:`<h1>${pName()?`${greet()}, ${esc(pName())}!`:`${greet()}!`}</h1><span>${todayStr()}</span>`}</div>
+   <div class="dtr"><button class="pill" id="dfind" title="Sök i ordboken (/)">${I.search}<b>Sök</b><kbd>/</kbd></button>
+   <span class="pill ${sk?'':'off'}" title="Dagar i rad">${I.fire}<b>${sk} ${sk===1?'dag':'dagar'} i rad</b></span>${minPillHTML()}${ctlHTML()}${installBtn()}</div></header>`}
+/* study time: counts while you are active on the page (or audio is playing) */
+let LACT=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{LACT=Date.now()},{passive:true,capture:true}));
+setInterval(()=>{if(document.hidden)return;if(Date.now()-LACT>90000&&!(typeof playing==='function'&&playing()))return;
+  const d=DAY();P.secs=P.secs||{};const before=minsToday();P.secs[d]=(P.secs[d]||0)+15;try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}
+  if(minsToday()!==before){const m=$('#minpill');if(m)m.outerHTML=minPillHTML();const pm=$('#planmin');if(pm)pm.textContent=minsToday()+' av '+GMIN()+' min i dag'}},15000);
+
 const DESK=()=>{try{return matchMedia('(min-width:1024px)').matches}catch(e){return false}};
 function railHTML(){const d=DAY(),today=P.days[d]||0,sk=streakNow(),pct=Math.min(1,today/P.goal);
   return `<div class="rstats"><span class="stat fire ${sk?'':'off'}" title="Dagar i rad">${I.fire}${sk}</span><span class="stat xp" title="XP totalt">${I.bolt}${P.xp}</span>${ctlHTML()}${canInstall()?`<button class="instbtn" id="rinst">${I.download}<span class="ls">Installera</span></button>`:''}</div>
@@ -428,11 +463,13 @@ function railHTML(){const d=DAY(),today=P.days[d]||0,sk=streakNow(),pct=Math.min
   <p class="foot rfoot"><button class="linkbtn" id="rkeys">Kortkommandon</button><button class="linkbtn" id="rabout">Om appen</button></p>`}
 function bindRail(){const r=$('#rail');if(!r)return;const g=(id,f)=>{const el=$('#'+id,r);if(el)el.onclick=f};
   g('rexam',openSettings);g('rabout',openAbout);g('rkeys',openKeys);g('rinst',doInstall)}
+function openFind(){if(TAB!=='lib'){TAB='lib';try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render()}setTimeout(()=>{const q=$('#q');if(q){q.focus();q.select&&q.select()}},30)}
 function openKeys(){sheet(`<div class="row"><h2>Kortkommandon</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div>
   <ul class="keylist">${[['1 – 4 eller A – D','Välj ett svar'],['Enter','Kolla svaret, fortsätt'],['R','Försök igen efter fel svar'],['Mellanslag','Lyssna igen, vänd kortet, spela eller pausa'],['1 – 4 på kort','Igen, Svårt, Bra, Lätt'],['Esc','Stäng lektionen eller rutan'],['/','Sök i Ordboken']].map(([k,t])=>`<li><kbd>${k}</kbd><span>${t}</span></li>`).join('')}</ul>
   <button class="btn block" data-close>Okej</button>`,(p,close)=>$$('[data-close]',p).forEach(b=>b.onclick=close))}
 /* keyboard control (MacBook) */
 document.addEventListener('keydown',e=>{
+  if((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K')&&!SES){e.preventDefault();openFind();return}
   if(e.metaKey||e.ctrlKey||e.altKey)return;
   const tg=e.target,typing=tg&&(/^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName)||tg.isContentEditable);
   const sh=$('.sheet');
@@ -442,7 +479,7 @@ document.addEventListener('keydown',e=>{
   const hit=el=>{if(vis(el)){e.preventDefault();el.click();return true}return false};
   if((e.key==='r'||e.key==='R')&&hit($('#again')))return;
   if(e.key==='Enter'){for(const q of ['#cont','#chk','#next','#flip','#popgo','#passGo'])if(hit($(q)))return;return}
-  if(!SES){if(e.key==='/'){const q=$('#q');if(q){e.preventDefault();q.focus()}}return}
+  if(!SES){if(e.key==='/'){e.preventDefault();openFind()}return}
   if(e.key===' '){for(const q of ['#flip','#pp','#play','.stage .spk:not(.slow)','.stage [data-say]','#foot .spk'])if(hit($(q)))return;return}
   const k=e.key.toLowerCase();let n='123456789'.indexOf(k);if(n<0)n='abcd'.indexOf(k);if(n<0)return;
   const rate=$$('#foot .rate [data-r]');if(rate.length){hit(rate[n]);return}
@@ -503,45 +540,80 @@ function bindPass(v){const st=passSteps();$$('[data-ps]',v).forEach(b=>b.onclick
 function examHTML(){if(!P.exam)return '';const days=Math.ceil((new Date(P.exam+'T09:00')-Date.now())/86400000);if(isNaN(days)||days<0)return '';
   const left=ALLST.filter(s=>!P.done[s.id]).length;const per=days>0?Math.ceil(left/days):left;
   return `<section class="card countdown"><div class="cd"><b>${days}</b><small>${days===1?'dag':'dagar'}</small></div><div class="rt"><b>${days===0?'Provdag i dag. Lycka till!':'Kvar till provet'}</b><span>${left?`${left} lektioner kvar · ungefär ${per} om dagen`:'Alla lektioner är klara. Repetera och gör övningsprov.'}</span></div></section>`}
+const KMIN={words:8,sent:8,gram:10,table:5,read:12,ex:10,check:15,note:5};
+function heroHTML(){const nx=nextStation(),u=U[nx.ui],c=P.done[nx.id]||0;
+  return `<section class="hero" id="hero"><div class="htxt"><span class="eyebrow hey">Dagens lektion</span><h2 class="hti">${esc(u.n)}</h2>
+   <div class="hmeta"><span>${I.openbook}<span>${esc(u.lab)}</span></span><i>•</i><span><span>${esc(nx.ti)}</span></span><i>•</i><span>${I.clock}<span>ca ${KMIN[nx.kind]||10} min</span></span></div>
+   <button class="btn sun hgo" id="heroGo">${I.play}<span>${c?'Fortsätt':'Starta lektion'}</span></button></div>
+   <div class="himg" aria-hidden="true"></div></section>`}
+function tileHTML(id,ic,tone,ti,sub){return `<button class="qtile" id="${id}" style="--tt:${tone}"><span class="tic">${ic}</span><span class="ttx"><b>${ti}</b><span>${sub}</span></span></button>`}
+function planHTML(){const st=passSteps(),n=st.filter(x=>x.done).length,nxt=st.find(x=>!x.done),nx=nextStation();
+  const mins={rep:5,les:KMIN[nx.kind]||10,lys:5,sif:3};
+  let days=null;if(P.exam){const d=Math.ceil((new Date(P.exam+'T09:00')-Date.now())/86400000);if(!isNaN(d)&&d>=0)days=d}
+  const meta=[days!==null?(days===0?'Provdag i dag':`${days} ${days===1?'dag':'dagar'} kvar till provet`):null,U[nx.ui].lab,`${n} av ${st.length} klara`].filter(Boolean);
+  return `<section class="card plan" id="pass"><div class="plh"><h2>Din plan idag</h2><button class="linkbtn" id="plGoal">Ändra mål</button></div>
+   <p class="plm">${meta.map(x=>`<span>${esc(x)}</span>`).join('<i>·</i>')}</p>
+   <div class="pbar"><i style="width:${n/st.length*100}%"></i></div>
+   <ol class="plist">${st.map((x,i)=>`<li><button class="prow ${x.done?'done':x===nxt?'next':''}" data-ps="${i}"><span class="pic">${x.done?I.ok:x.ic}</span><span class="pt"><b>${esc(x.ti)}</b><span>${esc(x.sub)}</span></span><span class="pmin">${x.done?'Klart':`${mins[x.k]} min`}</span></button></li>`).join('')}</ol>
+   ${nxt?`<button class="btn block" id="passGo">${n?'Fortsätt':'Starta dagens pass'}</button>`:`<div class="pdone">${I.ok}<span>Dagens pass är klart. Snyggt jobbat!</span></div>`}
+   <p class="plt" id="planmin">${minsToday()} av ${GMIN()} min i dag</p></section>`}
+function dmHTML(){const d=DAY(),s=dagensMening(),dmDone=P.dm===d;
+  return `<section class="card dm"><div class="dmhead"><span class="lab">Dagens mening</span>${dmDone?`<span class="chip okc">${I.ok}Klar i dag</span>`:''}</div>
+    <div class="say dmsay"><p class="dmsv">${esc(s.sv)}</p>${spkBtn(s.sv)}</div>
+    <p class="dmen" id="dmen" hidden>${esc(s.en)}</p>
+    <div class="dmrow"><button class="linkbtn" id="dmShow">Visa översättning</button><button class="btn ${dmDone?'ghost':''}" id="dmGo">${dmDone?'Öva igen':'Öva meningen'}</button></div></section>`}
 function vHome(v){
   sfView=null;
-  const d=DAY(),today=P.days[d]||0,pct=Math.min(1,today/P.goal),due=dueKeys().length,mist=mistakeKeys().length;
-  const s=dagensMening(),dmDone=P.dm===d,sk=streakNow();
-  v.innerHTML=`<div class="stack">
-  <div class="greet">${mooseHTML(today>=P.goal?'cheer':'happy')}<div class="bubble"><h2>${greet()}!</h2><span>${sk>1?`${sk} dagar i rad. Fortsätt så!`:today>=P.goal?'Dagens mål är nått. Snyggt!':'Redo för lite svenska?'}</span></div></div>
-  ${P.go?'':`<section class="card startcard" id="startc"><div class="sch">${mooseHTML('cheer','mz sm')}<div><h2>Starta din resa</h2><span>Två saker, sedan är appen anpassad efter dig.</span></div></div>
+  const due=dueKeys().length,mist=mistakeKeys().length,sk=streakNow();
+  v.innerHTML=`<div class="stack home3">
+  <div class="mob mgreet"><h1>${pName()?`${greet()}, ${esc(pName())}!`:`${greet()}!`}</h1><span>${todayStr()}</span></div>
+  ${P.go?'':`<section class="card startcard" id="startc"><div class="sch"><div><h2>Starta din resa</h2><span>Tre snabba frågor, sedan är appen anpassad efter dig.</span></div></div>
+    <label class="lab" for="gname">Vad heter du?</label><input type="text" id="gname" value="${esc(pName())}" placeholder="Ditt förnamn" autocomplete="given-name">
     <label class="lab" for="gstart">Vilket kapitel läser du nu?</label><select class="xsel" id="gstart">${U.map((u,i)=>`<option value="${i}" ${(P.start||0)===i?'selected':''}>${esc(u.lab)} · ${esc(u.n)}</option>`).join('')}</select>
     <label class="lab" for="gexam">När skriver du nationella provet? (valfritt)</label><input type="date" id="gexam" value="${esc(P.exam||'')}">
     <button class="btn block" id="ggo">Spara och börja</button></section>`}
-  ${passHTML()}
-  <div class="mob">${examHTML()}</div>
-  <section class="card dm"><div class="dmhead"><span class="lab">Dagens mening</span>${dmDone?`<span class="chip okc">${I.ok}Klar i dag</span>`:''}</div>
-    <div class="say dmsay"><p class="dmsv">${esc(s.sv)}</p>${spkBtn(s.sv)}</div>
-    <p class="dmen" id="dmen" hidden>${esc(s.en)}</p>
-    <div class="dmrow"><button class="linkbtn" id="dmShow">Visa översättning</button><button class="btn ${dmDone?'ghost':'sun'}" id="dmGo">${dmDone?'Öva igen':'Öva meningen'}</button></div></section>
-  ${SF.length?sfCardHTML():''}
-  ${headHTML('Repetera')}
-  ${listHTML([
-    rowHTML({icon:I.redo,color:'var(--l4)',title:'Dagens repetition',sub:due?`${due} kort väntar`:'Inget väntar, du får nya ord',attrs:'id="goReview"'}),
-    rowHTML({icon:I.x,color:'var(--bad)',title:'Mina fel',sub:mist?`${mist} saker att öva igen`:'Inga fel just nu',attrs:'id="goMist"'})])}
-  <div class="mob">${headHTML('Din vecka')}
-  <section class="card today"><div class="trow"><div><span class="lab">I dag</span><b>${today} av ${P.goal} XP</b></div>
-    <div class="tstat"><span title="Dagar i rad" class="${today>=P.goal?'lit':''}">${I.fire}${sk}</span><span title="Total XP">${I.bolt}${P.xp}</span></div></div>
-    <div class="pbar"><i style="width:${pct*100}%"></i></div>
-    ${weekHTML()}
-    <div class="tmeta">${learnedCount()} ord sitter · ${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</div></section></div>
-  ${badgesHTML()}
-  <p class="foot homefoot"><span class="sync ${syncOn?'on':''}"><i></i>${syncOn?'Synkas mellan dina enheter':'Sparas på den här enheten'}</span><button class="linkbtn" id="about">Om appen</button></p>
+  ${heroHTML()}
+  <div class="tiles">
+   ${tileHTML('goReview',I.redo,'var(--t1)','Repetera',due?`${Math.min(due,99)} kort väntar`:'Nya ord väntar')}
+   ${tileHTML('goMist',I.x,'var(--t2)','Mina fel',mist?`${mist} att öva igen`:'Inga fel just nu')}
+   ${tileHTML('goNews',I.radio,'var(--t3)','Nyheter','Lätt svenska i dag')}
+   ${tileHTML('goExam',I.test,'var(--t4)','Provträning','Övningsprov')}
+  </div>
+  <div class="hgrid"><div class="hcol">${planHTML()}${dmHTML()}</div><div class="hcol">${SF.length?sfCardHTML():''}</div></div>
+  <p class="foot homefoot"><span class="sync ${syncOn?'on':''}"><i></i>${syncOn?'Synkas mellan dina enheter':'Sparas på den här enheten'}</span><span class="mob"><button class="linkbtn" data-tab="prog">Framsteg</button></span><button class="linkbtn" id="about">Om appen</button></p>
   </div>`;
   bindPass(v);
-  {const g=$('#ggo',v);if(g)g.onclick=()=>{P.start=+$('#gstart').value;P.last=null;const d=$('#gexam').value;if(d)P.exam=d;P.go=1;save();render();toast('Klart! Dagens pass börjar i ditt kapitel.')}}
-  $('#goReview').onclick=()=>startReview();
+  {const g=$('#ggo',v);if(g)g.onclick=()=>{const nm=$('#gname').value.trim();if(nm)P.name=nm;P.start=+$('#gstart').value;P.last=null;const d=$('#gexam').value;if(d)P.exam=d;P.go=1;save();render();toast('Klart! Dagens lektion är från ditt kapitel.')}}
+  $('#heroGo').onclick=()=>{PASSK='les';startStation(nextStation())};
+  $('#goReview').onclick=()=>{PASSK='rep';startReview()};
   $('#goMist').onclick=()=>startMistakes();
+  $('#goNews').onclick=()=>openNews();
+  $('#goExam').onclick=()=>{TAB='test';try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render()};
+  $('#plGoal').onclick=openSettings;
   $('#dmShow').onclick=()=>{const e=$('#dmen');e.hidden=!e.hidden;$('#dmShow').textContent=e.hidden?'Visa översättning':'Dölj översättning'};
   $('#dmGo').onclick=startDaily;
   bindSfCard();
   $('#about').onclick=openAbout;
   if(!P.v2&&!WELC){WELC=1;setTimeout(()=>{if(!SES&&TAB==='home'&&!$('.sheet'))openWelcome()},400)}
+}
+function weekMinHTML(){const d=DAY();const days=[...Array(7)].map((_,i)=>d-6+i),sec=P.secs||{};const g=GMIN();const max=Math.max(g,...days.map(x=>(sec[x]||0)/60));
+  const wd=['sön','mån','tis','ons','tor','fre','lör'];
+  return `<div class="week">${days.map(x=>{const m=(sec[x]||0)/60;const dt=new Date(x*86400000);return `<div title="${Math.floor(m)} min"><i class="${m>=g?'goal':''}" style="height:${Math.max(4,m/max*100)}%"></i><span class="${x===d?'tod':''}">${wd[dt.getUTCDay()]}</span></div>`}).join('')}</div>`}
+function vProg(v){const sk=streakNow(),m=minsToday(),sec=P.secs||{};const wk=[...Array(7)].reduce((a,_,i)=>a+(sec[DAY()-i]||0),0);
+  v.innerHTML=`<div class="stack">
+   <div class="pgrid">
+    <section class="card kstat"><span class="lab">I dag</span><b>${m} min</b><span>av ${GMIN()} min</span></section>
+    <section class="card kstat"><span class="lab">Den här veckan</span><b>${Math.round(wk/60)} min</b><span>senaste 7 dagarna</span></section>
+    <section class="card kstat"><span class="lab">Dagar i rad</span><b>${sk}</b><span>${sk===1?'dag':'dagar'}</span></section>
+    <section class="card kstat"><span class="lab">Ord som sitter</span><b>${learnedCount()}</b><span>${Object.keys(P.done).length} av ${ALLST.length} lektioner klara</span></section>
+   </div>
+   <section class="card today"><div class="trow"><div><span class="lab">Studietid</span><b>${m} av ${GMIN()} min i dag</b></div><button class="linkbtn" id="pgGoal">Ändra mål</button></div>${weekMinHTML()}</section>
+   ${examHTML()||`<button class="card countdown setexam" id="pgExam"><div class="cd">${I.cal}</div><div class="rt"><b>Datum för nationella provet</b><span>Lägg in datumet så räknar appen ut takten</span></div></button>`}
+   ${readyHTML()}
+   ${badgesHTML()}
+  </div>`;
+  {const g=$('#pgGoal',v);if(g)g.onclick=openSettings;const e=$('#pgExam',v);if(e)e.onclick=openSettings}
+  if(typeof bindReady==='function')bindReady(v);
 }
 function crownsHTML(n){return `<span class="crowns" aria-label="${n} av 3 kronor">${[0,1,2].map(i=>`<span class="${i<n?'':'off'}">${I.crown}</span>`).join('')}</span>`}
 let openUnit=null;
@@ -644,7 +716,8 @@ function openAbout(){sheet(`<div class="row"><h2>Om SFI Kompis</h2><button class
 function openSettings(){let armed=false;
   sheet(`<div class="row"><h2>Inställningar</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div>
   <div><div class="lab" style="margin-bottom:8px">Språk i appen</div>${langHTML()}<p class="small muted" style="margin:6px 0 0">Menyer och instruktioner. Det du övar på är alltid på svenska.</p></div>
-  <div><div class="lab" style="margin-bottom:8px">Dagligt mål</div><div class="pick" id="pg">${[20,50,100,150].map(g=>`<button data-g="${g}" aria-pressed="${P.goal===g}">${g} XP</button>`).join('')}</div></div>
+  <div class="onb"><label class="lab" for="sname">Ditt namn</label><input type="text" id="sname" value="${esc(pName())}" placeholder="Ditt förnamn" autocomplete="given-name"></div>
+  <div><div class="lab" style="margin-bottom:8px">Dagligt mål</div><div class="pick" id="pg">${[10,20,30,45].map(g=>`<button data-g="${g}" aria-pressed="${GMIN()===g}">${g} min</button>`).join('')}</div><p class="small muted" style="margin:6px 0 0">Tiden räknas när du övar, läser eller lyssnar i appen.</p></div>
   <div class="onb"><label class="lab" for="sexam">Datum för nationella provet</label><input type="date" id="sexam" value="${esc(P.exam||'')}"><p class="small muted" style="margin:-6px 0 0">Visar en nedräkning och hur många lektioner du behöver göra per dag.</p></div>
   <div><label class="lab" for="sstart" style="margin-bottom:8px">Jag läser just nu</label><select class="xsel" id="sstart">${U.map((u,i)=>`<option value="${i}" ${(P.start||0)===i?'selected':''}>${esc(u.lab)} · ${esc(u.n)}</option>`).join('')}</select><p class="small muted" style="margin:6px 0 0">Nästa lektion tas från det här kapitlet.</p></div>
   <div><div class="lab" style="margin-bottom:8px">Uppläsningstakt</div>${spdHTML()}<p class="small muted" style="margin:6px 0 0">Finns också uppe på varje sida.</p></div>
@@ -659,7 +732,8 @@ function openSettings(){let armed=false;
     $('#aboutS',p).onclick=()=>{close();openAbout()};
     $('[data-close]',p).onclick=close;
     bindLang();
-    $$('[data-g]',p).forEach(b=>b.onclick=()=>{P.goal=+b.dataset.g;save();$$('[data-g]',p).forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+    {const nm=$('#sname',p);nm.onchange=()=>{P.name=nm.value.trim();save();render()}}
+    $$('[data-g]',p).forEach(b=>b.onclick=()=>{P.gmin=+b.dataset.g;save();$$('[data-g]',p).forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
     $$('[data-vo]',p).forEach(b=>b.onclick=()=>{P.voice=b.dataset.vo;save();$$('[data-vo]',p).forEach(x=>x.setAttribute('aria-pressed',x===b));speak('Hej! Välkommen till SFI Kompis.')});
     $('#sexam',p).onchange=e=>{P.exam=e.target.value||null;save();render()};
     $('#sstart',p).onchange=e=>{P.start=+e.target.value;P.last=null;openUnit=null;save();render();toast('Nästa lektion: '+nextStation().ti)};
@@ -1779,7 +1853,7 @@ function badgesHTML(){P.badges=P.badges||{};const n=BADGES.filter(b=>P.badges[b.
 /* ---------- interface language: Swedish (default) or English ----------
    Learning content (words, sentences, texts, exam items, grammar names) always stays Swedish.
    Only the interface around it is translated. */
-const EN={
+const EN={"Idag":"Today","Plugga":"Study","Utforska":"Explore","Framsteg":"Progress","Sök":"Search","Ditt namn":"Your name","Dagens lektion":"Today's lesson","Starta lektion":"Start lesson","Mina fel":"My mistakes","Provträning":"Practice test","Övningsprov":"Practice exam","Lätt svenska i dag":"Easy Swedish today","Nya ord väntar":"New words waiting","Inga fel just nu":"No mistakes right now","Din plan idag":"Your plan today","Ändra mål":"Change goal","Klart":"Done","Dagens pass är klart. Snyggt jobbat!":"Today's session is done. Nice work!","Lite fakta varje dag, testa dig när du vill":"A few facts a day, test yourself when you like","Följ kursboken, lektion för lektion":"Follow the coursebook, lesson by lesson","Ord, meningar, verb och hörförståelse":"Words, sentences, verbs and listening","Förbered dig för nationella provet":"Get ready for the national test","Alla ord och meningar i kursen":"All the words and sentences in the course","Din vecka, dina märken och hur redo du är":"Your week, your badges and how ready you are","Den här veckan":"This week","senaste 7 dagarna":"last 7 days","Ord som sitter":"Words you know","Studietid":"Study time","Tiden räknas när du övar, läser eller lyssnar i appen.":"Time counts while you practise, read or listen in the app.","Ditt förnamn":"Your first name","Vad heter du?":"What's your name?","Tre snabba frågor, sedan är appen anpassad efter dig.":"Three quick questions, then the app is set up for you.","Sverige i fokus":"Sweden in focus","Sök i ordboken (/)":"Search the dictionary (/)","Studietid i dag":"Study time today",
  "Dagens fakta":"Today's facts",
  "Lär dig fakta om Sverige":"Learn facts about Sweden",
  "Repetition":"Review",
@@ -2108,6 +2182,11 @@ const EN={
  'i menyn i Firefox.':'in the Firefox menu.','i menyn i Edge.':'in the Edge menu.','Välj':'Choose','Tryck på':'Tap','. SFI Kompis finns nu bland dina appar och fungerar även utan nät.':'. SFI Kompis is now among your apps and works offline too.',
 };
 const ENRX=[
+ [/^(Söndag|Måndag|Tisdag|Onsdag|Torsdag|Fredag|Lördag) (\d+) (januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)$/,m=>({Söndag:'Sunday',Måndag:'Monday',Tisdag:'Tuesday',Onsdag:'Wednesday',Torsdag:'Thursday',Fredag:'Friday',Lördag:'Saturday'})[m[1]]+' '+m[2]+' '+({januari:'January',februari:'February',mars:'March',april:'April',maj:'May',juni:'June',juli:'July',augusti:'August',september:'September',oktober:'October',november:'November',december:'December'})[m[3]]],
+ [/^(God morgon|Hej igen|God kväll), (.+)!$/,m=>({'God morgon':'Good morning','Hej igen':'Hi again','God kväll':'Good evening'})[m[1]]+', '+m[2]+'!'],
+ [/^ca (\d+) min$/,'about $1 min'],[/^(\d+) min$/,'$1 min'],[/^(\d+) \/ (\d+) min$/,'$1 / $2 min'],[/^(\d+) av (\d+) min i dag$/,'$1 of $2 min today'],[/^av (\d+) min$/,'of $1 min'],
+ [/^(\d+) (dag|dagar) i rad$/,(m)=>m[1]+(m[1]==='1'?' day':' days')+' in a row'],[/^(\d+) av (\d+) klara$/,'$1 of $2 done'],[/^(\d+) (dag|dagar) kvar till provet$/,m=>m[1]+(m[1]==='1'?' day':' days')+' until the test'],
+ [/^(\d+) kort väntar$/,'$1 cards waiting'],[/^(\d+) att öva igen$/,'$1 to practise again'],
  [/^(\d+) dagar i rad\. Fortsätt så!$/,'$1 days in a row. Keep it up!'],[/^(\d+) av (\d+)$/,'$1 of $2'],[/^(.+) klart!$/,m=>(trS(m[1])||m[1])+' done!'],
  [/^Du har klarat alla lektioner i (.+)\.$/,m=>'You have finished every lesson in '+(trS(m[1])||m[1])+'.'],[/^Nytt märke · (.+)$/,m=>'New badge · '+(trS(m[1])||m[1])],
  [/^Dagens mål är nått · (\d+) dagar i rad$/,'Daily goal reached · $1 days in a row'],
