@@ -826,3 +826,7 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
 .sfagain summary::-webkit-details-marker{display:none}
 .sfagain .say{margin-top:8px;align-items:flex-start;gap:10px}
 .sfagain .say p{margin:0}
+.fbrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;width:100%}
+.fbrow .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.fbrow .btn svg{width:18px;height:18px}
+.sfoot.bad .fbrow .btn.ghost{background:#fff;color:var(--bad);border-color:var(--bad)}

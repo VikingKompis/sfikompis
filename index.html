@@ -851,6 +851,10 @@ body:has(.session) .toast{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 64
 .sfagain summary::-webkit-details-marker{display:none}
 .sfagain .say{margin-top:8px;align-items:flex-start;gap:10px}
 .sfagain .say p{margin:0}
+.fbrow{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;width:100%}
+.fbrow .btn{display:flex;align-items:center;justify-content:center;gap:8px}
+.fbrow .btn svg{width:18px;height:18px}
+.sfoot.bad .fbrow .btn.ghost{background:#fff;color:var(--bad);border-color:var(--bad)}
 </style>
 </head>
 <body>
@@ -1287,7 +1291,7 @@ function railHTML(){const d=DAY(),today=P.days[d]||0,sk=streakNow(),pct=Math.min
 function bindRail(){const r=$('#rail');if(!r)return;const g=(id,f)=>{const el=$('#'+id,r);if(el)el.onclick=f};
   g('rexam',openSettings);g('rabout',openAbout);g('rkeys',openKeys);g('rinst',doInstall)}
 function openKeys(){sheet(`<div class="row"><h2>Kortkommandon</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div>
-  <ul class="keylist">${[['1 – 4 eller A – D','Välj ett svar'],['Enter','Kolla svaret, fortsätt'],['Mellanslag','Lyssna igen, vänd kortet, spela eller pausa'],['1 – 4 på kort','Igen, Svårt, Bra, Lätt'],['Esc','Stäng lektionen eller rutan'],['/','Sök i Ordboken']].map(([k,t])=>`<li><kbd>${k}</kbd><span>${t}</span></li>`).join('')}</ul>
+  <ul class="keylist">${[['1 – 4 eller A – D','Välj ett svar'],['Enter','Kolla svaret, fortsätt'],['R','Försök igen efter fel svar'],['Mellanslag','Lyssna igen, vänd kortet, spela eller pausa'],['1 – 4 på kort','Igen, Svårt, Bra, Lätt'],['Esc','Stäng lektionen eller rutan'],['/','Sök i Ordboken']].map(([k,t])=>`<li><kbd>${k}</kbd><span>${t}</span></li>`).join('')}</ul>
   <button class="btn block" data-close>Okej</button>`,(p,close)=>$$('[data-close]',p).forEach(b=>b.onclick=close))}
 /* keyboard control (MacBook) */
 document.addEventListener('keydown',e=>{
@@ -1298,6 +1302,7 @@ document.addEventListener('keydown',e=>{
   if(sh||typing)return;
   const vis=el=>el&&!el.disabled&&el.getClientRects().length>0;
   const hit=el=>{if(vis(el)){e.preventDefault();el.click();return true}return false};
+  if((e.key==='r'||e.key==='R')&&hit($('#again')))return;
   if(e.key==='Enter'){for(const q of ['#cont','#chk','#next','#flip','#popgo','#passGo'])if(hit($(q)))return;return}
   if(!SES){if(e.key==='/'){const q=$('#q');if(q){e.preventDefault();q.focus()}}return}
   if(e.key===' '){for(const q of ['#flip','#pp','#play','.stage .spk:not(.slow)','.stage [data-say]','#foot .spk'])if(hit($(q)))return;return}
@@ -1612,16 +1617,23 @@ function answered(q,ok,info={}){
   if(SES.exam){SES.i++;return showQ()}
   beep(ok);
   const cls=ok?(info.close?'close':'good'):'bad';
+  const canRetry=!ok&&q.type!=='open'&&q.type!=='say';
   const title=ok?(info.close?'Nästan rätt':info.ai?'Rätt, enligt Claude':pick(['Rätt!','Snyggt!','Bra jobbat!','Precis!','Utmärkt!'])):'Inte riktigt';
   const ansLine=(!ok||info.close)?`<p class="ans">${info.ai?'Guidens svar: ':''}${esc(q.ans||'')}</p>`:(info.ai&&norm(info.user)!==norm(q.ans)?`<p class="small">Guidens svar: <b>${esc(q.ans)}</b></p>`:'');
   ft.className='sfoot '+cls;
   ft.innerHTML=`<div class="fb"><span class="fi">${ok?I.ok:I.x}</span><div style="flex:1;min-width:0"><h3>${title}</h3>${info.close?`<p>${esc(info.close)}</p>`:''}${ansLine}${q.fb&&!info.ai&&(!ok||q.type!=='mc'||q.w||q.sf)?`<p class="small">${q.sf?FLAG+' ':''}${esc(q.fb)}</p>`:''}${q.sf?`<p class="small muted" data-notr>${esc(q.sf.fe)}</p>`:''}${info.note?`<p class="small muted">${esc(info.note)}</p>`:''}</div>${q.say?spkBtn(q.say,'sm'):''}</div>${info.ai?aiBox(info.ai,ok):''}
    ${!ok&&info.override?`<button class="linkbtn" id="ovr">Mitt svar var också rätt</button>`:''}
    ${!ok&&SES.wrongRun>=3&&SES.wrongRun%3===0?`<div class="pep">${mooseHTML('sad','mz xs')}<p><b>Ingen fara!</b> Det här är svårt. Läs svaret högt en gång, så tar vi nästa.</p></div>`:''}
-   <button class="btn block" id="cont">Fortsätt</button>`;
+   ${canRetry?`<div class="fbrow"><button class="btn ghost" id="again">${I.redo||''}Försök igen</button><button class="btn" id="cont">Fortsätt</button></div>`:`<button class="btn block" id="cont">Fortsätt</button>`}`;
   if(q.say)speak(q.say);
   const cont=$('#cont');cont.focus({preventScroll:true});
   cont.onclick=()=>{SES.i++;showQ()};
+  const ag=$('#again');if(ag)ag.onclick=()=>{ // reset this question and try it again now; the miss stays in the review queue
+    if(graded){SES.graded--;SES.wrongRun=Math.max(0,(SES.wrongRun||0)-1)}SES.log.pop();
+    if(SES.requeued.has(q)){const ix=SES.qs.findIndex((x,j)=>j>SES.i&&x.retry&&x.key===q.key&&x.type===q.type);if(ix>SES.i)SES.qs.splice(ix,1);SES.requeued.delete(q)}
+    if(q.type==='mc'&&q.opts)SES.qs[SES.i]=Object.assign({},q,{opts:shuffle(q.opts)});
+    if(SES.qs[SES.i]!==q&&SES.requeued.has(q))SES.requeued.delete(q);
+    stopSpeak();showQ()};
   const ovr=$('#ovr');if(ovr)ovr.onclick=()=>{if(q.key)grade(q.key,true);SES.right++;SES.combo++;SES.xp++;if(SES.requeued.has(q)){const ix=SES.qs.lastIndexOf(SES.qs.find((x,j)=>j>SES.i&&x.retry&&x.key===q.key));if(ix>SES.i)SES.qs.splice(ix,1)}SES.i++;showQ()};
   save();
 }
@@ -2640,7 +2652,7 @@ const EN={
  "Klart för i dag":"Done for today",
  "Lär mig en till":"Teach me one more",
  "Alla fakta och test":"All facts and tests",
- "Bra att veta":"Good to know", "Läs dagens fakta igen":"Read today's facts again", "Testa dig under Sverige":"Test yourself under Sverige",
+ "Bra att veta":"Good to know", "Försök igen":"Try again", "Läs dagens fakta igen":"Read today's facts again", "Testa dig under Sverige":"Test yourself under Sverige",
  "Sverige":"Sweden",
  "Sverige i fokus":"Sweden in focus",
  "Lär dig lite varje dag. Testa bara det du har läst.":"Learn a little every day. Only test what you have read.",
@@ -2703,7 +2715,7 @@ const EN={
  "Installera":"Install",
  "1–4 välj · Enter kolla · Mellanslag lyssna · Esc stäng":"1–4 choose · Enter check · Space listen · Esc close",
  "Välj ett svar":"Choose an answer",
- "Kolla svaret, fortsätt":"Check the answer, continue",
+ "Kolla svaret, fortsätt":"Check the answer, continue", "Försök igen efter fel svar":"Try again after a wrong answer",
  "Lyssna igen, vänd kortet, spela eller pausa":"Listen again, flip the card, play or pause",
  "Igen, Svårt, Bra, Lätt":"Again, Hard, Good, Easy",
  "Stäng lektionen eller rutan":"Close the lesson or the box",

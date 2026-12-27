@@ -12,7 +12,8 @@
 - Every exercise shows a what-to-do bar (icon + one line; a longer tip the first time each type appears, tracked in P.seenT). Learn cards (new word, grammar, reading) are marked 'Läs' = nothing to answer. Listening questions: speaker pulses while playing, answers fade in after the audio (still clickable).
 - Home shows a one-time 'Starta din resa' card (chapter + exam date) until saved (P.go).
 - Speed 100% / 85% and SV/EN toggles sit in every session header, the right rail and the mobile top bar.
-- Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
+- Wrong answer → "Försök igen" (or R) resets the same question right away (MC reshuffled); the miss still goes to the review queue. Not in exams.
+- Keyboard: 1–4 or A–D picks an answer, Enter checks or continues, R tries again, Space plays or flips, Esc closes, / searches the Ordbok. Flashcards: 1–4 rates.
 - The phone layout still works below 1024px.
 - v2 (Dec 2026) has a Duolingo-style redesign:
   - Nunito font, white cards, chunky buttons, bottom tab bar.
