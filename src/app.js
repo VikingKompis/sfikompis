@@ -419,16 +419,16 @@ function render(){
   {const s=$('#settings');if(s)s.onclick=openSettings;const ib=$('#inst');if(ib)ib.onclick=doInstall;bindLang()};
   $('#sbNews').onclick=()=>openNews();$('#sbWrite').onclick=()=>openWriter();$('#sbSet').onclick=openSettings;{const f=$('#dfind');if(f)f.onclick=openFind;const di=$('.dtop #inst');if(di)di.onclick=doInstall}
   const v=$('#view');
-  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,sv:vSverige,lib:vLib,prog:vProg}[TAB]||vHome)(v);
+  ({home:vHome,lines:vLines,practice:vPractice,test:vTest,sv:vSverige,lib:vLib,prog:vProg,np:vNP}[TAB]||vHome)(v);
 }
 root.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){TAB=t.dataset.tab;try{sessionStorage.setItem('sfi-tab',TAB)}catch(_){};render();$('#view').scrollTop=0}});
 function topbar(){return ''}
 /* ---------- v3 shell: grouped navy sidebar + desktop top bar ---------- */
-const MOBT=['home','lines','practice','test','sv','lib'];
+const MOBT=['np','home','lines','practice','test','sv','lib'];
 const pName=()=>(P.name||'').trim();
 const initials=()=>{const n=pName();return n?n.split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase():'Du'};
 function navHTML(){
-  const G=[['Plugga',[['home','Idag',I.home],['lines','Kapitel',I.lines],['lib','Ordbok',I.book]]],
+  const G=[['Plugga',[['np','Provet 12/1',I.trophy],['home','Idag',I.home],['lines','Kapitel',I.lines],['lib','Ordbok',I.book]]],
            ['Öva',[['practice','Öva',I.practice],['#write','Skriva',I.pen],['test','Prov',I.test]]],
            ['Utforska',[['#news','Nyheter',I.radio],['sv','Sverige',FLAG],['prog','Framsteg',I.chart]]]];
   const btn=([k,n,ic])=>k[0]==='#'?`<button class="tab dsk" id="${k==='#news'?'sbNews':'sbWrite'}"><span class="tico">${ic}</span><span>${n}</span></button>`
@@ -443,7 +443,7 @@ const GMIN=()=>P.gmin||20;
 const minsToday=()=>Math.floor(((P.secs||{})[DAY()]||0)/60);
 function ringSVG(pct){const r=8,c=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="11" cy="11" r="${r}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-Math.min(1,pct))}" transform="rotate(-90 11 11)"/></svg>`}
 function minPillHTML(){const m=minsToday();return `<span class="pill" id="minpill" title="Studietid i dag">${ringSVG(m/GMIN())}<b>${m} / ${GMIN()} min</b></span>`}
-const TTL={lines:['Kapitel','Följ kursboken, lektion för lektion'],practice:['Öva','Ord, meningar, verb och hörförståelse'],test:['Prov','Förbered dig för nationella provet'],sv:['Sverige i fokus','Lite fakta varje dag, testa dig när du vill'],lib:['Ordbok','Alla ord och meningar i kursen'],prog:['Framsteg','Din vecka, dina märken och hur redo du är']};
+const TTL={np:['Provet 12 januari','Nationella provet, sfi kurs D'],lines:['Kapitel','Följ kursboken, lektion för lektion'],practice:['Öva','Ord, meningar, verb och hörförståelse'],test:['Prov','Förbered dig för nationella provet'],sv:['Sverige i fokus','Lite fakta varje dag, testa dig när du vill'],lib:['Ordbok','Alla ord och meningar i kursen'],prog:['Framsteg','Din vecka, dina märken och hur redo du är']};
 function dtopHTML(){const sk=streakNow();const t=TTL[TAB];
   return `<header class="dtop dsk"><div class="dtt">${t?`<h1>${t[0]}</h1><span>${t[1]}</span>`:`<h1>${pName()?`${greet()}, ${esc(pName())}!`:`${greet()}!`}</h1><span>${todayStr()}</span>`}</div>
    <div class="dtr"><button class="pill" id="dfind" title="Sök i ordboken (/)">${I.search}<b>Sök</b><kbd>/</kbd></button>
@@ -572,7 +572,7 @@ function vHome(v){
     <label class="lab" for="gstart">Vilket kapitel läser du nu?</label><select class="xsel" id="gstart">${U.map((u,i)=>`<option value="${i}" ${(P.start||0)===i?'selected':''}>${esc(u.lab)} · ${esc(u.n)}</option>`).join('')}</select>
     <label class="lab" for="gexam">När skriver du nationella provet? (valfritt)</label><input type="date" id="gexam" value="${esc(P.exam||'')}">
     <button class="btn block" id="ggo">Spara och börja</button></section>`}
-  ${heroHTML()}
+  ${npHomeHTML()}${heroHTML()}
   <div class="tiles">
    ${tileHTML('goReview',I.redo,'var(--t1)','Repetera',due?`${Math.min(due,99)} kort väntar`:'Nya ord väntar')}
    ${tileHTML('goMist',I.x,'var(--t2)','Mina fel',mist?`${mist} att öva igen`:'Inga fel just nu')}
@@ -582,7 +582,7 @@ function vHome(v){
   <div class="hgrid"><div class="hcol">${planHTML()}${dmHTML()}</div><div class="hcol">${SF.length?sfCardHTML():''}</div></div>
   <p class="foot homefoot"><span class="sync ${syncOn?'on':''}"><i></i>${syncOn?'Synkas mellan dina enheter':'Sparas på den här enheten'}</span><span class="mob"><button class="linkbtn" data-tab="prog">Framsteg</button></span><button class="linkbtn" id="about">Om appen</button></p>
   </div>`;
-  bindPass(v);
+  bindPass(v);bindNP(v);
   {const g=$('#ggo',v);if(g)g.onclick=()=>{const nm=$('#gname').value.trim();if(nm)P.name=nm;P.start=+$('#gstart').value;P.last=null;const d=$('#gexam').value;if(d)P.exam=d;P.go=1;save();render();toast('Klart! Dagens lektion är från ditt kapitel.')}}
   $('#heroGo').onclick=()=>{PASSK='les';startStation(nextStation())};
   $('#goReview').onclick=()=>{PASSK='rep';startReview()};
@@ -671,7 +671,7 @@ function vTest(v){
   ${headHTML('Öva en del','Välj version')}
   <div class="seg" role="group" aria-label="Version">${MK.map((x,i)=>`<button data-mkv="${i}" aria-pressed="${i===MKV}">Version ${i+1}</button>`).join('')}</div>
   ${listHTML(PR.map(p=>rowHTML({icon:p[3],color:p[4],title:p[1],sub:p[2]+last('mock_'+m.id+'_'+p[0]),attrs:`data-mock="${m.id}:${p[0]}"`})))}
-  <details class="card about"><summary><b>Så ser provet ut</b><span class="small muted">Fyra delar, betyg G eller IG</span></summary><ul class="rules">${MKI.parts.map(([n,t])=>`<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}<li>Hela provet tar ungefär 4–5 timmar, ofta uppdelat på flera dagar. Du måste klara varje del för att få G.</li></ul><p class="foot">${esc(MKI.note)}</p></details>
+  <details class="card about"><summary><b>Så ser provet ut</b><span class="small muted">Fyra delar, betyg G eller IG</span></summary><ul class="rules">${MKI.parts.map(([n,t])=>`<li><b>${esc(n)}.</b> ${esc(t)}</li>`).join('')}<li>Alla fyra delar görs samma dag den 12 januari. Provet väger tungt, men läraren gör en helhetsbedömning av dina kunskaper.</li></ul><p class="foot">${esc(MKI.note)}</p></details>
   ${SF.length?`${headHTML('Medborgarskapsprovet','Sverige i fokus')}${listHTML([rowHTML({icon:FLAG,color:'var(--accent)',title:'Sverige i fokus',sub:'Fakta att lära sig och test, under Sverige',attrs:'data-tab="sv"'})])}`:''}
   ${headHTML('Kursprov','Från studieguiden')}
   ${listHTML(T_.map(t=>rowHTML({label:t[3],color:t[4],title:t[1],sub:t[2]+last(t[0]),attrs:`data-test="${t[0]}"`})))}
@@ -904,7 +904,7 @@ function rType(q,st,ft){
   $$('[data-k]',st).forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const s=inp.selectionStart??inp.value.length,e=inp.selectionEnd??s;inp.value=inp.value.slice(0,s)+b.dataset.k+inp.value.slice(e);inp.setSelectionRange(s+1,s+1);inp.focus();inp.dispatchEvent(new Event('input'))}});
   const h=$('#hint');if(h)h.onclick=()=>{h.outerHTML=`<div class="hint">${esc(q.hint)}</div>`};
   let busy=false;
-  const go=async()=>{if(busy)return;const v=inp.value;let res=check(v,q.acc);
+  const go=async()=>{if(busy)return;const v=inp.value;let res=check(v,q.acc);if(q.exact&&res.r==='close')res={r:'no'};
     if(res.r==='no'&&q.soft&&check(v,q.soft).r!=='no')res={r:'close',m:`Kom ihåg artikeln: ${q.ans}`};
     inp.readOnly=true;
     if(SES.exam){answered(q,res.r!=='no',{user:v});return}
@@ -977,6 +977,7 @@ function rNote(q,st,ft){const l=q.l;let lang='en';
 function finishSession(){
   if(SES.daily&&P.dm!==DAY()){P.dm=DAY();P.dmN=(P.dmN||0)+1}
   if(SES.pass)markPass(SES.pass);
+  if(SES.np){const n=npS();n.dr[SES.np]=[SES.right,SES.graded,DAY()]}
   const s=SES,secs=Math.round((Date.now()-s.start)/1000),acc=s.graded?Math.round(s.right/s.graded*100):100;
   let xp=s.noXP?0:s.xp+(s.graded?10:0)+(acc===100&&s.graded>=5?5:0);
   const ui=s.station?s.station.ui:-1,wasDone=ui>=0&&unitDone(ui);
@@ -1033,6 +1034,37 @@ function examResults(again){
 }
 
 /* ---------- Nationellt prov, kurs D: mock exams ---------- */
+/* ---------- the exam section (NP): data and shared pieces ---------- */
+const NP=D.NP||{T:[],SK:[],DAYS:[],DR:[],TA:[]},NPT=NP.T,NPDAY='2027-01-12';
+const tx=a=>Array.isArray(a)?(P.lang==='en'?a[1]:a[0]):(a||'');
+const npTask=t=>({key:t.key,n:t.n,kind:t.kind,tt:t.tt,task:t.task,bul:t.bul,p:t.p,src:t.src,model:t.p.map(x=>x[1]).join('\n\n')});
+((D.MK&&D.MK.mocks)||[]).forEach(m=>m.skriva.forEach(t=>{const x=NPT.find(y=>y.key===m.id+'_'+t.n);if(x)Object.assign(t,npTask(x))}));
+function npS(){const n=P.np=P.np||{};n.done=n.done||{};n.dr=n.dr||{};return n}
+const npSrcHTML=t=>t&&t.src?`<blockquote class="npsrc" data-notr>${t.src.split('\n').map((l,i,a)=>i===0?`<b>${esc(l)}</b>`:i===a.length-1?`<i>${esc(l)}</i>`:`<p>${esc(l)}</p>`).join('')}</blockquote>`:'';
+const npBulHTML=t=>t&&t.bul?`<ol class="npbl" data-notr>${t.bul.map(b=>`<li>${esc(b)}</li>`).join('')}</ol>`:'';
+function npModelHTML(t){if(!t.p)return `<p>${esc(t.model)}</p>`;
+  return `<div class="npm" data-notr>${t.p.map(([r,x,b])=>`<div class="npp r-${r}"><p>${esc(x)}</p>${b.length?`<span class="npt">${P.lang==='en'?'Bullet':'Punkt'} ${b.map(i=>i+1).join(', ')}</span>`:''}</div>`).join('')}</div>`}
+function npSkelHTML(k,compact){return k?`<ol class="npsk ${compact?'cmp':''}" data-notr>${k.rows.map(([r,w,st])=>`<li class="r-${r}"><b>${esc(tx(w))}</b><p>${esc(st)}</p></li>`).join('')}</ol>`:''}
+const npCritHTML=()=>`<ul class="npcr" data-notr>${NP.CRIT.map(([a,b])=>`<li><label><input type="checkbox"><span><b>${esc(tx(a))}</b>${esc(tx(b))}</span></label></li>`).join('')}</ul>`;
+let WCLK=null;
+function npClock(b){clearInterval(WCLK);const end=Date.now()+45*60000;const sp=$('span',b);b.classList.add('on');
+  const say=()=>{if(!b.isConnected){clearInterval(WCLK);return}const left=Math.round((end-Date.now())/1000),el=2700-left;
+    const ph=el<300?['Läs','Read']:el<600?['Planera','Plan']:el<2100?['Skriv','Write']:['Kontrollera','Check'];
+    sp.setAttribute('data-notr','');sp.textContent=left>0?`${fmtT(left)} · ${tx(ph)}`:tx(['Tiden är slut','Time is up']);if(left<=0){clearInterval(WCLK);beep(true)}};
+  say();WCLK=setInterval(say,1000)}
+function npCopy(t,text){text=(text||'').trim();if(text.split(/\s+/).length<20)return toast('Skriv lite mer först');
+  const msg=`Bedöm min text som en examinator på nationella provet i sfi kurs D. Explain in simple English.\n\nUppgift (${t.kind}): ${t.task}${t.src?`\n\nInsändaren: ${t.src}`:''}\n\nPunkter som måste vara med:\n${(t.bul||[]).map((b,i)=>`${i+1}. ${b}`).join('\n')}\n\nMin text:\n${text}\n\nSvara med: 1) skulle texten få poäng, ja eller nej, och varför; 2) vilka punkter som är besvarade; 3) hur strukturen fungerar; 4) mina fem viktigaste språkfel med rättning och regel; 5) min text rättad.`;
+  navigator.clipboard.writeText(msg).then(()=>toast('Kopierat. Klistra in i Claude.')).catch(()=>sheet(`<div class="row"><h2>Kopiera texten</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div><textarea class="codebox" style="min-height:260px">${esc(msg)}</textarea>`,(p,close)=>{$('[data-close]',p).onclick=close;$('textarea',p).select()}))}
+/* two checks for the writing workshop: base form after helper verbs, and en/ett */
+const NPPRES=new Map(),NPGEN={};
+W.forEach(w=>{if(w.t==='v'&&w.f&&w.f[0]&&!/\s/.test(w.w)&&!/\s/.test(w.f[0])&&w.f[0]!==w.w)NPPRES.set(w.f[0].toLowerCase(),w.w);if(w.t==='n'&&!/\s/.test(w.w))(NPGEN[w.w.toLowerCase()]=NPGEN[w.w.toLowerCase()]||new Set()).add(w.g)});
+Object.entries({ett:'ord jobb förslag problem råd tips mejl brev hus möte språk land år barn liv samhälle stycke exempel',en:'bil stad dag vecka kurs text vän lägenhet skola fråga idé lösning familj tid plats sak'}).forEach(([g,l])=>l.split(' ').forEach(n=>{if(!NPGEN[n])NPGEN[n]=new Set([g])}));
+[['är','vara'],['har','ha'],['blir','bli'],['använder','använda'],['gör','göra'],['går','gå'],['kommer','komma'],['ser','se'],['tar','ta'],['skriver','skriva'],['läser','läsa'],['pratar','prata'],['köper','köpa'],['lär','lära'],['bor','bo'],['arbetar','arbeta'],['hjälper','hjälpa'],['försöker','försöka'],['tränar','träna'],['äter','äta']].forEach(([a,b])=>NPPRES.set(a,b));
+function npInf(t){const out=[];for(const m of t.matchAll(/(^|[^a-zåäöé])(ska|skulle|vill|ville|kan|kunde|måste|brukar|brukade|borde|försöka|försöker|börjar|började|att)\s+(?:(inte|också|alltid|aldrig|bara|gärna)\s+)?([a-zåäöé]+)/gi)){const w=m[4].toLowerCase();if(NPPRES.has(w))out.push(`${m[2]} ${m[3]?m[3]+' ':''}${m[4]} → ${m[2]} ${m[3]?m[3]+' ':''}${NPPRES.get(w)}`)}return out}
+function npEnEtt(t){const out=[];const ok=(g,n)=>!NPGEN[n]||NPGEN[n].has(g);for(const m of t.matchAll(/(^|[^a-zåäöé])(en|ett)\s+([a-zåäöé]+)(?:\s+([a-zåäöé]+))?/gi)){const g=m[2].toLowerCase(),a=m[3].toLowerCase(),b=(m[4]||'').toLowerCase();
+  if(NPGEN[a]){if(!ok(g,a))out.push(`${m[2]} ${m[3]} → ${g==='en'?'ett':'en'} ${m[3]}`)}
+  else if(b&&NPGEN[b]&&!ok(g,b)&&!/s$/.test(a)&&!['del','par','massa','gång','av','till','och','som','med','i','på','för','att','är','var','har'].includes(a))out.push(`${m[2]} ${m[3]} ${m[4]} → ${g==='en'?'ett':'en'} … ${m[4]}`)}return out}
+
 const MK=(D.MK&&D.MK.mocks)||[], MKI=(D.MK&&D.MK.info)||{parts:[],note:''};
 const PART={lasaA:['Läsa A','Läsförståelse, häfte A',45],lasaB:['Läsa B','Läsförståelse, häfte B',45],hora:['Höra','Hörförståelse',35],skriva:['Skriva','Två texter',90],tala:['Tala','Enskilt och i par',15]};
 const PART_HELP={lasaA:'Läs texterna och svara på frågorna. Du kan gå fram och tillbaka mellan sidorna.',lasaB:'Längre texter: rubriker till stycken, åsikter och syfte, och frågor som ska paras ihop med svar.',
@@ -1105,23 +1137,23 @@ function mockPage(){stopRec();stopMockAudio();const s=SES,pg=s.pages[s.i],st=$('
      bindQs();const pb=$('#play');if(pb)pb.onclick=()=>{pg.plays++;draw();playClip(t)}};
     draw();nav(nextLabel);return}
   if(pg.kind==='write'){const t=pg.t,key=pg.m.id+'_'+t.n;
-    st.innerHTML=lab+`<div class="xtext card"><span class="eyebrow">Uppgift ${t.n} · ${esc(t.kind)}</span><p style="font-size:16px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p></div>
-     <div class="typebox"><textarea id="inp" class="tall" placeholder="Skriv din text här">${esc(s.write[key]||'')}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div><p class="hint" id="wc"></p>`;
-    const inp=$('#inp'),wc=()=>{const n=(inp.value.trim().match(/\S+/g)||[]).length;$('#wc').textContent=`${n} ord · sikta på ungefär ${t.n===1?'80–120':'120–180'} ord`};
-    inp.oninput=()=>{s.write[key]=inp.value;wc()};wc();
+    st.innerHTML=lab+`<div class="xtext card"><span class="eyebrow">Uppgift ${t.n} · ${esc(t.kind)}</span><p style="font-size:16px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p>${npSrcHTML(t)}${npBulHTML(t)}</div>
+     <div class="typebox"><textarea id="inp" class="tall" placeholder="Skriv din text här">${esc(s.write[key]=s.write[key]||((P.npw||{})[key]&&P.npw[key].d===DAY()?P.npw[key].t:''))}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div><p class="hint" id="wc"></p>`;
+    const inp=$('#inp'),wc=()=>{const n=(inp.value.trim().match(/\S+/g)||[]).length;$('#wc').textContent=`${n} ord · sikta på 150–250 ord`};
+    const keep=()=>{P.npw=P.npw||{};P.npw[key]={d:DAY(),t:inp.value};saveSoon()};inp.oninput=()=>{s.write[key]=inp.value;wc();keep()};wc();
     $$('[data-k]',st).forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{const p=inp.selectionStart??inp.value.length;inp.value=inp.value.slice(0,p)+b.dataset.k+inp.value.slice(p);inp.setSelectionRange(p+1,p+1);inp.focus();s.write[key]=inp.value;wc()}});
     nav(nextLabel);return}
   if(pg.kind==='talk'){const t=pg.t,key=pg.m.id+'_'+t.n;const T=s.talk[key]=s.talk[key]||{g:null};let tm=null;
     st.innerHTML=lab+`<div class="xtext card talkcard"><span class="eyebrow">Uppgift ${t.n} · ${esc(t.kind)}</span><h3>${esc(t.task)}</h3><ul class="rules">${t.help.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
-     <div class="playrow"><button class="btn ghost" id="prep">Förbered 1 min</button><button class="btn" id="rec">${I.mic} Spela in svar</button><span class="chip" id="tt">${t.n===1?'3:00':'5:00'}</span><button class="linkbtn" id="tstop" hidden>Stoppa klockan</button></div>
+     <div class="playrow"><button class="btn ghost" id="prep">Förbered 1 min</button><button class="btn" id="rec">${I.mic} Spela in svar</button><span class="chip" id="tt">${fmtT(t.sec||(t.n===1?180:300))}</span><button class="linkbtn" id="tstop" hidden>Stoppa klockan</button></div>
      <div id="live" class="card livebox" hidden></div><div id="recres"></div>
      ${t.partner?`<section class="gcard"><h3>Samtalspartner</h3><p class="hint" style="margin:0 0 8px">Tryck på en fråga för att höra den. Svara högt och ge skäl för din åsikt. Fråga också vad din partner tycker.</p><ul class="exl">${t.partner.map(p=>`<li>${spkBtn(p,'sm')}<div><b>${esc(p)}</b></div></li>`).join('')}</ul></section>`:''}
      <section class="gcard"><h3>Tips</h3><ul class="rules"><li>Börja med en mening som svarar på frågan direkt.</li><li>Ge exempel från ditt eget liv.</li><li>Använd bindeord: först, sedan, eftersom, men, till exempel, därför, å ena sidan … å andra sidan.</li>${t.partner?'<li>Visa att du lyssnar: Jag håller med dig. Hur menar du? Det har jag inte tänkt på.</li>':''}</ul></section>
      <div id="tmodel"></div>`;
-    const tstop=()=>{clearInterval(tm);const b=$('#tstop');if(b)b.hidden=true;const tt=$('#tt');if(tt&&!REC)tt.textContent=fmtT(t.n===1?180:300)};
+    const tstop=()=>{clearInterval(tm);const b=$('#tstop');if(b)b.hidden=true;const tt=$('#tt');if(tt&&!REC)tt.textContent=fmtT(t.sec||(t.n===1?180:300))};
     const run=(sec,label)=>{clearInterval(tm);let left=sec;const tt=$('#tt');tt.textContent=fmtT(left);const b=$('#tstop');if(b){b.hidden=false;b.onclick=tstop}
       tm=setInterval(()=>{if(!$('#tt')){clearInterval(tm);return}left--;tt.textContent=left>0?fmtT(left):'Klart';if(left<=0){clearInterval(tm);const b2=$('#tstop');if(b2)b2.hidden=true;beep(true);toast(label)}},1000)};
-    const lim=t.n===1?180:300;
+    const lim=t.sec||(t.n===1?180:300);
     $('#prep').onclick=()=>run(60,'Förberedelsen är slut. Börja prata!');
     const showRes=()=>{const rr=$('#recres');if(!rr)return;rr.innerHTML=talkResHTML(T,t);
       const ta=$('#trx',rr);if(ta)ta.oninput=()=>{T.tr=ta.value;T.ai=null;const sx=$('#tstats',rr);if(sx)sx.innerHTML=talkStats(T)};
@@ -1187,15 +1219,16 @@ function mockResults(again){const s=SES;clearInterval(MT);stopSpeak();
        ${a?`<div class="aifb"><span class="eyebrow">Claude · ${esc(a.grade)}</span><p>${esc(a.strengths_sv||'')}</p><p>${esc(a.improve_sv||'')}</p>${a.feedback_en?`<p class="small muted">${esc(a.feedback_en)}</p>`:''}${a.corrected?`<p class="small">Din text på korrekt svenska: ${esc(a.corrected)}</p>`:''}</div>`:''}
        ${!a&&AI&&txt.split(/\s+/).length>=15?`<button class="btn ghost block" data-ai="${esc(key)}">${I.pen} Låt Claude bedöma texten</button>`:''}
        ${!a?`<div class="rate" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${['IG','nära','G'].map((g,i)=>`<button class="r${i+1} ${(s.selfW||{})[key]===i?'sug':''}" data-sw="${esc(key)}" data-v="${i}">${g==='nära'?'Nära G':g}</button>`).join('')}</div><p class="small muted" style="margin:4px 0 0">${AI?'Eller bedöm själv efter att du har läst exempeltexten.':'Bedöm själv efter att du har läst exempeltexten.'}</p>`:''}
-       <details class="small"><summary>Visa exempeltext</summary><p>${esc(pg.t.model)} ${spkBtn(pg.t.model,'sm')}</p></details></li>`}
+       ${txt?`<button class="linkbtn" data-cp="${esc(key)}">Kopiera texten för bedömning i Claude</button>`:''}<details class="small"><summary>Visa exempeltext</summary>${npModelHTML(pg.t)}</details></li>`}
     if(pg.kind==='talk'){const g=(s.talk[pg.m.id+'_'+pg.t.n]||{}).g;return `<li><b>Tala, uppgift ${pg.t.n}</b> <span class="small muted">${esc(pg.t.task)}</span><div class="small">Din bedömning: <b>${g==null?'–':['Svårt','Ganska bra','Bra'][g]}</b>${(s.talk[pg.m.id+'_'+pg.t.n]||{}).ai?` · Claude: <b>${esc(s.talk[pg.m.id+'_'+pg.t.n].ai.grade)}</b>`:''}</div>${(s.talk[pg.m.id+'_'+pg.t.n]||{}).tr?`<details class="small"><summary>Visa vad du sa</summary><p>${esc(s.talk[pg.m.id+'_'+pg.t.n].tr)}</p></details>`:''}${pg.t.model?`<details class="small"><summary>Visa exempelsvar</summary><p>${esc(pg.t.model)}</p></details>`:''}</li>`}
     return ''}).join(''):'';
   if(!again){s.nw=checkBadges();if(all)confetti()}
-  st.innerHTML=`<div class="done-hero">${mooseHTML(all?'cheer':'happy')}${newBadgesHTML(s.nw||[])}<div class="eyebrow">${esc(s.cfg.title)}</div><h1>${all?'Godkänt i alla delar':'Ditt resultat'}</h1><p class="muted" style="margin:0;max-width:42ch">${all?'Om du klarar så här på provdagen ligger du bra till. Gör en annan version för att vara säker.':'I det riktiga provet måste du klara varje del för att få G. Öva den del som är svagast.'}</p></div>
+  st.innerHTML=`<div class="done-hero">${mooseHTML(all?'cheer':'happy')}${newBadgesHTML(s.nw||[])}<div class="eyebrow">${esc(s.cfg.title)}</div><h1>${all?'Godkänt i alla delar':'Ditt resultat'}</h1><p class="muted" style="margin:0;max-width:42ch">${all?'Om du klarar så här på provdagen ligger du bra till. Gör en annan version för att vara säker.':'Öva den del som är svagast och gör sedan om den.'}</p></div>
    <div class="card list">${rows.map(([n,o])=>{const un=n==='Skriva'&&sc.skriva&&sc.skriva.self;const [c,t]=un?['muted','Inte bedömd än · bedöm dina texter nedan']:bandOf(o);return `<div class="lrow static" style="--rc:var(--${c})"><span class="ri"><b>${Math.round(o.n?o.pts/o.n*100:0)}%</b></span><span class="rt"><b>${esc(n)} · ${Math.round(o.pts*10)/10} av ${o.n}</b><span style="color:var(--${c})">${esc(t)}</span></span></div>`}).join('')}</div>
    <p class="foot">Vägledning, inte en officiell bedömning. Gränserna för G sätts för varje riktigt prov. Här visas grönt från 75 %.</p>
    ${parts.filter(p=>sc[p]).map(p=>`<div class="review card" style="padding:4px 14px"><h3 style="margin:12px 0 4px">${esc(PART[p][0])}</h3><ul>${rev(p)}</ul></div>`).join('')}`;
   $$('[data-sw]',st).forEach(b=>b.onclick=()=>{s.selfW=s.selfW||{};s.selfW[b.dataset.sw]=+b.dataset.v;mockResults(true)});
+  $$('[data-cp]',st).forEach(b=>b.onclick=()=>{const pg=s.pages.find(p=>p.kind==='write'&&p.m.id+'_'+p.t.n===b.dataset.cp);npCopy(pg.t,s.write[b.dataset.cp])});
   $$('[data-ai]',st).forEach(b=>b.onclick=async()=>{const k=b.dataset.ai;const pg=s.pages.find(p=>p.kind==='write'&&p.m.id+'_'+p.t.n===k);b.outerHTML=WAIT('Claude läser din text… det kan ta en halv minut');
     try{const j=await AI.json(pWrite(pg.t.task,pg.t.kind,s.write[k]),{modelTier:'default'});if(!j||!['G','nära','IG'].includes(j.grade))throw {code:'invalid_json'};
       if(SES!==s)return;j.pts=j.grade==='G'?2:j.grade==='nära'?1:0;s.ai=s.ai||{};s.ai[k]=j;mockResults(true)}
@@ -1721,7 +1754,7 @@ Reply with only this JSON object:
 let saveSoonT=null;function saveSoon(){clearTimeout(saveSoonT);saveSoonT=setTimeout(save,800)}
 
 /* ---------- v2: writing workshop ---------- */
-const WTASKS=[...MK.flatMap(m=>m.skriva.map(t=>({key:m.id+'_'+t.n,kind:t.kind,task:t.task,model:t.model,src:m.name,min:t.n===1?80:120,max:t.n===1?120:180}))),
+const WTASKS=[...NPT.map(t=>({...npTask(t),src:'Provet, set '+t.set,srcTxt:t.src,min:150,max:250})),
   ...X.filter(x=>x.s==='skriv').map(x=>{const mm=(x.q.match(/\((\d+)[–-](\d+) ord\)/)||[]);return {key:'x'+x.i,kind:/formell|myndighet|ansökan|klagomål|hyresvärd|arbetsgivare|chef/i.test(x.q)?'Formell text':'Informell text',task:x.q.replace(/\s*\(\d+[–-]\d+ ord\)\s*$/,''),model:(x.a||'').replace(/^SV:\s*/,'').split(/\s+EN:\s+/)[0],src:'Studieguiden',min:+mm[1]||80,max:+mm[2]||150}})];
 const PHRASES={
  'Informell text':[['Börja',['Hej!','Hej, vad kul att höra från dig!','Tack för ditt mejl!']],['Berätta',['Först','Sedan','Efter det','Till exempel','Dessutom','Eftersom','Men']],['Tycka',['Jag tycker att','Jag tror att','Det bästa är att','Ett problem är att']],['Avsluta',['Ska vi ses på','Hör av dig!','Vi hörs!','Ha det bra!','Kram,']]],
@@ -1730,41 +1763,48 @@ const STRUCT={'Informell text':['Hälsning: Hej …!','Inledning: varför du skr
   'Formell text':['Hälsning: Hej, eller Till …','Inledning: vem du är och varför du skriver','Stycke 1: beskriv situationen','Stycke 2: vad du vill att mottagaren gör','Avslutning: Tack på förhand. Med vänliga hälsningar, namn']};
 const INV=/(^|[.!?]\s+|\n)(I dag|Idag|I går|Igår|I morgon|Imorgon|Sedan|Sen|Därför|Ibland|Nu|Då|Efter det|Efter jobbet|På helgen|På helgerna|I helgen|Förra året|Förra veckan|Nästa år|Nästa vecka|Tyvärr|Kanske|Ofta|Alltid|Snart|Först|Senare|Varje dag|På morgonen|På kvällen|Till sist|Dessutom|På fritiden)\s+(jag|du|han|hon|vi|ni|de|man|det|den)\s+(\S+)/gi;
 const BIFF=/\b(eftersom|att|om|när|som|fast|medan|innan|så att|trots att|även om)\s+(jag|du|han|hon|vi|ni|de|man|det|den)\s+(\S+)\s+(inte|aldrig|alltid|ofta|också|bara|redan|gärna)\b/gi;
+const paras0=x=>x.split(/\n/).filter(p=>p.trim()).length;
 function wrChecks(text,t){const out=[];const tx=text.trim(),words=(tx.match(/\S+/g)||[]).length;
   out.push({ok:words>=t.min,warn:words>0&&words<t.min,ti:`Längd: ${words} ord`,sub:`Sikta på ${t.min}–${t.max} ord.`});
   const first=(tx.split('\n')[0]||'').trim(),lastPart=tx.slice(-120);
-  out.push({ok:/^(hej|hejsan|hallå|kära|bästa|till|god dag)/i.test(first),ti:'Hälsning i början',sub:t.kind==='Formell text'?'Till exempel: Hej, eller Till hyresvärden,':'Till exempel: Hej Lina!'});
-  out.push({ok:/(hälsningar|med vänlig hälsning|kram|ha det bra|vi hörs|hör av dig|mvh)/i.test(lastPart),ti:'Avslutning och hälsningsfras',sub:t.kind==='Formell text'?'Till exempel: Med vänliga hälsningar och ditt namn':'Till exempel: Ha det bra! Kram, och ditt namn'});
+  const ins=t.tt==='insandare';
+  if(ins){out.push({ok:first.length>4&&first.length<80&&!/^hej/i.test(first)&&paras0(tx)>1,ti:'Rubrik först',sub:'En kort mening med din åsikt. Ingen hälsning i en insändare.'})}else out.push({ok:/^(hej|hejsan|hallå|kära|bästa|till|god dag)/i.test(first),ti:'Hälsning i början',sub:t.kind==='Formell text'?'Till exempel: Hej, eller Till hyresvärden,':'Till exempel: Hej Lina!'});
+  if(ins){const ll=(tx.split('\n').pop()||'').trim();out.push({ok:paras0(tx)>2&&ll.split(/\s+/).length<=4&&!/[.!?]$/.test(ll),ti:'Signatur sist',sub:'Till exempel: Alex, Norrby'})}else out.push({ok:/(hälsningar|med vänlig hälsning|kram|ha det bra|vi hörs|hör av dig|mvh)/i.test(lastPart),ti:'Avslutning och hälsningsfras',sub:t.kind==='Formell text'?'Till exempel: Med vänliga hälsningar och ditt namn':'Till exempel: Ha det bra! Kram, och ditt namn'});
   const paras=tx.split(/\n\s*\n|\n/).filter(p=>p.trim().length>2).length;
   out.push({ok:paras>=3,warn:words>40&&paras<3,ti:`Stycken: ${paras}`,sub:'Dela upp texten i minst tre stycken. Tryck Enter mellan styckena.'});
   const low=tx.toLowerCase();const bind=BIND.filter(b=>new RegExp('(^|[^a-zåäö])'+b.replace(/ /g,'\\s+')+'([^a-zåäö]|$)').test(low));
   out.push({ok:bind.length>=4,warn:words>40&&bind.length<4,ti:`Bindeord: ${bind.length}`,sub:bind.length?'Du använder: '+bind.slice(0,8).join(', '):'Till exempel: eftersom, därför, men, sedan, till exempel, dessutom.'});
-  const inv=[...tx.matchAll(INV)].map(m=>`${m[2]} ${m[3]} ${m[4]} → ${m[2]} ${m[4]} ${m[3]}`);
+  const inv=[...tx.matchAll(INV)].map(m=>`${m[2]} ${m[3]} ${m[4].replace(/[.,!?;:]+$/,'')} → ${m[2]} ${m[4].replace(/[.,!?;:]+$/,'')} ${m[3]}`);
   out.push({ok:!inv.length,warn:inv.length>0,ti:inv.length?'Ordföljd: verbet på plats 2':'Ordföljd: verbet på plats 2',sub:inv.length?'Kolla: '+inv.slice(0,3).join(' · '):'När meningen börjar med till exempel I dag kommer verbet före subjektet.'});
   const bf=[...tx.matchAll(BIFF)].map(m=>`${m[1]} ${m[2]} ${m[3]} ${m[4]} → ${m[1]} ${m[2]} ${m[4]} ${m[3]}`);
   out.push({ok:!bf.length,warn:bf.length>0,ti:'Bisats: inte före verbet (BIFF)',sub:bf.length?'Kolla: '+bf.slice(0,3).join(' · '):'I bisatser står inte, aldrig och alltid före verbet: eftersom jag inte har tid.'});
+  const iv=npInf(tx);out.push({ok:!iv.length,warn:iv.length>0,ti:'Grundform efter hjälpverb och att',sub:iv.length?'Kolla: '+iv.slice(0,3).join(' · '):'Till exempel: jag vill bli, jag ska använda.'});
+  const eg=npEnEtt(tx);if(eg.length)out.push({ok:false,warn:true,ti:'En eller ett',sub:'Kolla: '+eg.slice(0,3).join(' · ')});
   const lowStart=(tx.match(/[.!?]\s+[a-zåäö]/g)||[]).length;
   if(lowStart)out.push({ok:false,warn:true,ti:'Stor bokstav',sub:`${lowStart} meningar börjar med liten bokstav.`});
   if(t.kind==='Formell text'&&/(kram|hej hej|tjena|puss)/i.test(low))out.push({ok:false,warn:true,ti:'Ton',sub:'Undvik kram och tjena i en formell text.'});
   return out}
-function openWriter(){SES={writer:true};pageOpened();
+function openWriter(key){SES={writer:true};pageOpened();
   root.innerHTML=`<div class="session"><div class="shead"><button class="back" id="quit" aria-label="Stäng">${I.x}</button><div style="flex:1;font-weight:900;font-size:18px">Skrivverkstad</div></div><div class="stage" id="stage"></div><div class="sfoot" id="foot" hidden></div></div>`;
-  $('#quit').onclick=()=>endSession();writerList()}
+  $('#quit').onclick=()=>endSession();const k0=key&&WTASKS.find(t=>t.key===key);k0?writerTask(k0):writerList()}
 function writerList(){const st=$('#stage'),ft=$('#foot');ft.hidden=true;P.wr=P.wr||{};
   st.innerHTML=`<div class="greet">${mooseHTML('think','mz sm')}<div class="bubble"><h2>Skriv en text</h2><span>Välj en uppgift. Jag kollar längd, stycken, bindeord och ordföljd medan du skriver.</span></div></div>
    ${['Informell text','Formell text'].map(k=>`${headHTML(k==='Formell text'?'Formella texter':'Informella texter',k==='Formell text'?'Till myndighet, hyresvärd eller arbetsgivare':'Till en vän')}${listHTML(WTASKS.map((t,i)=>[t,i]).filter(([t])=>t.kind===k).map(([t,i])=>{const r=P.wr[t.key]||{};return rowHTML({icon:r.done?I.ok:I.pen,color:r.done?'var(--good)':k==='Formell text'?'var(--l7)':'var(--l9)',title:t.task.split(/[.!?]/)[0].slice(0,70),sub:`${t.src} · ${t.min}–${t.max} ord${r.t&&!r.done?' · utkast sparat':''}`,attrs:`data-wt="${i}"`})}))}`).join('')}`;
   $$('[data-wt]',st).forEach(b=>b.onclick=()=>writerTask(WTASKS[+b.dataset.wt]))}
 function writerTask(t){const st=$('#stage'),ft=$('#foot');P.wr=P.wr||{};const rec=P.wr[t.key]=P.wr[t.key]||{};
   st.innerHTML=`<button class="linkbtn" id="wback">‹ Alla uppgifter</button><div class="wgrid"><div class="wcol wcl">
-   <div class="card xtext o1"><span class="eyebrow">${esc(t.kind)} · ${t.min}–${t.max} ord</span><p style="font-size:17px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p></div>
-   <details class="card about o2" ${DESK()?'open':''}><summary><b>Mall för en ${t.kind==='Formell text'?'formell':'informell'} text</b><span class="small muted">Så bygger du texten</span></summary><ol class="steps" style="margin-top:12px;font-size:15px">${STRUCT[t.kind].map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>
+   <div class="card xtext o1"><span class="eyebrow">${esc(t.kind)} · ${t.min}–${t.max} ord</span><p style="font-size:17px;line-height:1.55;margin:6px 0 0">${esc(t.task)}</p>${npSrcHTML({src:t.srcTxt})}${t.bul?`<ul class="npb" data-notr>${t.bul.map((b,i)=>`<li><label><input type="checkbox" data-bul="${i}" ${(rec.b||{})[i]?'checked':''}><span>${esc(b)}</span></label></li>`).join('')}</ul><div class="npclk"><button class="btn ghost" id="wclk">${I.clock}<span>Starta 45 minuter</span></button></div>`:''}</div>
+   <details class="card about o2" ${DESK()?'open':''}><summary><b>Mall för en ${t.kind==='Formell text'?'formell':'informell'} text</b><span class="small muted">Så bygger du texten</span></summary>${t.tt?`<div style="margin-top:12px">${npSkelHTML(NP.SK.find(k=>k.id===t.tt),true)}</div>`:`<ol class="steps" style="margin-top:12px;font-size:15px">${STRUCT[t.kind].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}</details>
    <section class="gcard o4"><h3>Fraser att använda</h3>${PHRASES[t.kind].map(([h,ps])=>`<div><div class="small muted" style="font-weight:800;margin-bottom:4px">${esc(h)}</div><div class="phrase">${ps.map(p=>`<button data-ph="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`).join('')}</section></div>
    <div class="wcol wcm"><div class="typebox wbox o3"><textarea id="wt" placeholder="Skriv din text här. Tryck Enter mellan styckena.">${esc(rec.t||'')}</textarea><div class="keys">${['å','ä','ö'].map(k=>`<button data-k="${k}" tabindex="-1">${k}</button>`).join('')}</div></div></div>
    <div class="wcol wcr"><section class="gcard o5"><h3>Kontroll</h3><ul class="checks" id="wc"></ul><p class="small muted" style="margin:0">Kontrollen är ett stöd och hittar inte alla fel. Läs alltid igenom texten själv.</p></section>
    <div id="wai" class="o6"></div>
-   <details class="card about o7"><summary><b>Visa exempeltext</b><span class="small muted">Läs efter att du har skrivit själv</span></summary><div class="say" style="align-items:flex-start;gap:10px;margin-top:12px"><p style="margin:0;flex:1;line-height:1.6">${esc(t.model)}</p>${spkBtn(t.model,'sm')}</div></details></div></div>`;
-  $('#wback').onclick=writerList;
-  const ta=$('#wt');const draw=()=>{const cs=wrChecks(ta.value,t);$('#wc').innerHTML=cs.map(c=>`<li class="${c.ok?'ok':c.warn?'warn':''}"><i>${c.ok?I.ok:c.warn?'!':''}</i><span>${esc(c.ti)}<small>${esc(c.sub)}</small></span></li>`).join('');rec.t=ta.value;saveSoon();foot()};
+   <details class="card about o7"><summary><b>Visa exempeltext</b><span class="small muted">Läs efter att du har skrivit själv</span></summary>${t.p?`<div style="margin-top:12px">${npModelHTML(t)}</div>`:`<div class="say" style="align-items:flex-start;gap:10px;margin-top:12px"><p style="margin:0;flex:1;line-height:1.6">${esc(t.model)}</p>${spkBtn(t.model,'sm')}</div>`}</details>
+   ${t.bul?`<details class="card about o7"><summary><b>Bedöm din text</b><span class="small muted">Åtta krav på provet</span></summary>${npCritHTML()}<button class="btn ghost block" id="wcp" style="margin-top:12px">Kopiera för bedömning i Claude</button></details>`:''}</div></div>`;
+  $('#wback').onclick=()=>{clearInterval(WCLK);writerList()};
+  $$('[data-bul]',st).forEach(c=>c.onchange=()=>{rec.b=rec.b||{};rec.b[c.dataset.bul]=c.checked?1:0;save();draw()});
+  {const b=$('#wclk');if(b)b.onclick=()=>npClock(b)}{const b=$('#wcp');if(b)b.onclick=()=>npCopy(t,$('#wt').value)}
+  const ta=$('#wt');const draw=()=>{const cs=wrChecks(ta.value,t);if(t.bul){const n=t.bul.filter((_,i)=>(rec.b||{})[i]).length;cs.unshift({ok:n===t.bul.length,warn:n<t.bul.length,ti:`Punkter: ${n} av ${t.bul.length} avprickade`,sub:'Peka på stycket som svarar på varje punkt innan du bockar av.'})}$('#wc').innerHTML=cs.map(c=>`<li class="${c.ok?'ok':c.warn?'warn':''}"><i>${c.ok?I.ok:c.warn?'!':''}</i><span>${esc(c.ti)}<small>${esc(c.sub)}</small></span></li>`).join('');rec.t=ta.value;saveSoon();foot()};
   ta.oninput=draw;
   const ins=txt=>{const p=ta.selectionStart??ta.value.length;const pre=ta.value.slice(0,p),post=ta.value.slice(p);const sp=pre&&!/[\s\n]$/.test(pre)?' ':'';ta.value=pre+sp+txt+(/[,.!?]$/.test(txt)?'':' ')+post;const np=(pre+sp+txt).length+1;ta.setSelectionRange(np,np);ta.focus();draw()};
   $$('[data-ph]',st).forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>ins(b.dataset.ph)});
@@ -1850,10 +1890,95 @@ function newBadgesHTML(nw){return nw.map(b=>`<span class="badge-new">${I[b.ic]}N
 function badgesHTML(){P.badges=P.badges||{};const n=BADGES.filter(b=>P.badges[b.id]).length;
   return `${headHTML('Märken',`${n} av ${BADGES.length}`)}<div class="card badges">${BADGES.map(b=>{const got=!!P.badges[b.id];return `<div class="bd ${got?'got':''}" title="${esc(b.d)}"><span class="bi">${I[b.ic]}</span><b>${esc(b.ti)}</b><small>${esc(b.d)}</small></div>`}).join('')}</div>`}
 
+
+/* ---------- the exam section: views ---------- */
+if(NPT.length&&!(P.np&&P.np.init)&&new Date()<new Date(NPDAY+'T23:59')){npS().init=1;P.exam=NPDAY;save()}
+let npSeg='plan',npSk='mejl',npEx=false,npDay=null;try{npSeg=sessionStorage.getItem('sfi-np')||'plan'}catch(e){}
+const npToday=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`};
+const npLeft=()=>Math.round((new Date(NPDAY+'T12:00')-new Date(npToday()+'T12:00'))/86400000);
+const npDate=d=>{const t=new Date(d+'T12:00');return P.lang==='en'?`${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][t.getDay()]} ${t.getDate()} ${t.getMonth()?'Dec':'Jan'}`:`${['sön','mån','tis','ons','tor','fre','lör'][t.getDay()]} ${t.getDate()} ${t.getMonth()?'dec':'jan'}`};
+const npCur=()=>{const t=npToday();return NP.DAYS.find(d=>d.d===t)||(t<NP.DAYS[0].d?NP.DAYS[0]:null)};
+const npKey=d=>d.d===NPDAY?1:Math.max(0,d.items.findIndex(i=>/^(w|set):/.test(i[3]||'')));
+const npMins=d=>d.items.reduce((a,i)=>a+i[0],0);
+function npDoneN(d){const n=npS().done;return d.items.filter((_,i)=>n[d.d+'_'+i]).length}
+function npItemsHTML(d){const n=npS().done,k=npKey(d);return `<ul class="npi">${d.items.map((it,i)=>`<li class="${n[d.d+'_'+i]?'dn':''}"><button class="npc" data-npt="${d.d}_${i}" aria-pressed="${!!n[d.d+'_'+i]}" aria-label="${esc(tx(['Klar','Done']))}">${n[d.d+'_'+i]?I.ok:''}</button><span class="npx"><b>${esc(tx([it[1],it[2]]))}</b>${i===k?`<em>${tx(['Viktigast i dag','Most important today'])}</em>`:''}</span><span class="npn">${it[0]} min</span>${it[3]?`<button class="btn ${i===k?'':'ghost'} npgo" data-np="${it[3]}">${tx(['Öppna','Open'])}</button>`:'<span></span>'}</li>`).join('')}</ul>`}
+function npHomeHTML(){const d=npCur();if(!d||!NPT.length)return '';const l=npLeft();
+  return `<section class="card nph" data-notr><div class="nphl"><b>${l}</b><span>${tx(l===1?['dag kvar','day left']:['dagar kvar','days left'])}</span></div><div class="nphm"><h2>${esc(tx(d.ti))}</h2><p>${esc(tx(d.why))}</p></div><button class="btn sun" data-np="seg:plan">${tx(['Öppna dagens plan','Open today’s plan'])}</button></section>`}
+function npQ(q){return mcq({label:'',prompt:q.q,opts:shuffle(q.o),ans:q.a,fb:tx(q.f)})}
+function npDrill(id){let qs=[],ti='';
+  if(id==='mix'){ti=tx(['Blandad drill','Mixed drill']);qs=shuffle(NP.DR.flatMap(g=>shuffle(g.q||[]).slice(0,3).map(npQ))).slice(0,15)}
+  else{const g=NP.DR.find(x=>x.id===id);ti=tx(g.ti);qs=[...(g.q||[]).map(npQ),...(g.t||[]).map(([q,a,b])=>({type:'type',label:'',prompt:q,ans:a,acc:b?[a,b]:[a],exact:true})),...(g.b||[]).map(x=>{const k=x.split(' ');return {type:'build',label:'',toks:k,tiles:shuffle(k.map((w,i)=>i?w:w[0].toLowerCase()+w.slice(1))),ans:x+'.',fb:tx(['Verbet på plats 2.','The verb in second place.'])}})];qs=shuffle(qs)}
+  runSession({title:ti,lc:'var(--accent)',qs,np:id})}
+function npStruct(){const L={h:['Hälsning eller rubrik','Greeting or headline'],i:['Inledning','Introduction'],m:['Svar på en punkt','Answer to a bullet'],s:['Avslutning','Ending']};
+  const miss=shuffle(NPT).slice(0,6).map(t=>{const c=t.p.map((x,i)=>i).filter(i=>t.p[i][2].length===1);const k=pick(c),b=t.p[k][2][0];
+    return mcq({label:'',html:`<div class="card xtext" data-notr><p class="npts">${esc(t.task)}</p>${npSrcHTML(t)}</div><div class="npm" data-notr>${t.p.filter((_,i)=>i!==k).map(x=>`<div class="npp r-${x[0]}x"><p>${esc(x[1])}</p></div>`).join('')}</div>`,prompt:tx(['Vilken punkt saknas i texten?','Which bullet is missing from the text?']),opts:t.bul.slice(),ans:t.bul[b],fb:tx(['Det här stycket saknades: ','This paragraph was missing: '])+t.p[k][1]})});
+  const role=shuffle(NPT.flatMap(t=>t.p.filter(x=>'ims'.includes(x[0])).map(x=>x))).slice(0,4).map(x=>mcq({label:'',html:`<div class="card xtext" data-notr><p style="margin:0;font-size:17px;line-height:1.6">${esc(x[1])}</p></div>`,prompt:tx(['Vilken del av texten är det här?','Which part of the text is this?']),opts:['i','m','s'].map(k=>tx(L[k])),ans:tx(L[x[0]])}));
+  runSession({title:tx(['Strukturdrill','Structure drill']),lc:'var(--accent)',qs:[...miss,...role],np:'struct'})}
+function npTalk(id){const t=NP.TA.find(x=>x.id===id);runMock({id:'np_'+id,title:'Tala',mocks:[{id:'np_'+id,lasaA:[],lasaB:[],hora:[],skriva:[],tala:[{n:t.typ==='rad'?1:2,sec:t.typ==='rad'?240:300,kind:t.typ==='rad'?'Berätta och ge råd':'Samtal i par',task:t.task,help:t.help,partner:t.partner,model:t.model}]}],parts:['tala']})}
+function npSet(n){if(n<=MK.length)return startMock(MK[n-1].id+':skriva');
+  runMock({id:'set_'+n,title:'Skriva · set '+n,mocks:[{id:'set'+n,lasaA:[],lasaB:[],hora:[],tala:[],skriva:NPT.filter(t=>t.set===n).map(npTask)}],parts:['skriva']})}
+function npLong(part){runMock({id:'long_'+part,title:tx(['Full längd','Full length']),mocks:MK.slice(0,2),parts:part==='hora'?['hora']:['lasaA','lasaB']})}
+function npAsk(){sheet(`<div class="row"><h2>${tx(['Frågor till läraren','Questions for the teacher'])}</h2><button class="iconbtn" data-close aria-label="Stäng">${I.x}</button></div><p class="hint" style="margin:0" data-notr>${tx(['Kopiera och skicka som mejl, helst redan i dag.','Copy it and send it as an email, today if you can.'])}</p><textarea class="codebox" id="npat" style="min-height:340px;font-family:inherit;font-size:15px">${esc(NP.ASK)}</textarea><button class="btn block" id="npac">${tx(['Kopiera','Copy'])}</button>`,(p,close)=>{$('[data-close]',p).onclick=close;$('#npac',p).onclick=()=>{const t=$('#npat',p);navigator.clipboard.writeText(t.value).then(()=>toast('Kopierat')).catch(()=>{t.select();toast('Markera och kopiera')})}})}
+function npGo(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+1);
+  if(k==='seg'){npSeg=v;TAB='np';try{sessionStorage.setItem('sfi-tab',TAB);sessionStorage.setItem('sfi-np',v)}catch(e){};render();$('#view').scrollTop=0;return}
+  if(k==='w')return openWriter(v);if(k==='set')return npSet(+v);if(k==='d')return npDrill(v);if(k==='struct')return npStruct();if(k==='t')return npTalk(v);
+  if(k==='news')return openNews();if(k==='mock')return startMock(v);if(k==='long')return npLong(v);if(k==='fraga')return npAsk();
+  if(k==='g'){const s=ALLST.find(x=>x.kind==='gram'&&x.g.id===v);if(s)startStation(s)}}
+function bindNP(v){$$('[data-np]',v).forEach(b=>b.onclick=()=>npGo(b.dataset.np));
+  $$('[data-npt]',v).forEach(b=>b.onclick=()=>{const n=npS().done,k=b.dataset.npt;if(n[k])delete n[k];else{n[k]=DAY();addXP(10)}save();const st=$('#view').scrollTop;render();$('#view').scrollTop=st})}
+const npH=(t,s)=>`<div class="sect" data-notr><h2>${esc(tx(t))}</h2>${s?`<span>${esc(tx(s))}</span>`:''}</div>`;
+const NPSEG=[['plan',['Plan','Plan']],['skriva',['Skriva','Writing']],['fel',['Mina fel','My errors']],['tala',['Tala','Speaking']],['hl',['Höra och läsa','Listening and reading']],['kurs',['Kursen på ett kort','Course on one card']]];
+function npPlanHTML(){const cur=npDay?NP.DAYS.find(d=>d.d===npDay):npCur()||NP.DAYS[NP.DAYS.length-1],l=npLeft(),td=npToday();
+  const facts=[[['När','When'],['Tisdag 12 januari 2027. Alla fyra delar samma dag.','Tuesday 12 January 2027. All four parts on the same day.']],
+   [['Tid och plats','Time and place'],['Kommer i kallelsen från rektorn.','Comes in the call-up letter from the principal.']],
+   [['Skriva','Writing'],['Två texter, räkna med 90 minuter. Varje text får 0 eller 1.','Two texts, count on 90 minutes. Each text gets 0 or 1.']],
+   [['Läsa och Höra','Reading and listening'],['38–39 och 24 frågor på 2024 års prov.','38–39 and 24 questions on the 2024 tests.']],
+   [['Tala','Speaking'],['Ge råd i 3–5 minuter. Diskutera i par i ungefär 10.','Give advice for 3–5 minutes. Discuss in pairs for about 10.']],
+   [['Inte klart än','Not confirmed yet'],['Ordbok, ordning, tider för Läsa och Höra, och gränsen för godkänt.','Dictionary, order, times for reading and listening, and the pass limit.']]];
+  return `<section class="card npd"><div class="npdh"><div><span class="eyebrow">${esc(npDate(cur.d))}${cur.d===td?` · ${tx(['i dag','today'])}`:''}</span><h2>${esc(tx(cur.ti))}</h2><p>${esc(tx(cur.why))}</p></div><div class="npleft"><b>${Math.max(0,l)}</b><span>${tx(l===1?['dag kvar','day left']:['dagar kvar','days left'])}</span></div></div>
+   ${npItemsHTML(cur)}<p class="npok"><b>${tx(['Klart när','Done when'])}:</b> ${esc(tx(cur.done))}. ${cur.d===NPDAY?'':tx([`Totalt ${npMins(cur)} min. Har du bara en halvtimme: gör det viktigaste.`,`${npMins(cur)} min in total. If you only have half an hour, do the most important one.`])}</p></section>
+  ${npH(['Alla dagar','All days'],['Tryck på en dag','Tap a day'])}<div class="npdays">${NP.DAYS.map(d=>{const n=npDoneN(d);return `<button class="npday ${d.d===cur.d?'on':''} ${n===d.items.length?'full':''} ${d.d===td?'td':''}" data-npday="${d.d}"><span>${esc(npDate(d.d))}</span><b>${esc(tx(d.ti))}</b><small>${npMins(d)} min · ${n}/${d.items.length}</small></button>`}).join('')}</div>
+  ${npH(['Vad som väntar','What you are in for'])}<dl class="card npf">${facts.map(([a,b])=>`<div><dt>${esc(tx(a))}</dt><dd>${esc(tx(b))}</dd></div>`).join('')}</dl>
+  <button class="btn ghost" data-np="fraga">${tx(['Mejl med frågor till läraren','Email with questions for the teacher'])}</button>`}
+function npSkrivaHTML(){const k=NP.SK.find(x=>x.id===npSk),ex=k.ex&&NPT.find(t=>t.key===k.ex),wr=P.wr||{};
+  return `<section class="card nptop"><h2>${tx(['Tre saker ger poängen','Three things earn the point'])}</h2><ol><li>${tx(['<b>Svara på varje punkt.</b> En punkt som saknas kan ge noll, även om svenskan är bra.','<b>Answer every bullet.</b> One missing bullet can mean zero, even if your Swedish is good.'])}</li><li>${tx(['<b>Visa strukturen.</b> Inledning, ett stycke per punkt, avslutning. En tom rad emellan.','<b>Show the structure.</b> Introduction, one paragraph per bullet, ending. A blank line between them.'])}</li><li>${tx(['<b>Säg varför.</b> Varje stycke behöver ett eftersom och ett exempel. Då når du 150–250 ord.','<b>Say why.</b> Every paragraph needs an eftersom and an example. That gets you to 150–250 words.'])}</li></ol></section>
+  ${npH(['1. Skelettet','1. The skeleton'],['Välj texttyp','Choose the text type'])}
+  <div class="seg npseg2" role="group">${NP.SK.map(x=>`<button data-npsk="${x.id}" aria-pressed="${x.id===npSk}">${esc(tx(x.ti))}</button>`).join('')}</div>
+  <section class="card npbox"><p class="hint" style="margin:0 0 12px">${esc(tx(k.sub))}</p>${npSkelHTML(k)}${ex?`<button class="btn ghost" id="npex" aria-expanded="${npEx}">${npEx?tx(['Dölj exemplet','Hide the example']):tx(['Visa samma skelett i en färdig text','Show the same skeleton in a finished text'])}</button>${npEx?`<div class="npexb"><p class="npts">${esc(ex.task)}</p>${npBulHTML(ex)}${npModelHTML(ex)}</div>`:''}`:''}</section>
+  ${npH(['2. Stycket i fyra steg','2. The four-step paragraph'],['Samma recept i varje stycke','The same recipe in every paragraph'])}
+  <section class="card npbox"><ol class="npst">${NP.STEP.map(([a,b],i)=>`<li><b>${i+1}. ${esc(tx(a))}</b><p>${esc(b)}</p></li>`).join('')}</ol></section>
+  ${npH(['3. Klockan: 45 minuter per text','3. The clock: 45 minutes per text'])}
+  <section class="card npbox"><dl class="npck">${NP.CLOCK.map(([a,b])=>`<div><dt>${a} min</dt><dd>${esc(tx(b))}</dd></div>`).join('')}</dl></section>
+  ${npH(['4. Fem varv innan du lämnar in','4. Five passes before you hand in'],['Alltid i samma ordning','Always in the same order'])}
+  <section class="card npbox"><ol class="nppa">${NP.PASS5.map(([a,b])=>`<li><b>${esc(tx(a))}</b><p>${esc(tx(b))}</p></li>`).join('')}</ol></section>
+  ${npH(['5. Öva','5. Practise'],['Skriv för hand om du kan','Write by hand if you can'])}
+  ${listHTML([rowHTML({icon:I.bulb,title:tx(['Strukturdrill','Structure drill']),sub:tx(['Vilken punkt saknas? Vilken del är det?','Which bullet is missing? Which part is it?']),attrs:'data-np="struct"'}),...[1,2,3,4,5].map(n=>rowHTML({icon:I.clock,title:tx([`Skrivprov på tid, set ${n}`,`Timed writing test, set ${n}`]),sub:tx(['Två texter, 90 minuter','Two texts, 90 minutes']),attrs:`data-np="set:${n}"`}))])}
+  ${npH(['En text i taget','One text at a time'],['Med mall, avprickning och kontroll','With template, checklist and checks'])}
+  ${listHTML(NPT.map(t=>rowHTML({icon:(wr[t.key]||{}).done?I.ok:I.pen,color:(wr[t.key]||{}).done?'var(--good)':'',title:t.task.split(/[.?!]/)[0],sub:`Set ${t.set} · ${tx(NP.SK.find(k=>k.id===t.tt).ti)}`,attrs:`data-np="w:${t.key}"`})))}
+  ${npH(['Så bedöms texten','How the text is marked'],['Kraven på provet, med enkla ord','The test criteria in plain words'])}<section class="card npbox">${npCritHTML()}</section>`}
+function npFelHTML(){const dr=npS().dr;return `<p class="hint" style="margin:0">${tx(['Börja med de två första. De är de vanligaste felen i dina texter.','Start with the first two. They are the most common errors in your texts.'])}</p>${listHTML([...NP.DR.map(g=>[g.id,tx(g.ti),tx(g.sub)]),['mix',tx(['Blandad drill','Mixed drill']),tx(['15 frågor från alla grupper','15 questions from every group'])]].map(([id,a,b])=>rowHTML({icon:id==='mix'?I.bolt:I.pen,title:a,sub:b+(dr[id]?` · ${tx(['senast','last'])} ${dr[id][0]}/${dr[id][1]}`:''),attrs:`data-np="d:${id}"`})))}
+  ${npH(['Regeln bakom','The rule behind it'],['Lektioner från kursen','Lessons from the course'])}${listHTML([['modal','Modala hjälpverb och att'],['bisats','Bisats och BIFF-regeln'],['ordf','Ordföljd i huvudsats'],['vpret','Preteritum'],['temp','Tempus'],['adjdef','Bestämd form och adjektiv'],['bind','Bindeord']].map(([g,t])=>rowHTML({icon:I.bulb,title:t,sub:tx(['Regel, exempel och övning','Rule, examples and practice']),attrs:`data-np="g:${g}"`})))}`}
+function npTalaHTML(){const row=t=>rowHTML({icon:t.typ==='rad'?I.mic||I.spk:I.chat,title:t.ti,sub:t.help.slice(0,3).join(' · '),attrs:`data-np="t:${t.id}"`});
+  return `<section class="card nptop"><h2>${tx(['Prata hellre enkelt än perfekt','Simple and flowing beats perfect'])}</h2><p>${tx(['Lär dig inte ett tal utantill. Om det låter inövat får du en ny fråga. Kan du skelettet och frågorna klarar du vilket ämne som helst.','Don’t memorise a speech. If it sounds rehearsed you get a new question. With the skeleton and the questions you can handle any topic.'])}</p></section>
+  ${npH(['Ge råd: 3–5 minuter ensam','Give advice: 3–5 minutes alone'])}<section class="card npbox"><ol class="npst five">${NP.TSTEP.map(([a,b],i)=>`<li><b>${i+1}. ${esc(tx(a))}</b><p>${esc(b)}</p></li>`).join('')}</ol></section>${listHTML(NP.TA.filter(t=>t.typ==='rad').map(row))}
+  ${npH(['Diskutera i par: ungefär 10 minuter','Discuss in pairs: about 10 minutes'],['Fråga, håll med, kom överens','Ask, agree, decide together'])}<section class="card npbox"><dl class="npck">${NP.TPH.map(([a,b])=>`<div><dt>${esc(tx(a))}</dt><dd>${b.map(x=>`<span class="nps">${esc(x)}</span>`).join('')}</dd></div>`).join('')}</dl></section>${listHTML(NP.TA.filter(t=>t.typ==='par').map(row))}`}
+function npHLHTML(){const ul=a=>`<section class="card npbox"><ol class="npli">${a.map(x=>`<li>${esc(tx(x))}</li>`).join('')}</ol></section>`;
+  return `${npH(['Höra','Listening'],['20–30 minuter om dagen','20–30 minutes a day'])}${ul(NP.HL.hora)}${listHTML([rowHTML({icon:I.ear,title:tx(['Höra i full längd','Listening, full length']),sub:tx(['24 frågor, som på provet','24 questions, as on the test']),attrs:'data-np="long:hora"'}),rowHTML({icon:I.radio,title:tx(['Nyheter på lätt svenska','News in easy Swedish']),sub:'Klartext, Radio Sweden',attrs:'data-np="news"'})])}
+  ${npH(['Läsa','Reading'])}${ul(NP.HL.lasa)}${listHTML([rowHTML({icon:I.book,title:tx(['Läsa, lång version','Reading, long version']),sub:tx(['46 frågor. Provet har 38–39.','46 questions. The test has 38–39.']),attrs:'data-np="long:lasa"'})])}
+  ${npH(['Skolverkets egna exempel','Skolverket’s own samples'],['Med ljud, men utan facit','With audio, no answer key'])}<a class="card npa" href="https://www.skolverket.se/prov-och-bedomning/nationella-prov/nationella-prov-pa-papper/gamla-nationella-prov" target="_blank" rel="noopener">${tx(['Öppna exempeluppgifterna. Kurs D: Boka en resa, Hur ofta går de på bio, Hur vill de bo när de blir gamla.','Open the sample tasks. Course D: Boka en resa, Hur ofta går de på bio, Hur vill de bo när de blir gamla.'])}</a>`}
+function npKursHTML(){return `${npH(['Grammatiken som syns i en text','The grammar that shows in a text'])}<div class="npgr">${NP.CARD.map(([a,b,r,w])=>`<section class="card"><b>${esc(tx(a))}</b><p>${esc(tx(b))}</p><p class="ok">${I.ok}${esc(r)}</p><p class="no">${I.x}${esc(w)}</p></section>`).join('')}</div>
+  ${npH(['Bindeord','Linking words'],['Minst fyra olika per text','At least four different ones per text'])}<section class="card npbox"><dl class="npck">${NP.LINK.map(([a,b])=>`<div><dt>${esc(tx(a))}</dt><dd>${b.map(x=>`<span class="nps">${esc(x)}</span>`).join('')}</dd></div>`).join('')}</dl></section>
+  ${npH(['Nio teman, två meningar var','Nine themes, two sentences each'],['Meningar som passar i nästan alla texter','Sentences that fit almost any text'])}<div class="npch">${NP.CH.map(([n,w,s],i)=>`<section class="card"><h3>${i+1}. ${esc(n)}</h3><ul>${w.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>${s.map(x=>`<div class="say"><p>${esc(x)}</p>${spkBtn(x,'sm')}</div>`).join('')}</section>`).join('')}</div>`}
+function vNP(v){v.innerHTML=`<div class="stack npv" data-notr><div class="seg npseg" role="group">${NPSEG.map(([k,t])=>`<button data-npseg="${k}" aria-pressed="${k===npSeg}">${esc(tx(t))}</button>`).join('')}</div>${({plan:npPlanHTML,skriva:npSkrivaHTML,fel:npFelHTML,tala:npTalaHTML,hl:npHLHTML,kurs:npKursHTML}[npSeg]||npPlanHTML)()}</div>`;
+  bindNP(v);$$('[data-npseg]',v).forEach(b=>b.onclick=()=>npGo('seg:'+b.dataset.npseg));
+  $$('[data-npsk]',v).forEach(b=>b.onclick=()=>{npSk=b.dataset.npsk;npEx=false;const s=$('#view').scrollTop;vNP(v);$('#view').scrollTop=s});
+  {const e=$('#npex',v);if(e)e.onclick=()=>{npEx=!npEx;const s=$('#view').scrollTop;vNP(v);$('#view').scrollTop=s}}
+  $$('[data-npday]',v).forEach(b=>b.onclick=()=>{npDay=b.dataset.npday;vNP(v);$('#view').scrollTop=0})}
+
 /* ---------- interface language: Swedish (default) or English ----------
    Learning content (words, sentences, texts, exam items, grammar names) always stays Swedish.
    Only the interface around it is translated. */
-const EN={"Idag":"Today","Plugga":"Study","Utforska":"Explore","Framsteg":"Progress","Sök":"Search","Ditt namn":"Your name","Dagens lektion":"Today's lesson","Starta lektion":"Start lesson","Mina fel":"My mistakes","Provträning":"Practice test","Övningsprov":"Practice exam","Lätt svenska i dag":"Easy Swedish today","Nya ord väntar":"New words waiting","Inga fel just nu":"No mistakes right now","Din plan idag":"Your plan today","Ändra mål":"Change goal","Klart":"Done","Dagens pass är klart. Snyggt jobbat!":"Today's session is done. Nice work!","Lite fakta varje dag, testa dig när du vill":"A few facts a day, test yourself when you like","Följ kursboken, lektion för lektion":"Follow the coursebook, lesson by lesson","Ord, meningar, verb och hörförståelse":"Words, sentences, verbs and listening","Förbered dig för nationella provet":"Get ready for the national test","Alla ord och meningar i kursen":"All the words and sentences in the course","Din vecka, dina märken och hur redo du är":"Your week, your badges and how ready you are","Den här veckan":"This week","senaste 7 dagarna":"last 7 days","Ord som sitter":"Words you know","Studietid":"Study time","Tiden räknas när du övar, läser eller lyssnar i appen.":"Time counts while you practise, read or listen in the app.","Ditt förnamn":"Your first name","Vad heter du?":"What's your name?","Tre snabba frågor, sedan är appen anpassad efter dig.":"Three quick questions, then the app is set up for you.","Sverige i fokus":"Sweden in focus","Sök i ordboken (/)":"Search the dictionary (/)","Studietid i dag":"Study time today",
+const EN={"Provet 12/1":"The test 12/1","Provet 12 januari":"The test, 12 January","Nationella provet, sfi kurs D":"National test, SFI course D","Starta 45 minuter":"Start 45 minutes","Bedöm din text":"Mark your text","Åtta krav på provet":"Eight criteria on the test","Kopiera för bedömning i Claude":"Copy for marking in Claude","Kopiera texten för bedömning i Claude":"Copy the text for marking in Claude","Rubrik först":"Headline first","Signatur sist":"Signature last","En kort mening med din åsikt. Ingen hälsning i en insändare.":"One short sentence with your opinion. No greeting in a letter to the editor.","Grundform efter hjälpverb och att":"Base form after helper verbs and att","En eller ett":"En or ett","Peka på stycket som svarar på varje punkt innan du bockar av.":"Point at the paragraph that answers each bullet before you tick it.","Sikta på 150–250 ord.":"Aim for 150–250 words.","Alla fyra delar görs samma dag den 12 januari. Provet väger tungt, men läraren gör en helhetsbedömning av dina kunskaper.":"All four parts are done on the same day, 12 January. The test counts heavily, but the teacher makes an overall assessment.","Öva den del som är svagast och gör sedan om den.":"Practise your weakest part, then do it again.","Idag":"Today","Plugga":"Study","Utforska":"Explore","Framsteg":"Progress","Sök":"Search","Ditt namn":"Your name","Dagens lektion":"Today's lesson","Starta lektion":"Start lesson","Mina fel":"My mistakes","Provträning":"Practice test","Övningsprov":"Practice exam","Lätt svenska i dag":"Easy Swedish today","Nya ord väntar":"New words waiting","Inga fel just nu":"No mistakes right now","Din plan idag":"Your plan today","Ändra mål":"Change goal","Klart":"Done","Dagens pass är klart. Snyggt jobbat!":"Today's session is done. Nice work!","Lite fakta varje dag, testa dig när du vill":"A few facts a day, test yourself when you like","Följ kursboken, lektion för lektion":"Follow the coursebook, lesson by lesson","Ord, meningar, verb och hörförståelse":"Words, sentences, verbs and listening","Förbered dig för nationella provet":"Get ready for the national test","Alla ord och meningar i kursen":"All the words and sentences in the course","Din vecka, dina märken och hur redo du är":"Your week, your badges and how ready you are","Den här veckan":"This week","senaste 7 dagarna":"last 7 days","Ord som sitter":"Words you know","Studietid":"Study time","Tiden räknas när du övar, läser eller lyssnar i appen.":"Time counts while you practise, read or listen in the app.","Ditt förnamn":"Your first name","Vad heter du?":"What's your name?","Tre snabba frågor, sedan är appen anpassad efter dig.":"Three quick questions, then the app is set up for you.","Sverige i fokus":"Sweden in focus","Sök i ordboken (/)":"Search the dictionary (/)","Studietid i dag":"Study time today",
  "Dagens fakta":"Today's facts",
  "Lär dig fakta om Sverige":"Learn facts about Sweden",
  "Repetition":"Review",

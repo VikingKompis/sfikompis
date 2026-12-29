@@ -4483,14 +4483,14 @@
 {
 "n": 1,
 "kind": "Informell text",
-"task": "Din vän Lina ska börja en kurs på kvällstid och undrar hur det var när du gick din senaste kurs. Skriv ett mejl till Lina. Berätta vilken kurs du gick och hur det var. Ge henne två råd. Avsluta med ett förslag på när ni kan ses.",
-"model": "Hej Lina! Vad roligt att du ska börja en kurs! Förra hösten gick jag en kurs i datorkunskap två kvällar i veckan. I början var det jobbigt att plugga efter jobbet, men läraren var duktig och gruppen var trevlig. Mitt första råd är att du gör läxorna direkt samma kväll, annars samlas de på hög. Mitt andra råd är att du lär känna någon i klassen så att ni kan hjälpa varandra. Ska vi ta en fika på lördag så kan jag berätta mer? Kram, Alex"
+"task": "Din vän Lina ska börja en kurs på kvällstid och undrar hur det var när du gick din senaste kurs. Skriv ett mejl till Lina. Berätta vilken kurs du gick och hur det var. Ge henne två råd och förklara varför. Avsluta med ett förslag på när ni kan ses.",
+"model": "Hej Lina!\n\nTack för ditt mejl! Vad roligt att du ska börja en kurs på kvällarna. Du undrade hur det var när jag gick min senaste kurs, så nu ska jag berätta.\n\nFörra hösten gick jag en kurs i datorkunskap. Vi träffades två kvällar i veckan och lärde oss att använda olika program. I början var det ganska jobbigt, eftersom jag var trött efter jobbet. Men läraren var duktig och gruppen var trevlig, så efter några veckor längtade jag dit.\n\nJag har två råd till dig. Först och främst tycker jag att du ska göra läxorna samma kväll. Annars samlas de på hög, och då blir man stressad. Dessutom är det bra att lära känna någon i gruppen. Då kan ni hjälpa varandra när något är svårt, och det blir roligare att gå dit.\n\nSka vi ses och ta en fika på lördag? Då kan jag visa dig mina anteckningar, om du vill. Hör av dig om det passar!\n\nKram,\nAlex"
 },
 {
 "n": 2,
 "kind": "Formell text",
 "task": "Kommunen vill veta vad invånarna tycker om kollektivtrafiken. Skriv ett brev till kommunen. Beskriv hur du själv reser i vardagen och vad som fungerar bra eller dåligt. Diskutera sedan mer allmänt varför kollektivtrafiken är viktig för samhället. Ge ett förslag på en förbättring.",
-"model": "Hej! Jag åker buss till jobbet varje dag och tycker att bussarna oftast går i tid. Ett problem är dock att det inte går några bussar efter klockan elva på kvällen. Det gör det svårt för personer som arbetar sent. Kollektivtrafiken är viktig för hela samhället. Den minskar utsläppen, gör det möjligt för människor utan bil att arbeta och studera och minskar trafiken i centrum. Jag föreslår därför att kommunen inför en nattbuss på fredagar och lördagar som ett första steg. Med vänliga hälsningar, Alex"
+"model": "Hej!\n\nJag heter Alex Berg och bor i Norrby. Jag skriver till er eftersom ni vill veta vad invånarna tycker om kollektivtrafiken.\n\nJag åker buss till jobbet varje dag. På morgonen fungerar det bra, för bussarna går ofta och kommer nästan alltid i tid. På kvällen är det tyvärr sämre. När jag slutar sent måste jag ibland vänta i fyrtio minuter, och efter klockan elva går det inga bussar alls. Då måste jag ta en taxi hem, trots att det är dyrt.\n\nKollektivtrafiken är viktig för hela samhället. Om fler åker buss blir det mindre trafik och renare luft i staden. Dessutom är det många som inte har bil, till exempel ungdomar och äldre. De behöver bussen för att kunna ta sig till skolan, jobbet eller läkaren.\n\nDärför föreslår jag att kommunen inför en nattbuss på fredagar och lördagar. Ni kan börja med en linje och se hur många som använder den. På så sätt kostar det inte så mycket i början.\n\nTack för att ni läser mitt brev. Jag hoppas att ni vill tänka på mitt förslag.\n\nMed vänliga hälsningar,\nAlex Berg"
 }
 ],
 "tala": [
@@ -5004,14 +5004,14 @@
 {
 "n": 1,
 "kind": "Informell text",
-"task": "Du har just börjat på ett nytt jobb eller en ny praktikplats. Skriv ett meddelande till en vän. Berätta vad du gör, hur dina kollegor är och vad du tycker om arbetsplatsen. Fråga hur din vän har det.",
-"model": "Hej Sara! Nu har jag jobbat på mitt nya ställe i två veckor. Jag arbetar i köket på ett hotell och förbereder frukosten. Mina kollegor är trevliga och hjälper mig när jag inte förstår något. Det enda jobbiga är att jag måste vara där redan halv sex. Men jag trivs bra och lär mig mycket svenska. Hur har du det? Har du fått svar på din ansökan? Kram, Alex"
+"task": "Du har just börjat på ett nytt jobb eller en ny praktikplats. Skriv ett mejl till en vän. Berätta vad du gör på jobbet och hur dina kollegor är. Beskriv vad du tycker om arbetsplatsen och förklara varför. Fråga också hur din vän har det.",
+"model": "Hej Sara!\n\nDet var länge sedan vi hördes. Jag skriver för att berätta en rolig sak: jag har fått ett nytt jobb!\n\nSedan två veckor arbetar jag i köket på ett hotell. Jag börjar klockan sex och hjälper till med frukosten. Först kokar jag kaffe och skär frukt, och sedan diskar jag. I början gjorde jag många misstag, men nu känner jag mig säkrare.\n\nMina kollegor är väldigt trevliga. De kommer från olika länder, så vi pratar svenska med varandra hela dagen. När jag inte förstår något förklarar de en gång till. Min chef är också bra, eftersom hon alltid lyssnar på oss.\n\nJag trivs bra på arbetsplatsen. Det bästa är att jag lär mig nya ord varje dag. Det enda som är jobbigt är att jag måste gå upp klockan fem, trots att jag är en kvällsmänniska. Därför lägger jag mig tidigt nuförtiden.\n\nHur har du det? Har du fått svar på din ansökan? Skriv snart och berätta! Vi kanske kan ses nästa helg, när jag är ledig.\n\nKram,\nAlex"
 },
 {
 "n": 2,
 "kind": "Formell text",
-"task": "En lokaltidning frågar sina läsare: Ska alla arbetsplatser erbjuda flexibla arbetstider? Skriv en insändare. Berätta om dina egna erfarenheter och diskutera för- och nackdelar för både anställda och arbetsgivare. Avsluta med din åsikt.",
-"model": "Flexibla arbetstider – ja, men inte överallt. Själv har jag flexibel arbetstid och kan börja mellan sju och nio. Det gör det lättare att lämna barnen på förskolan. För de anställda är fördelen att de kan anpassa jobbet efter familjen och undvika rusningstrafik. För arbetsgivaren kan det ge nöjdare personal. Nackdelen är att det blir svårare att planera möten, och i vissa yrken, till exempel i vården, måste någon alltid vara på plats. Min åsikt är att alla arbetsplatser borde undersöka om det går, men att det inte kan vara ett krav för alla."
+"task": "En lokaltidning frågar sina läsare: Ska alla arbetsplatser erbjuda flexibla arbetstider? Skriv en insändare. Berätta om dina egna erfarenheter. Diskutera för- och nackdelar för både anställda och arbetsgivare. Avsluta med din åsikt.",
+"model": "Flexibla arbetstider är bra, men inte för alla\n\nSka alla arbetsplatser erbjuda flexibla arbetstider? Det är en viktig fråga, eftersom många har svårt att få ihop arbete och familj.\n\nSjälv har jag flexibel arbetstid på mitt jobb. Jag kan börja mellan klockan sju och nio, och det hjälper mig mycket. På morgonen hinner jag lämna barnen på förskolan utan att stressa. Förut hade jag fasta tider, och då kom jag ofta för sent.\n\nDet finns flera fördelar. De anställda kan anpassa jobbet efter sitt liv och slipper åka i rusningstrafiken. Arbetsgivaren får dessutom nöjdare personal, och då stannar folk kanske längre på företaget.\n\nÅ andra sidan finns det nackdelar. Det kan vara svårt för chefen att planera möten om alla arbetar olika tider. I vissa yrken fungerar det inte alls. På ett sjukhus måste det till exempel alltid finnas personal på plats.\n\nSammanfattningsvis tycker jag att alla arbetsplatser borde undersöka om det är möjligt. Men det ska inte vara ett krav, eftersom alla jobb är olika.\n\nAlex, Norrby"
 }
 ],
 "tala": [
@@ -5521,14 +5521,14 @@
 {
 "n": 1,
 "kind": "Informell text",
-"task": "Din kusin ska flytta till Sverige med sin familj och har frågat dig om skola och förskola för barnen. Skriv ett mejl. Berätta hur det fungerar och vad som är bra att tänka på. Ge två konkreta tips.",
-"model": "Hej Ali! Vad roligt att ni ska komma! Barn mellan ett och fem år kan gå på förskola, och från sex års ålder börjar de i förskoleklass. Ni ansöker om förskola hos kommunen, gärna i god tid, eftersom det ibland finns kö. Skolan är gratis och barnen får lunch varje dag. Mitt första tips är att ni frågar om modersmålsundervisning, så att barnen kan fortsätta lära sig arabiska. Mitt andra tips är att ni går på föräldramöten, även om ni inte förstår allt i början. Hör av dig om du har fler frågor! Hälsningar, Alex"
+"task": "Din kusin Ali ska flytta till Sverige med sin familj och har frågat dig om skola och förskola för barnen. Skriv ett mejl. Berätta hur det fungerar. Beskriv vad som är bra att tänka på. Ge två konkreta tips och förklara varför de är bra.",
+"model": "Hej Ali!\n\nVad roligt att ni ska flytta hit! Du frågade om skola och förskola för barnen, så här kommer lite information.\n\nI Sverige kan barn gå på förskola från ett års ålder. Där leker de, äter lunch och lär sig svenska tillsammans med andra barn. Det år när barnen fyller sex börjar de i förskoleklass. Skolan är gratis, och alla elever får lunch varje dag.\n\nDet finns några saker som är bra att tänka på. Man söker plats i förskolan hos kommunen, och ibland är det kö. Därför ska ni ansöka så tidigt som möjligt. När våra barn skulle börja fick vi vänta i tre månader, trots att vi hade ansökt i tid.\n\nJag har också två konkreta tips. För det första tycker jag att ni ska fråga om modersmålsundervisning, så att barnen inte glömmer sitt språk. För det andra är det viktigt att gå på föräldramötena. Även om ni inte förstår allt lär ni känna lärarna och de andra föräldrarna.\n\nHör av dig om du har fler frågor! Jag kan gärna följa med när ni ska besöka skolan. Vi längtar efter er!\n\nHälsningar,\nAlex"
 },
 {
 "n": 2,
 "kind": "Formell text",
-"task": "Din kommun vill minska mängden sopor. Skriv ett brev till kommunen. Berätta vad du själv gör för miljön och vad som är svårt. Diskutera varför det är viktigt att alla tar ansvar och ge minst ett förslag på hur kommunen kan göra det lättare för invånarna.",
-"model": "Hej! Jag sorterar mina sopor och försöker köpa saker med mindre förpackningar. Det som är svårt är att återvinningsstationen ligger långt bort och att det ofta är fullt i kärlen. Det är viktigt att alla tar ansvar eftersom sopor påverkar både klimatet och naturen omkring oss. Om fler sorterar kan mer material återvinnas och användas igen. Jag föreslår att kommunen tömmer kärlen oftare och sätter upp tydliga skyltar med bilder på flera språk. Med vänliga hälsningar, Alex"
+"task": "Din kommun vill minska mängden sopor. Skriv ett brev till kommunen. Berätta vad du själv gör för miljön och vad som är svårt. Diskutera varför det är viktigt att alla tar ansvar. Ge minst ett förslag på hur kommunen kan göra det lättare för invånarna.",
+"model": "Hej!\n\nJag heter Alex Berg och bor i Norrby. Jag har läst att ni vill minska mängden sopor, och jag vill gärna berätta vad jag tycker.\n\nHemma försöker vi göra det vi kan för miljön. Vi sorterar plast, papper och glas, och vi köper ofta begagnade kläder. Förra året slutade vi också att köpa vatten på flaska. Det som är svårt är att återvinningsstationen ligger två kilometer bort. Dessutom är kärlen ofta fulla när man kommer dit.\n\nJag tycker att det är viktigt att alla tar ansvar. Om bara några få sorterar blir det ingen stor skillnad, men om alla hjälps åt kan vi återvinna mycket mer. Det är bra för naturen, och det sparar pengar åt kommunen. Våra barn ska också kunna leva i en ren stad.\n\nDärför har jag två förslag. För det första kan ni tömma kärlen oftare, särskilt efter helgerna. För det andra behövs det fler stationer nära bostäderna. Då skulle fler människor orka sortera.\n\nTack för att ni lyssnar på oss invånare. Jag ser fram emot att höra vad ni bestämmer.\n\nMed vänliga hälsningar,\nAlex Berg"
 }
 ],
 "tala": [
@@ -5575,7 +5575,7 @@
 ],
 [
 "Skriva",
-"Två texter på 90 minuter. Uppgift 1 är informell (till exempel ett mejl till en vän). Uppgift 2 är mer formell och har en allmän del."
+"Två texter. Uppgift 1 är informell (till exempel ett mejl till en vän). Uppgift 2 är mer formell och har en allmän del. Räkna med 90 minuter och 150–250 ord per text."
 ],
 [
 "Tala",
