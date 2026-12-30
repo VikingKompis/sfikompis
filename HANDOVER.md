@@ -54,7 +54,7 @@
 - Writing workshop: bullets to tick, 45-minute clock, checks for base form after helper verbs and en/ett, eight criteria, copy for marking in Claude.
 - Timed sets 1-3 are the practice exams' writing parts; sets 4-5 are new. Speaking tasks are the 11 topics Irina sent.
 - Test: `python3 tests/np.py` (test.html on :8765).
-- Not confirmed: time, address, dictionary rules, order, pass limit (teacher email text under Plan). Remove or archive the tab after 12 January.
+- Pass mark confirmed (SCB/Skolverket reporting instructions, autumn 2026): at least 6 of 8; Läsa and Höra 0 or 2, Skriva and Tala 0-2. Not confirmed: time, address, dictionary rules, order (teacher email text under Plan). Remove or archive the tab after 12 January.
 
 ## How it's built
 - Source lives in src/:

@@ -336,7 +336,7 @@ DAYS=[
  D('2027-01-07',['Fråga läraren','Ask the teacher'],['Sista lektionen före provet. Använd den.','The last lesson before the test. Use it.'],[
   [30,'Skriv om den svagaste texten från i går','Rewrite the weaker text from yesterday','w:n4_2'],
   [90,'Lektion 17.00–18.30. Ta med frågorna till läraren','Lesson 17.00–18.30. Bring the questions for the teacher','fraga'],
-  [10,'Drill: ord som ofta blir fel','Drill: words that often go wrong','d:ord']],['Du vet tid, plats, ordning och gränsen för godkänt','You know the time, place, order and pass limit']),
+  [10,'Drill: ord som ofta blir fel','Drill: words that often go wrong','d:ord']],['Du vet tid, plats, ordning och om ordbok är tillåten','You know the time, place, order and whether dictionaries are allowed']),
  D('2027-01-08',['Snabbhet','Speed'],['Kort dag efter en lång vecka. Träna starten och slutet.','A short day after a long week. Practise the start and the finish.'],[
   [30,'Planera och skriv bara inledning och avslutning till sopbrevet','Plan the rubbish letter, then write only its introduction and ending','w:p3_2'],
   [10,'Blandad drill','Mixed drill','d:mix'],
@@ -355,7 +355,7 @@ DAYS=[
   [15,'Läs dina två bästa texter högt','Read your two best texts aloud','seg:skriva'],
   [10,'Skriv skelettet och de fem varven ur minnet','Write the skeleton and the five passes from memory',None],
   [10,'Lyssna på en nyhetssändning','Listen to one news programme','news'],
-  [5,'Packa: legitimation, kallelsen, pennor, vatten, mat, klocka','Pack: ID, the call-up letter, pens, water, food, a watch',None]],['Väskan är packad och du lägger dig i tid','The bag is packed and you go to bed on time']),
+  [5,'Packa: legitimation, kallelsen, pennor, vatten, mat och en vanlig klocka (mobil och smartklocka är inte tillåtna)','Pack: ID, the call-up letter, pens, water, food and an ordinary watch (phones and smartwatches aren’t allowed)',None]],['Väskan är packad och du lägger dig i tid','The bag is packed and you go to bed on time']),
  D('2027-01-12',['Provdagen','Test day'],['Du kan formatet. Svara på punkterna.','You know the format. Answer the bullets.'],[
   [5,'När du får kladdpapper: skriv ner skelettet och de fem varven','When you get scrap paper: write down the skeleton and the five passes',None],
   [45,'Skriva, text 1: planera 5, skriv, kontrollera 10','Writing, text 1: plan 5, write, check 10',None],
@@ -369,8 +369,7 @@ Tack för all information och alla tips. Jag har några frågor inför provet de
 2. I vilken ordning kommer delarna, och hur lång tid har vi på varje del?
 3. Skriver vi för hand eller på dator?
 4. Får man använda ordbok?
-5. Måste jag klara alla fyra delarna, eller räcker det med 6 av 8 poäng?
-6. Vem blir min samtalspartner på delprovet Tala?
+5. Vem blir min samtalspartner på delprovet Tala?
 
 Kan jag också skicka en eller två texter till dig före provet, så att du kan titta på strukturen?
 
