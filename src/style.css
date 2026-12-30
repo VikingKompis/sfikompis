@@ -1081,3 +1081,5 @@ button.pill{cursor:pointer}button.pill:hover{border-color:var(--line2)}
 }
 .vnex .spk{margin:4px 0}
 @media (max-width:1023px){.nn .vnr .f,.nn .vnr .f:nth-of-type(2){grid-column:2/-1;display:flex;gap:10px}.nn .vnr .f::before{flex:none;width:80px;line-height:1.9}}
+.npbase{display:grid;gap:10px}.npbase div{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center}.npbase i{height:10px;border-radius:6px;background:var(--sunk);overflow:hidden}.npbase u{display:block;height:100%;background:var(--good);border-radius:6px}.npbase span{color:var(--muted);font-size:15px}
+.npph{margin:0 2px -6px}

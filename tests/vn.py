@@ -34,6 +34,7 @@ async def main():
         await p.click(f'[data-vns="{k}"]')
         for i in range(10):await p.click(f'[data-vnp="{k}:{i}"]');await p.click(f'[data-vnq="{k}:{i}"]');n=await run();assert n>=20,(k,i,n)
       assert await p.evaluate('Object.keys(__sfi.P().vn.r).length')==22
+      await p.click('[data-vnq="mix"]');assert await run()==20
       await p.click('#vnhide');await p.click('.vnt .vnr:nth-child(3) .w');await p.screenshot(path=f'{O}hide.png')
       await p.click('.dtop [data-lang=en]');await p.wait_for_timeout(150);await p.screenshot(path=f'{O}en.png')
       await p.evaluate("document.documentElement.dataset.theme='dark'");await p.click('[data-vns="regler"]');await p.screenshot(path=f'{O}dark.png')

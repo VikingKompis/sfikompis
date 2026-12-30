@@ -11,7 +11,7 @@ async def main():
       p=await ctx.new_page();p.on('pageerror',lambda e:errs.append(f'{W}: {e}'))
       await p.goto('http://localhost:8765/test.html');await p.wait_for_timeout(600)
       if await p.query_selector('#wgo'): await p.click('#wgo');await p.wait_for_timeout(200)
-      assert await p.evaluate('__sfi.P().exam')=='2027-01-12'
+      assert await p.evaluate('__sfi.P().exam')=='2027-01-29'
       await p.screenshot(path=f'{O}{W}_home.png')
       assert await p.query_selector('.nph')
       await p.click('[data-tab="np"]');await p.wait_for_timeout(200)
@@ -57,7 +57,7 @@ async def main():
       acts=await p.evaluate("[...new Set(D.NP.DAYS.flatMap(d=>d.items.map(i=>i[3]).filter(Boolean)))]") if False else None
       # writer with model text: all checks green
       await p.click('[data-npseg="skriva"]')
-      for k in['n5_1','p2_2','n5_2','p1_2','n4_2','p3_1']:
+      for k in['n6_1','n6_2','n7_1','n7_2','n5_1','p2_2','n5_2','p1_2','n4_2','p3_1']:
         await p.click(f'[data-np="w:{k}"]');await p.wait_for_timeout(200)
         m=await p.evaluate("k=>__D.WTASKS.find(t=>t.key===k).model",k)
         await p.fill('#wt',m)
@@ -70,7 +70,7 @@ async def main():
       print('errors found:',await p.evaluate("[...document.querySelectorAll('#wc li.warn')].map(x=>x.textContent)"));await p.screenshot(path=f'{O}writer_err.png')
       await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)
       # timed sets
-      for n in range(1,6):
+      for n in range(1,8):
         await p.click(f'[data-np="set:{n}"]');await p.wait_for_timeout(150);await p.click('#next');await p.fill('#inp','Hej '*30);assert await p.query_selector('.npbl');
         if n==5:await p.click('#next');await p.wait_for_timeout(100);await p.screenshot(path=f'{O}set5.png');await p.fill('#inp','Text '*30);await p.click('#next');await p.wait_for_timeout(200);await p.screenshot(path=f'{O}set5res.png')
         await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)
