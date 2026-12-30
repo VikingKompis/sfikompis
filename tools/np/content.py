@@ -375,6 +375,9 @@ Kan jag också skicka en eller två texter till dig före provet, så att du kan
 
 Med vänliga hälsningar,
 Erik'''
+# daily word pack from the verbs and nouns section (appended last, so ticks already saved keep their place)
+for i,x in enumerate(DAYS[:10]): x['items'].append([15,f'Ord: paket {i+1}, 10 verb och 12 substantiv',f'Words: pack {i+1}, 10 verbs and 12 nouns',f'vn:{i+1}'])
+for x in DAYS[10:12]: x['items'].append([10,'Ord: öva paketen som gick sämst','Words: practise your weakest packs','vn:verb'])
 out=dict(T=T,SK=SK,STEP=STEP,CLOCK=CLOCK,PASS5=PASS5,CRIT=CRIT,DR=DR,TA=TA,TSTEP=TSTEP,TPH=TPH,HL=HL,CARD=CARD,LINK=LINK,CH=CH,DAYS=DAYS,ASK=ASK)
 json.dump(out,open('src/data/NP.json','w'),ensure_ascii=False,indent=0)
 # keep the three mock exams in step: same tasks and full-length models

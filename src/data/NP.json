@@ -2753,6 +2753,12 @@
 "Lyssna på nyheter på lätt svenska",
 "Listen to news in easy Swedish",
 "news"
+],
+[
+15,
+"Ord: paket 1, 10 verb och 12 substantiv",
+"Words: pack 1, 10 verbs and 12 nouns",
+"vn:1"
 ]
 ],
 "done": [
@@ -2788,6 +2794,12 @@
 "Lyssna, utan text",
 "Listen, without text",
 "news"
+],
+[
+15,
+"Ord: paket 2, 10 verb och 12 substantiv",
+"Words: pack 2, 10 verbs and 12 nouns",
+"vn:2"
 ]
 ],
 "done": [
@@ -2829,6 +2841,12 @@
 "Tala: tips till en kompis som börjar på sfi",
 "Speaking: tips for a friend starting sfi",
 "t:r1"
+],
+[
+15,
+"Ord: paket 3, 10 verb och 12 substantiv",
+"Words: pack 3, 10 verbs and 12 nouns",
+"vn:3"
 ]
 ],
 "done": [
@@ -2864,6 +2882,12 @@
 "Höra: övningsprov 1",
 "Listening: practice test 1",
 "mock:p1:hora"
+],
+[
+15,
+"Ord: paket 4, 10 verb och 12 substantiv",
+"Words: pack 4, 10 verbs and 12 nouns",
+"vn:4"
 ]
 ],
 "done": [
@@ -2905,6 +2929,12 @@
 "Tala: diskutera stress",
 "Speaking: discuss stress",
 "t:d2"
+],
+[
+15,
+"Ord: paket 5, 10 verb och 12 substantiv",
+"Words: pack 5, 10 verbs and 12 nouns",
+"vn:5"
 ]
 ],
 "done": [
@@ -2946,6 +2976,12 @@
 "Lyssna, utan text",
 "Listen, without text",
 "news"
+],
+[
+15,
+"Ord: paket 6, 10 verb och 12 substantiv",
+"Words: pack 6, 10 verbs and 12 nouns",
+"vn:6"
 ]
 ],
 "done": [
@@ -2987,6 +3023,12 @@ null
 "Tala: tips inför en anställningsintervju",
 "Speaking: tips for a job interview",
 "t:r3"
+],
+[
+15,
+"Ord: paket 7, 10 verb och 12 substantiv",
+"Words: pack 7, 10 verbs and 12 nouns",
+"vn:7"
 ]
 ],
 "done": [
@@ -3022,6 +3064,12 @@ null
 "Skriva på tid: set 4, båda texterna",
 "Timed writing: set 4, both texts",
 "set:4"
+],
+[
+15,
+"Ord: paket 8, 10 verb och 12 substantiv",
+"Words: pack 8, 10 verbs and 12 nouns",
+"vn:8"
 ]
 ],
 "done": [
@@ -3057,6 +3105,12 @@ null
 "Drill: ord som ofta blir fel",
 "Drill: words that often go wrong",
 "d:ord"
+],
+[
+15,
+"Ord: paket 9, 10 verb och 12 substantiv",
+"Words: pack 9, 10 verbs and 12 nouns",
+"vn:9"
 ]
 ],
 "done": [
@@ -3098,6 +3152,12 @@ null
 "Lyssna, utan text",
 "Listen, without text",
 "news"
+],
+[
+15,
+"Ord: paket 10, 10 verb och 12 substantiv",
+"Words: pack 10, 10 verbs and 12 nouns",
+"vn:10"
 ]
 ],
 "done": [
@@ -3133,6 +3193,12 @@ null
 "Höra: övningsprov 3",
 "Listening: practice test 3",
 "mock:p3:hora"
+],
+[
+10,
+"Ord: öva paketen som gick sämst",
+"Words: practise your weakest packs",
+"vn:verb"
 ]
 ],
 "done": [
@@ -3174,6 +3240,12 @@ null
 "Tala: diskutera fritid",
 "Speaking: discuss leisure",
 "t:d1"
+],
+[
+10,
+"Ord: öva paketen som gick sämst",
+"Words: practise your weakest packs",
+"vn:verb"
 ]
 ],
 "done": [

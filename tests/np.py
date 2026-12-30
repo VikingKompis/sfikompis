@@ -90,6 +90,7 @@ async def main():
           a=await p.evaluate("([d,i])=>{document.querySelector(`[data-npday='${d}']`).click();const b=document.querySelectorAll('.npi [data-np]')[i];const a=b.dataset.np;b.click();return a}",[d,i]);await p.wait_for_timeout(120)
           ok=await p.evaluate("!!document.querySelector('.session,.sheet')||!document.querySelector('[data-npday]')");assert ok,(d,a)
           await p.evaluate("(()=>{const q=document.querySelector('#quit')||document.querySelector('.sheet [data-close]');if(q)q.click();})()");await p.wait_for_timeout(220)
+          if a.startswith('vn'):await p.click('[data-tab="np"]')
           if await p.query_selector('[data-npseg="plan"]'):await p.click('[data-npseg="plan"]')
       print('plan buttons ok',len(days))
       await p.evaluate("(()=>{const b=document.querySelector('[data-lang=en]');b.click()})()");await p.wait_for_timeout(200);await p.screenshot(path=f'{O}en_plan.png');await p.click('[data-npseg="skriva"]');await p.set_viewport_size({'width':1440,'height':2600});await p.screenshot(path=f'{O}en_skriva.png')
