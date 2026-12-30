@@ -334,6 +334,54 @@ PL=[
  ['-n',['ett-ord som slutar på vokal','ett-words ending in a vowel'],'ett möte → två möten',['Nästan alltid.','Almost always.']],
  ['—',['ett-ord som slutar på konsonant, och ord på -are','ett-words ending in a consonant, and words in -are'],'ett jobb → två jobb, en lärare → två lärare',['Ingen ändelse alls.','No ending at all.']],
 ]
+# helper verbs (sub-tab hjalp). Same content as Erik's printed sheet "Helper verbs.docx".
+HA=[('I will (plan)','Jag ska','Jag ska inte','Jag skulle','Jag ska ringa i morgon.'),
+('I will (prediction)','Jag kommer att','Jag kommer inte att','–','Jag kommer att klara provet.'),
+('I want to','Jag vill','Jag vill inte','Jag ville','Jag vill lära mig mer.'),
+('I would like to','Jag skulle vilja','Jag skulle inte vilja','–','Jag skulle vilja boka en tid.'),
+('I can / could','Jag kan','Jag kan inte','Jag kunde','Jag kunde inte komma i går.'),
+('I must, have to','Jag måste','Jag behöver inte','Jag var tvungen att','Jag var tvungen att jobba.'),
+('I am allowed to','Jag får','Jag får inte','Jag fick','Man får inte röka här.'),
+('I should','Jag borde','Jag borde inte','Jag borde ha *','Jag borde träna mer.'),
+('I need to','Jag behöver','Jag behöver inte','Jag behövde','Jag behöver öva varje dag.'),
+('I usually','Jag brukar','Jag brukar inte','Jag brukade','Jag brukar gå till jobbet.'),
+('I am going to, intend to','Jag tänker','Jag tänker inte','Jag tänkte','Jag tänker söka jobbet.'),
+('I have time to','Jag hinner','Jag hinner inte','Jag hann','Jag hann inte äta lunch.'),
+('I have the energy to','Jag orkar','Jag orkar inte','Jag orkade','Jag orkar inte laga mat.'),
+('I dare to','Jag vågar','Jag vågar inte','Jag vågade','Jag vågar prata svenska nu.')]
+HB=[('I should have','Jag borde ha','Jag borde inte ha','Jag borde ha ringt dig.'),
+('I could have','Jag kunde ha','Jag kunde inte ha','Jag kunde ha hjälpt dig.'),
+('I would have','Jag skulle ha','Jag skulle inte ha','Jag skulle ha köpt en billigare.'),
+('I must have (I guess)','Jag måste ha','Jag kan inte ha','Jag måste ha glömt nyckeln.'),
+('I may have','Jag kan ha','Jag kanske inte har','Jag kan ha sagt fel.'),
+('I have been able to','Jag har kunnat','Jag har inte kunnat','Jag har inte kunnat sova.'),
+('I have had to','Jag har varit tvungen att','Jag har inte behövt','Jag har varit tvungen att vänta.'),
+('I have wanted to','Jag har velat','Jag har inte velat','Jag har alltid velat resa dit.'),
+('I have had time to','Jag har hunnit','Jag har inte hunnit','Jag har inte hunnit läsa texten.')]
+HC=[('usually','oftast','Jag äter oftast hemma.'),('especially','särskilt','Jag gillar särskilt sommaren.'),('above all','framför allt','Det är framför allt dyrt.'),('always','alltid','Jag tar alltid bussen.'),('often','ofta','Vi går ofta i skogen.'),('sometimes','ibland','Jag jobbar ibland hemma.'),('never','aldrig','Jag dricker aldrig kaffe.'),
+('probably','nog, förmodligen','Det blir nog bra.'),('maybe','kanske','Jag kommer kanske i morgon.'),('actually','faktiskt','Det är faktiskt gratis.'),('unfortunately','tyvärr','Jag kan tyvärr inte komma.'),('gladly, like to','gärna','Jag läser gärna.'),('rather','hellre','Jag går hellre än kör.'),('preferably','helst','Jag bor helst i stan.')]
+HR=[[['Inget “att” efter hjälpverbet. Bara kommer att och tvungen att har det.','No “att” after the helper verb. Only kommer att and tvungen att need it.'],'Jag vill resa.'],
+ [['Inte står direkt efter första verbet.','Inte comes right after the first verb.'],'Jag kan inte komma.'],
+ [['Efter eftersom, att och om står inte före verbet.','After eftersom, att and om, inte comes before the verb.'],'Jag stannar hemma, eftersom jag inte kan komma.'],
+ [['Börjar meningen med ett annat ord står verbet ändå på plats två.','If another word starts the sentence, the verb still comes second.'],'I morgon ska jag ringa.'],
+ [['I must not = jag får inte. I don’t have to = jag behöver inte.','I must not = jag får inte. I don’t have to = jag behöver inte.'],'Du får inte röka här, men du behöver inte gå hem.']]
+# practice: English, Swedish with a gap, answer, options, why
+HQ=[('I will call tomorrow.','Jag ___ ringa i morgon.','ska',['ska','skulle','borde','brukar'],['En plan: ska.','A plan: ska.']),
+('I must not smoke here.','Jag ___ röka här.','får inte',['får inte','behöver inte','ska att','kan att'],['Förbud: får inte.','Not allowed: får inte.']),
+('I don’t have to work today.','Jag ___ jobba i dag.','behöver inte',['behöver inte','får inte','vill inte','kan inte'],['Inget tvång: behöver inte.','No obligation: behöver inte.']),
+('I should have called you.','Jag ___ ringt dig.','borde ha',['borde ha','borde','måste ha','ska ha'],['Borde ha + supinum.','Borde ha + the -t form.']),
+('I could not come yesterday.','Jag ___ komma i går.','kunde inte',['kunde inte','kan inte','har inte','borde inte'],['I går: dåtid, kunde.','Yesterday: past, kunde.']),
+('I had to wait.','Jag ___ vänta.','var tvungen att',['var tvungen att','måste ha','är tvungen','borde ha'],['Had to = var tvungen att.','Had to = var tvungen att.']),
+('I usually walk to work.','Jag ___ gå till jobbet.','brukar',['brukar','oftast','tänker','brukade'],['En vana: brukar + grundform.','A habit: brukar + base form.']),
+('I used to play football.','Jag ___ spela fotboll.','brukade',['brukade','brukar','skulle','ville'],['En vana förr: brukade.','A past habit: brukade.']),
+('I would like to book a table.','Jag ___ boka ett bord.','skulle vilja',['skulle vilja','vill att','borde vilja','ska ha'],['Artigt: skulle vilja.','Polite: skulle vilja.']),
+('I must have forgotten the key.','Jag ___ glömt nyckeln.','måste ha',['måste ha','borde ha','måste','ska ha'],['En gissning: måste ha + supinum.','A guess: måste ha + the -t form.']),
+('I did not have time to eat.','Jag ___ äta.','hann inte',['hann inte','hinner inte','orkar inte','får inte'],['Hinner blir hann i dåtid.','Hinner becomes hann in the past.']),
+('It will get better.','Det ___ bli bättre.','kommer att',['kommer att','ska att','kommer','brukade'],['Något du tror ska hända: kommer att.','Something you expect: kommer att.']),
+('I have not been able to sleep.','Jag har inte ___ sova.','kunnat',['kunnat','kunde','kan','kunna'],['Efter har: kunnat.','After har: kunnat.']),
+('You should exercise more.','Du ___ träna mer.','borde',['borde','borde att','borde ha','måste att'],['Ett råd: borde + grundform.','Advice: borde + base form.']),
+('I especially like the summer.','Jag gillar ___ sommaren.','särskilt',['särskilt','oftast','tyvärr','hellre'],['Especially = särskilt, efter verbet.','Especially = särskilt, after the verb.'])]
+for q in HQ: assert q[2] in q[3] and len(set(q[3]))==4 and '___' in q[1],q
 def split(t,k):
     ps=[[l.split('|') for l in p.strip().split('\n')] for p in t.strip().split('\n#\n')]
     for p in ps:
@@ -342,7 +390,7 @@ def split(t,k):
 VV,NN=split(V,8),split(N,6)
 assert [len(p) for p in VV]==[10]*10 and [len(p) for p in NN]==[12]*10
 assert len({v[0] for p in VV for v in p})==100 and len({n[1] for p in NN for n in p})==120
-out=dict(V=VV,N=NN,VT=VT,TH=[dict(ti=a,q=b,sv=c,en=d) for a,b,c,d in TH],FORMS=FORMS,GR=GR,PAT=PAT,FQ=FQ,GQ=GQ,NR=NR,DF=DF,PL=PL)
+out=dict(V=VV,N=NN,VT=VT,TH=[dict(ti=a,q=b,sv=c,en=d) for a,b,c,d in TH],FORMS=FORMS,GR=GR,PAT=PAT,FQ=FQ,GQ=GQ,NR=NR,DF=DF,PL=PL,HA=HA,HB=HB,HC=HC,HR=HR,HQ=HQ)
 for q in FQ: assert q[1] in q[2] and len(set(q[2]))==4,q
 json.dump(out,open('src/data/VN.json','w'),ensure_ascii=False,indent=0)
 print('VN.json',os.path.getsize('src/data/VN.json'))

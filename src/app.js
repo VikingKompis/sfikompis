@@ -1941,7 +1941,7 @@ function npGo(a){const i=a.indexOf(':'),k=i<0?a:a.slice(0,i),v=i<0?'':a.slice(i+
   if(k==='tp'){npTopic=v;npKw=false;npSeg='tala';TAB='np';try{sessionStorage.setItem('sfi-tab',TAB);sessionStorage.setItem('sfi-np','tala')}catch(e){};render();$('#view').scrollTop=0;return}
   if(k==='seg'){npTopic=null;npSeg=v;TAB='np';try{sessionStorage.setItem('sfi-tab',TAB);sessionStorage.setItem('sfi-np',v)}catch(e){};render();$('#view').scrollTop=0;return}
   if(k==='vnmix')return vnQuiz('mix');
-  if(k==='vn'){TAB='vn';if(v==='verb'||v==='sub'||v==='regler'||v==='tema')vnSeg=v;else if(v){vnSeg='verb';vnP.verb=vnP.sub=+v-1}try{sessionStorage.setItem('sfi-tab',TAB);sessionStorage.setItem('sfi-vn',vnSeg)}catch(e){};render();$('#view').scrollTop=0;return}
+  if(k==='vn'){TAB='vn';if(v==='verb'||v==='sub'||v==='regler'||v==='tema'||v==='hjalp')vnSeg=v;else if(v){vnSeg='verb';vnP.verb=vnP.sub=+v-1}try{sessionStorage.setItem('sfi-tab',TAB);sessionStorage.setItem('sfi-vn',vnSeg)}catch(e){};render();$('#view').scrollTop=0;return}
   if(k==='w')return openWriter(v);if(k==='set')return npSet(+v);if(k==='d')return npDrill(v);if(k==='struct')return npStruct();if(k==='t')return npTalk(v);
   if(k==='news')return openNews();if(k==='mock')return startMock(v);if(k==='long')return npLong(v);if(k==='fraga')return npAsk();
   if(k==='g'){const s=ALLST.find(x=>x.kind==='gram'&&x.g.id===v);if(s)startStation(s)}}
@@ -2044,8 +2044,18 @@ function vnRegHTML(){const l=vnS().l,ex=a=>`<div class="say vnex"><p><b>${esc(a[
   <div class="vnfo">${VN.NR.map(([t,d,rows])=>`<section class="card"><h3>${esc(te(t))}</h3><p>${esc(te(d))}</p><dl>${rows.map(([g,w,e,x])=>`<div><dt><em class="g-${g}">${g}</em></dt><dd><b>${esc(te(w))}</b><br>${esc(e)}${x?`<br><span class="muted">${te(['Undantag','Exceptions'])}: ${esc(x)}</span>`:''}</dd></div>`).join('')}</dl></section>`).join('')}
   ${VN.DF.map(([t,d,rows])=>`<section class="card"><h3>${esc(te(t))}</h3><p>${esc(te(d))}</p><dl>${rows.map(([a,b,c])=>`<div><dt>${esc(a)}</dt><dd><b>${esc(b)}</b><br>${esc(c)}</dd></div>`).join('')}</dl></section>`).join('')}</div>
   <section class="card npbox"><h3>${te(['Fem sätt att göra plural','Five ways to make a plural'])}</h3><dl class="npck">${VN.PL.map(([e,w,x,n])=>`<div><dt>${e==='—'?te(['ingen ändelse','no ending']):e}</dt><dd class="blk"><b>${esc(te(w))}</b><span>${esc(x)}</span><span class="muted">${esc(te(n))}</span></dd></div>`).join('')}</dl></section>`}
-const VNSEG=[['regler',['Reglerna','The rules']],['verb',['100 verb','100 verbs']],['sub',['120 substantiv','120 nouns']],['tema',['Teman och frågor','Themes and questions']]];
-function vVN(v){v.innerHTML=`<div class="stack npv vn" data-notr><div class="seg npseg" role="group">${VNSEG.map(([k,t])=>`<button data-vns="${k}" aria-pressed="${k===vnSeg}">${esc(tx(t))}</button>`).join('')}</div>${({regler:vnRegHTML,verb:vnVerbHTML,sub:vnSubHTML,tema:vnTemaHTML}[vnSeg]||vnRegHTML)()}</div>`;
+function vnHjHTML(){const ex=x=>`<p>${esc(x)}</p>`,sec=(a,b)=>`<div class="sect"><h2>${tx(a)}</h2>${b?`<span>${tx(b)}</span>`:''}</div>`;
+  const f=(x,l,c='')=>`<span class="f ${c}" data-l="${esc(tx(l))}">${x==='–'?'<i class="vnno">–</i>':esc(x.replace(' *',''))}</span>`;
+  const head=a=>`<div class="vnr vnh"><span></span>${a.map(x=>`<span>${esc(tx(x))}</span>`).join('')}</div>`,EN_=['Engelska','English'],NU=['Nu','Now'],IN=['Inte','Not'],DA=['Dåtid','Past'],SV=['Svenska','Swedish'];
+  const w=(en,sv)=>`<span class="w"><b>${esc(sv)}</b><small>${esc(en)}</small></span>`,say=(a,x)=>vnSeq([...a.filter(y=>y!=='–').map(y=>y.replace(' *','')),x],a[0]);
+  return `<section class="card nptop"><h2>${tx(['Jag ska, jag måste, jag borde','I will, I must, I should'])}</h2><p>${tx(['Välj en början och lägg till huvudverbet i grundform: Jag ska ringa. Jag måste ringa. Formen är samma för alla personer.','Pick a start and add the main verb in its base form: Jag ska ringa. Jag måste ringa. The form is the same for every person.'])}</p></section>
+  ${listHTML([rowHTML({icon:I.bolt,title:tx(['Öva hjälpverben','Practise the helper verbs']),sub:tx(['15 meningar från engelska','15 sentences from English'])+(vnScore('hjalp')?' · '+vnScore('hjalp'):''),attrs:'data-vnq="hjalp"'})])}
+  ${sec(['Nu, inte och dåtid','Now, not and past'])}<section class="card vnt hv">${head([NU,IN,DA])}${VN.HA.map(a=>`<div class="vnr">${say(a.slice(1,4),a[4])}${w(a[0],a[1])}${f(a[2],IN)}${f(a[3],DA)}${ex(a[4])}</div>`).join('')}</section>
+  ${sec(['Jag borde ha, jag kunde ha','I should have, I could have'],['+ formen på -t','+ the -t form'])}<section class="card vnt hv h2">${head([SV,IN])}${VN.HB.map(a=>`<div class="vnr">${say(a.slice(1,3),a[3])}${w(a[0],a[1])}${f(a[2],IN)}${ex(a[3])}</div>`).join('')}</section>
+  ${sec(['Oftast, särskilt och andra småord','Usually, especially and other small words'],['Direkt efter första verbet','Right after the first verb'])}<section class="card vnt hv h1">${VN.HC.map(a=>`<div class="vnr">${say([a[1]],a[2])}${w(a[0],a[1])}${ex(a[2])}</div>`).join('')}</section>
+  ${sec(['Kom ihåg','Remember'])}<section class="card npbox"><ol class="npli">${VN.HR.map(a=>`<li>${esc(tx(a[0]))}<br><b>${esc(a[1])}</b></li>`).join('')}</ol></section>`}
+const VNSEG=[['regler',['Reglerna','The rules']],['hjalp',['Hjälpverb','Helper verbs']],['verb',['100 verb','100 verbs']],['sub',['120 substantiv','120 nouns']],['tema',['Teman och frågor','Themes and questions']]];
+function vVN(v){v.innerHTML=`<div class="stack npv vn" data-notr><div class="seg npseg" role="group">${VNSEG.map(([k,t])=>`<button data-vns="${k}" aria-pressed="${k===vnSeg}">${esc(tx(t))}</button>`).join('')}</div>${({regler:vnRegHTML,hjalp:vnHjHTML,verb:vnVerbHTML,sub:vnSubHTML,tema:vnTemaHTML}[vnSeg]||vnRegHTML)()}</div>`;
   const again=top=>{const y=$('#view').scrollTop;vVN(v);$('#view').scrollTop=top?0:y};
   const seg=k=>{vnSeg=k;try{sessionStorage.setItem('sfi-vn',k)}catch(e){}};
   $$('[data-vns]',v).forEach(b=>b.onclick=()=>{seg(b.dataset.vns);again(1)});
@@ -2056,7 +2066,8 @@ function vVN(v){v.innerHTML=`<div class="stack npv vn" data-notr><div class="seg
   const h=$('#vnhide',v);if(h)h.onclick=()=>{vnHide=!vnHide;again()};
   $$('.vnt.hid .vnr:not(.vnh)',v).forEach(x=>x.onclick=()=>x.classList.toggle('open'))}
 function vnQuiz(k,i){i=+i||0;let qs=[],ti='',id=k;const ty=(prompt,ans,fb,acc)=>({type:'type',label:'',prompt,ans,acc:acc||[ans],exact:true,fb});
-  if(k==='form'){ti=tx(['Vilken form?','Which form?']);qs=shuffle(VN.FQ).map(([q,a,o,f])=>mcq({label:'',prompt:q,opts:shuffle(o),ans:a,fb:te(f)}))}
+  if(k==='hjalp'){ti=tx(['Hjälpverb','Helper verbs']);qs=shuffle(VN.HQ).map(([e,q,a,o,f])=>mcq({label:'',prompt:`${q} (${e})`,opts:shuffle(o),ans:a,fb:te(f)}))}
+  else if(k==='form'){ti=tx(['Vilken form?','Which form?']);qs=shuffle(VN.FQ).map(([q,a,o,f])=>mcq({label:'',prompt:q,opts:shuffle(o),ans:a,fb:te(f)}))}
   else if(k==='regel'){ti=tx(['Räkna ut formen','Work out the form']);const why=g=>{const r=VN.GR.find(x=>x[0]===g);return `${te(['Grupp','Group'])} ${g}: ${te(r[1])}. ${te(['Då blir det','Then it is'])} ${r[3]}, ${r[4]}.`};
     qs=shuffle(VN.GQ).slice(0,12).map(([p,d,s,g,en],j)=>j%3===2?ty(`${p} (${en}) → har ___`,s,why(g)):ty(`${p} (${en}) → ${tx(['i går','yesterday'])} ___`,d,why(g)))}
   else{const all=VN.V.flat(),alln=VN.N.flat();
