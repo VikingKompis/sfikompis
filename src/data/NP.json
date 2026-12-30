@@ -2134,6 +2134,19 @@
 "model": null
 },
 {
+"id": "r7",
+"typ": "rad",
+"ti": "Någon vill träffa nya vänner. Vilka råd ger du?",
+"task": "Någon vill träffa nya vänner. Vilka råd ger du?",
+"help": [
+"Gå med i en förening",
+"Säg ja",
+"Ta första steget",
+"Lär känna grannarna"
+],
+"model": null
+},
+{
 "id": "d1",
 "typ": "par",
 "ti": "Vad är viktigt för att ha en bra fritid?",
@@ -2226,6 +2239,44 @@
 "Vad gör du för att koppla av?",
 "Hur var din bästa semester?",
 "Kan vi komma överens om två saker?"
+]
+},
+{
+"id": "d6",
+"typ": "par",
+"ti": "Vad är viktigt där man bor?",
+"task": "Vad är viktigt där man bor?",
+"help": [
+"grannarna",
+"service",
+"kollektivtrafik",
+"? grönområden",
+"? hyran"
+],
+"partner": [
+"Hur är det där du bor?",
+"Vad saknar du i ditt område?",
+"Vill du helst bo i stan eller på landet?",
+"Vilka två är viktigast?"
+]
+},
+{
+"id": "d7",
+"typ": "par",
+"ti": "Vad är viktigt på en arbetsplats?",
+"task": "Vad är viktigt på en arbetsplats?",
+"help": [
+"kollegorna",
+"chefen",
+"lönen",
+"? arbetstiderna",
+"? att lära sig nytt"
+],
+"partner": [
+"Vad är viktigast för dig på jobbet?",
+"Hur ska en bra chef vara?",
+"Är det bäst att jobba hemma eller på kontoret?",
+"Kan vi enas om två saker?"
 ]
 }
 ],
@@ -2989,7 +3040,7 @@
 5,
 "Prata högt i 1 minut utan stopp: tips för att lära sig svenska",
 "Speak aloud for 1 minute without stopping: tips for learning Swedish",
-"t:r6"
+"tp:r6"
 ]
 ],
 "done": [
@@ -3024,7 +3075,7 @@
 5,
 "Prata högt i 1 minut utan stopp: tips till en kompis som börjar på sfi",
 "Speak aloud for 1 minute without stopping: tips for a friend starting sfi",
-"t:r1"
+"tp:r1"
 ]
 ],
 "done": [
@@ -3059,7 +3110,7 @@
 5,
 "Prata högt i 1 minut utan stopp: diskutera fritid",
 "Speak aloud for 1 minute without stopping: discuss free time",
-"t:d1"
+"tp:d1"
 ],
 [
 50,
@@ -3100,7 +3151,7 @@
 5,
 "Prata högt i 1 minut utan stopp: tips för att spara pengar",
 "Speak aloud for 1 minute without stopping: tips for saving money",
-"t:r4"
+"tp:r4"
 ],
 [
 10,
@@ -3141,7 +3192,7 @@
 5,
 "Prata högt i 1 minut utan stopp: diskutera stress",
 "Speak aloud for 1 minute without stopping: discuss stress",
-"t:d2"
+"tp:d2"
 ],
 [
 90,
@@ -3182,7 +3233,7 @@
 10,
 "Prata högt i 2 minuter: tips inför en anställningsintervju",
 "Speak aloud for 2 minutes: tips for a job interview",
-"t:r3"
+"tp:r3"
 ],
 [
 30,
@@ -3223,7 +3274,7 @@
 10,
 "Prata högt i 2 minuter: diskutera studier",
 "Speak aloud for 2 minutes: discuss studies",
-"t:d3"
+"tp:d3"
 ],
 [
 10,
@@ -3264,7 +3315,7 @@
 10,
 "Prata högt i 2 minuter: tips inför en praktikplats",
 "Speak aloud for 2 minutes: tips for a work placement",
-"t:r2"
+"tp:r2"
 ],
 [
 50,
@@ -3305,7 +3356,7 @@
 10,
 "Prata högt i 2 minuter: diskutera sfi",
 "Speak aloud for 2 minutes: discuss sfi",
-"t:d4"
+"tp:d4"
 ],
 [
 10,
@@ -3346,7 +3397,7 @@
 10,
 "Prata högt i 2 minuter: diskutera semester",
 "Speak aloud for 2 minutes: discuss holidays",
-"t:d5"
+"tp:d5"
 ],
 [
 10,
@@ -3387,7 +3438,7 @@
 10,
 "Prata högt i 2 minuter: tips till någon som ska få barn",
 "Speak aloud for 2 minutes: tips for someone having a baby",
-"t:r5"
+"tp:r5"
 ],
 [
 90,
@@ -3426,9 +3477,9 @@
 ],
 [
 10,
-"Prata högt: tre frågor från temat Där jag bor",
-"Speak aloud: three questions from the theme Where I live",
-"vn:tema"
+"Prata högt i 2 minuter: diskutera vad som är viktigt där man bor",
+"Speak aloud for 2 minutes: discuss what matters where you live",
+"tp:d6"
 ],
 [
 90,
@@ -3469,7 +3520,7 @@
 10,
 "Prata högt i 2 minuter: tips till en kompis som börjar på sfi",
 "Speak aloud for 2 minutes: tips for a friend starting sfi",
-"t:r1"
+"tp:r1"
 ],
 [
 30,
@@ -3510,7 +3561,7 @@
 10,
 "Prata högt utan stödord i 2 minuter: diskutera stress",
 "Speak aloud without notes for 2 minutes: discuss stress",
-"t:d2"
+"tp:d2"
 ],
 [
 10,
@@ -3549,9 +3600,9 @@
 ],
 [
 10,
-"Prata högt: tre frågor från temat Jobb",
-"Speak aloud: three questions from the theme Work",
-"vn:tema"
+"Prata högt i 2 minuter: diskutera vad som är viktigt på jobbet",
+"Speak aloud for 2 minutes: discuss what matters at work",
+"tp:d7"
 ],
 [
 45,
@@ -3592,7 +3643,7 @@
 10,
 "Prata högt i 2 minuter: diskutera fritid",
 "Speak aloud for 2 minutes: discuss free time",
-"t:d1"
+"tp:d1"
 ],
 [
 10,
@@ -3633,7 +3684,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: tips inför en anställningsintervju",
 "Speak aloud for 4 minutes, recorded: tips for a job interview",
-"t:r3"
+"tp:r3"
 ],
 [
 10,
@@ -3674,7 +3725,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: diskutera semester",
 "Speak aloud for 4 minutes, recorded: discuss holidays",
-"t:d5"
+"tp:d5"
 ],
 [
 90,
@@ -3713,9 +3764,9 @@ null
 ],
 [
 10,
-"Prata högt: tre frågor från temat Familj och vänner",
-"Speak aloud: three questions from the theme Family and friends",
-"vn:tema"
+"Prata högt i 4 minuter, inspelat: råd till någon som vill träffa nya vänner",
+"Speak aloud for 4 minutes, recorded: advice for someone who wants new friends",
+"tp:r7"
 ],
 [
 90,
@@ -3756,7 +3807,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: tips för att spara pengar",
 "Speak aloud for 4 minutes, recorded: tips for saving money",
-"t:r4"
+"tp:r4"
 ],
 [
 30,
@@ -3797,7 +3848,7 @@ null
 20,
 "Prata svenska i tio minuter med någon du känner. Fråga, håll med och kom överens",
 "Speak Swedish for ten minutes with someone you know. Ask, agree and decide together",
-"t:d3"
+"tp:d3"
 ]
 ],
 "done": [
@@ -3873,7 +3924,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: tips till någon som ska få barn",
 "Speak aloud for 4 minutes, recorded: tips for someone having a baby",
-"t:r5"
+"tp:r5"
 ],
 [
 10,
@@ -3914,7 +3965,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: diskutera sfi",
 "Speak aloud for 4 minutes, recorded: discuss sfi",
-"t:d4"
+"tp:d4"
 ]
 ],
 "done": [
@@ -4031,7 +4082,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: tips för att lära sig svenska",
 "Speak aloud for 4 minutes, recorded: tips for learning Swedish",
-"t:r6"
+"tp:r6"
 ],
 [
 30,
@@ -4072,7 +4123,7 @@ null
 10,
 "Prata högt i 4 minuter, inspelat: diskutera stress",
 "Speak aloud for 4 minutes, recorded: discuss stress",
-"t:d2"
+"tp:d2"
 ],
 [
 35,
@@ -4113,7 +4164,7 @@ null
 10,
 "Prata högt i 2 minuter: tips till en kompis som börjar på sfi",
 "Speak aloud for 2 minutes: tips for a friend starting sfi",
-"t:r1"
+"tp:r1"
 ],
 [
 45,

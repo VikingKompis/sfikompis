@@ -275,6 +275,10 @@ TA+=[
  PAR('d3','Vad är viktigt för att lyckas med sina studier?',['studieteknik','motivation','lärarna'],['stöd hemma','tillräckligt med tid'],['Hur pluggar du bäst?','Är läraren viktigare än motivationen?','Vad gör du när du tappar lusten?','Vilka två faktorer väljer vi?']),
  PAR('d4','Vad är viktigt för att trivas på sfi?',['studiekamraterna','lärarna','lokalerna'],['tiderna','att få prata mycket'],['Hur viktiga är studiekamraterna?','Spelar lokalerna någon roll?','Vad skulle du vilja ändra?','Vilka två är viktigast?']),
  PAR('d5','Vad är viktigt för en bra semester?',['resa bort','koppla av','träffa vänner och familj'],['bra väder','att inte ha för mycket att göra'],['Måste man resa bort?','Vad gör du för att koppla av?','Hur var din bästa semester?','Kan vi komma överens om två saker?'])]
+# three extra topics: r7 is Skolverket's own sample, d6 and d7 are our guesses. Talking points for all 14: tools/np/talk.py
+TA.insert(6,ADV('r7','Någon vill träffa nya vänner. Vilka råd ger du?',['Gå med i en förening','Säg ja','Ta första steget','Lär känna grannarna']))
+TA+=[PAR('d6','Vad är viktigt där man bor?',['grannarna','service','kollektivtrafik'],['grönområden','hyran'],['Hur är det där du bor?','Vad saknar du i ditt område?','Vill du helst bo i stan eller på landet?','Vilka två är viktigast?']),
+ PAR('d7','Vad är viktigt på en arbetsplats?',['kollegorna','chefen','lönen'],['arbetstiderna','att lära sig nytt'],['Vad är viktigast för dig på jobbet?','Hur ska en bra chef vara?','Är det bäst att jobba hemma eller på kontoret?','Kan vi enas om två saker?'])]
 TSTEP=[
  [['Öppna','Open'],'Du ska … Jag har några tips till dig.'],
  [['Tips 1, varför, eget exempel','Tip 1, why, own example'],'Först och främst tycker jag att du ska …, eftersom … När jag …'],
@@ -340,8 +344,8 @@ Lx=[('ett avsnitt. Svara på vem, vad, var, när och varför','one episode. Answ
     ('samma avsnitt två gånger. Andra gången pausar du och säger efter','the same episode twice. The second time, pause and repeat aloud'),
     ('ett avsnitt utan text. Berätta sedan högt vad det handlade om','one episode without text. Then say aloud what it was about')]
 def L(i,m=30): return [m,'Lyssna: '+Lx[i][0],'Listen: '+Lx[i][1],'news']
-SP=dict(r1='tips till en kompis som börjar på sfi|tips for a friend starting sfi',r2='tips inför en praktikplats|tips for a work placement',r3='tips inför en anställningsintervju|tips for a job interview',r4='tips för att spara pengar|tips for saving money',r5='tips till någon som ska få barn|tips for someone having a baby',r6='tips för att lära sig svenska|tips for learning Swedish',d1='diskutera fritid|discuss free time',d2='diskutera stress|discuss stress',d3='diskutera studier|discuss studies',d4='diskutera sfi|discuss sfi',d5='diskutera semester|discuss holidays')
-def S(k,sv,en,m=10): a,b=SP[k].split('|');return [m,f'Prata högt {sv}: {a}',f'Speak aloud {en}: {b}','t:'+k]
+SP=dict(r1='tips till en kompis som börjar på sfi|tips for a friend starting sfi',r2='tips inför en praktikplats|tips for a work placement',r3='tips inför en anställningsintervju|tips for a job interview',r4='tips för att spara pengar|tips for saving money',r5='tips till någon som ska få barn|tips for someone having a baby',r6='tips för att lära sig svenska|tips for learning Swedish',d1='diskutera fritid|discuss free time',d2='diskutera stress|discuss stress',d3='diskutera studier|discuss studies',d4='diskutera sfi|discuss sfi',d5='diskutera semester|discuss holidays',r7='råd till någon som vill träffa nya vänner|advice for someone who wants new friends',d6='diskutera vad som är viktigt där man bor|discuss what matters where you live',d7='diskutera vad som är viktigt på jobbet|discuss what matters at work')
+def S(k,sv,en,m=10): a,b=SP[k].split('|');return [m,f'Prata högt {sv}: {a}',f'Speak aloud {en}: {b}','tp:'+k]
 def Q(sv,en,m=10): return [m,'Prata högt: tre frågor från temat '+sv,'Speak aloud: three questions from the theme '+en,'vn:tema']
 M1=('i 1 minut utan stopp','for 1 minute without stopping');M2=('i 2 minuter','for 2 minutes');M4=('i 4 minuter, inspelat','for 4 minutes, recorded')
 DAYS=[
@@ -371,13 +375,13 @@ DAYS=[
  D('2027-01-09',['Läsdag','Reading day'],['Ett helt läsprov, så att tiden aldrig blir en överraskning.','One full reading test, so that the time is never a surprise.'],[
   MX(),L(0,20),S('r5',*M2),[90,'Läsa: övningsprov 2','Reading: practice test 2','mock:p2:lasa']],['Klart inom tiden, inga tomma rutor','Finished in time, no blanks']),
  D('2027-01-10',['Skrivprov på tid 2','Timed writing 2'],['Målet i dag: varje punkt besvarad i båda texterna, med ett varför.','Today’s goal: every bullet answered in both texts, with a reason why.'],[
-  RU,L(1,20),Q('Där jag bor','Where I live'),[90,'Skriva på tid: set 4, båda texterna','Timed writing: set 4, both texts','set:4']],['Båda texterna skickade till Claude. Målet är att en får godkänt','Both texts sent to Claude. The goal is that one passes']),
+  RU,L(1,20),S('d6',*M2),[90,'Skriva på tid: set 4, båda texterna','Timed writing: set 4, both texts','set:4']],['Båda texterna skickade till Claude. Målet är att en får godkänt','Both texts sent to Claude. The goal is that one passes']),
  D('2027-01-11',['Laga','Repair'],['Bara dina egna fel. Inget nytt.','Only your own mistakes. Nothing new.'],[
   P2(1),L(2),S('r1',*M2),[30,'Skriv om gårdagens svagaste text','Rewrite yesterday’s weaker text','w:n4_2']],['Högst fem språkfel i den nya versionen','No more than five language errors in the new version']),
  D('2027-01-12',['Dåtid','Past tense'],['När du berättar om dig själv är det nästan alltid dåtid.','When you talk about yourself it is nearly always past tense.'],[
   P2(2),L(0),S('d2','utan stödord i 2 minuter','without notes for 2 minutes'),[10,'Drill: verbformer i dåtid','Drill: past verb forms','d:verb']],['Två minuter i dåtid utan att byta till engelska','Two minutes in the past tense without switching to English']),
  D('2027-01-13',['Utan mall','Without the template'],['På provet finns ingen mall. Skriv skelettet ur minnet först.','There is no template on the test. Write the skeleton from memory first.'],[
-  P2(3),L(1),Q('Jobb','Work'),[45,'Skriv mejlet till Omar, utan mall och ordbok','Write the email to Omar, with no template or dictionary','w:n5_1']],['Alla delar finns, fast mallen låg i lådan','All parts are there, although the template stayed in the drawer']),
+  P2(3),L(1),S('d7',*M2),[45,'Skriv mejlet till Omar, utan mall och ordbok','Write the email to Omar, with no template or dictionary','w:n5_1']],['Alla delar finns, fast mallen låg i lådan','All parts are there, although the template stayed in the drawer']),
  D('2027-01-14',['En text till Irina','One text to Irina'],['Claude kan bedöma, men en lärare vet hur provet brukar rättas.','Claude can mark, but a teacher knows how the test is usually marked.'],[
   P2(4),L(2,20),S('d1',*M2),[10,'Skicka din bästa text till Irina och be henne titta på strukturen','Send Irina your best text and ask her to look at the structure',None]],['Texten är skickad','The text is sent']),
  D('2027-01-15',['Småorden','The small words'],['En, ett och adjektiv. Små fel som syns i varje rad.','En, ett and adjectives. Small errors that show in every line.'],[
@@ -385,11 +389,11 @@ DAYS=[
  D('2027-01-16',['Hör- och läsdag','Listening and reading day'],['Jämför med 2 januari. Hörförståelsen ska ha gått upp.','Compare with 2 January. Listening should have gone up.'],[
   P2(6),[35,'Höra: övningsprov 2','Listening: practice test 2','mock:p2:hora'],S('d5',*M4),[90,'Läsa: övningsprov 3','Reading: practice test 3','mock:p3:lasa']],['Bättre resultat på Höra än första gången','A better listening result than the first time']),
  D('2027-01-17',['Skrivprov på tid 3','Timed writing 3'],['Halvtid. Efter i dag vet du om skrivandet är säkrat.','Halfway point. After today you know if writing is secured.'],[
-  P2(7),L(1,20),Q('Familj och vänner','Family and friends'),[90,'Skriva på tid: set 3, båda texterna','Timed writing: set 3, both texts','set:3']],['Minst två godkända texter sedan starten. Annars skriver du en extra på tisdag','At least two passed texts since the start. If not, write an extra one on Tuesday']),
+  P2(7),L(1,20),S('r7',*M4),[90,'Skriva på tid: set 3, båda texterna','Timed writing: set 3, both texts','set:3']],['Minst två godkända texter sedan starten. Annars skriver du en extra på tisdag','At least two passed texts since the start. If not, write an extra one on Tuesday']),
  D('2027-01-18',['Laga','Repair'],['Titta efter felet som kommer tillbaka. Det är det enda som är viktigt i dag.','Look for the error that keeps coming back. It is the only one that matters today.'],[
   P2(8),L(2),S('r4',*M4),[30,'Skriv om gårdagens svagaste text','Rewrite yesterday’s weaker text','w:p3_2']],['Samma fel finns inte kvar','The same error is gone']),
  D('2027-01-19',['Prata med någon','Talk to someone'],['Halva Tala är ett samtal. Öva med en människa, inte bara med en skärm.','Half of the speaking part is a conversation. Practise with a person, not only a screen.'],[
-  P2(9),L(0),[20,'Prata svenska i tio minuter med någon du känner. Fråga, håll med och kom överens','Speak Swedish for ten minutes with someone you know. Ask, agree and decide together','t:d3']],['Du har ställt minst fem frågor','You have asked at least five questions']),
+  P2(9),L(0),[20,'Prata svenska i tio minuter med någon du känner. Fråga, håll med och kom överens','Speak Swedish for ten minutes with someone you know. Ask, agree and decide together','tp:d3']],['Du har ställt minst fem frågor','You have asked at least five questions']),
  D('2027-01-20',['Ny uppgift','A new task'],['En uppgift du aldrig har sett. Så blir det på provet.','A task you have never seen. That is how the test will be.'],[
   P2(10),L(1),Q('Hälsa','Health'),[45,'Skriv mejlet till Leo på 45 minuter','Write the email to Leo in 45 minutes','w:n7_1']],['Planen klar på fem minuter, texten inom 45','The plan done in five minutes, the text within 45']),
  D('2027-01-21',['Reglerna igen','The rules again'],['Nu ska du kunna räkna ut formen på ett verb du aldrig har sett.','By now you should be able to work out the form of a verb you have never seen.'],[
@@ -426,7 +430,7 @@ import datetime
 assert [x['d'] for x in DAYS]==[str(datetime.date(2026,12,30)+datetime.timedelta(i)) for i in range(31)]
 for x in DAYS[:-1]:
     a=[i[3] or '' for i in x['items']];assert any(y.startswith('vn') and y!='vn:tema' for y in a) and any(y=='news' or 'hora' in y for y in a),x['d']
-    assert x['d']=='2027-01-28' or any(y[:2]=='t:' or y=='vn:tema' for y in a),x['d']
+    assert x['d']=='2027-01-28' or any(y[:2] in('t:','tp') or y=='vn:tema' for y in a),x['d']
 ASK='''Hej Irina!
 
 Tack för beskedet om det nya datumet och för alla tips. Jag har några frågor inför provet den 29 januari:

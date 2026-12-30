@@ -76,8 +76,11 @@ async def main():
         await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)
       await p.wait_for_timeout(900);await p.click('[data-np="set:4"]');await p.click('#next');assert (await p.input_value('#inp')).startswith('Hej'),'draft lost';await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)
       await p.click('[data-npseg="tala"]')
-      for t in['r1','d2']:
-        await p.click(f'[data-np="t:{t}"]');await p.wait_for_timeout(150);await p.click('#next');await p.wait_for_timeout(100);await p.screenshot(path=f'{O}{t}.png');await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)
+      assert await p.evaluate("document.querySelectorAll('[data-np^=\"tp:\"].lrow').length")==14
+      for t in['r1','d2','r7','d7']:
+        await p.click(f'.lrow[data-np="tp:{t}"]');await p.wait_for_timeout(120);await p.screenshot(path=f'{O}tp_{t}.png')
+        await p.click('#tlkw');assert not await p.is_visible('.tlb');await p.click('.tl .tlr');assert await p.is_visible('.tlb')
+        await p.click(f'[data-np="t:{t}"]');await p.wait_for_timeout(150);await p.click('#next');await p.wait_for_timeout(100);await p.screenshot(path=f'{O}{t}.png');await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250);await p.click('[data-npseg="tala"]')
       await p.click('[data-npseg="hl"]')
       for part,n in(('hora',24),('lasa',46)):
         await p.click(f'[data-np="long:{part}"]');await p.wait_for_timeout(150);c=await p.evaluate("__sfi.ses().pages.reduce((a,p)=>a+p.items.length,0)");assert c==n,(part,c);await p.evaluate("document.querySelector('#quit').click()");await p.wait_for_timeout(250)

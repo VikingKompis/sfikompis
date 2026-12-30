@@ -54,7 +54,7 @@
 - Code: "the exam section" blocks in app.js. Guidance text is a [sv, en] pair shown with `tx()`; blocks are `data-notr`.
 - State: `P.np` {init:2, done: plan ticks "date_index", dr: drill results}, `P.npw` same-day drafts. If the date moves again: change NPDAY, the DAYS list and bump init.
 - Writing workshop: bullets to tick, 45-minute clock, checks for base form after helper verbs and en/ett, eight criteria, copy for marking in Claude.
-- 14 writing tasks in 7 timed sets (1-3 are the practice exams'). 11 speaking topics from Irina.
+- 14 writing tasks in 7 timed sets (1-3 are the practice exams'). 14 speaking topics (11 from Irina's 2012 file, Skolverket's sample, two of our own), each with a study page of talking points (`tp:<id>`, content in `tools/np/talk.py` -> `src/data/TL.json`). The same text is Erik's Claude doc "Tala: talking points for the speaking test"; the two are not synced.
 - Test: `python3 tests/np.py` (test.html on :8765).
 - Pass mark: at least 6 of 8 (SCB/Skolverket, autumn 2026); Läsa and Höra 0 or 2, Skriva and Tala 0-2. Courses started before 2027 use tests nr 6-8. Not confirmed: time, address, dictionary rules, order, whether lessons continue. Archive the tab after 29 January.
 
